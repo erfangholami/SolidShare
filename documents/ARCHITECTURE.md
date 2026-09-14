@@ -145,6 +145,17 @@ family).
 All user-facing text lives in `strings.xml`. Non-Compose code reads strings through the injected
 `StringProvider`, never a raw `Context`.
 
+The app ships in English, German, Spanish, French and Italian (`values-{de,es,fr,it}/`). A
+`TranslationsTest` pins that every language carries every translatable string with the same
+placeholders, and `androidResources.localeFilters` keeps library strings from appearing in a sixth
+language. The language is a per-app locale: `MainActivity` is an `AppCompatActivity`, the manifest
+declares `localeConfig` and AppCompat's `autoStoreLocales`, and the Profile page's Language sheet
+calls `AppLocales.apply`, which hands the choice to `AppCompatDelegate.setApplicationLocales`. The
+default, "Follow system", is ordinary resource fallback: the phone language when it is one of the
+five, English otherwise. Before Android 13 only Activity contexts are localised, so
+`StringProvider` and the notification builders wrap the application context with
+`AppLocales.localize`.
+
 ## 6. Tests
 
 `app/src/test/java/…/architecture/ArchitectureTest.kt` is a plain JVM test that walks the source

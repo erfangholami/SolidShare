@@ -1,0 +1,827 @@
+<resources>
+
+    <!-- Common actions & labels -->
+    <string name="cancel">Cancelar</string>
+    <string name="create">Crear</string>
+    <string name="save">Guardar</string>
+    <string name="close">Cerrar</string>
+    <string name="delete">Eliminar</string>
+    <string name="edit">Editar</string>
+    <string name="retry">Reintentar</string>
+    <string name="back">Atrás</string>
+    <string name="add">Añadir</string>
+    <string name="done">Hecho</string>
+    <string name="copy">Copiar</string>
+    <string name="remove">Quitar</string>
+    <string name="dismiss">Descartar</string>
+    <string name="try_again">Intentar de nuevo</string>
+    <string name="actions">Acciones</string>
+    <string name="manage">Gestionar</string>
+    <string name="refresh">Actualizar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="paste_from_clipboard">Pegar desde el portapapeles</string>
+    <string name="qr_code_content_description">Código QR</string>
+
+    <!-- Bottom navigation -->
+    <string name="home">Inicio</string>
+    <string name="share">Compartir</string>
+    <string name="files">Archivos</string>
+    <string name="profile">Perfil</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Sobre Solid</string>
+    <string name="onboarding_slide1_description">Solid te permite tener tu propio almacenamiento en línea, bajo tu control. Guardas la información una sola vez y decides quién puede acceder a qué.</string>
+    <string name="onboarding_slide2_title">Solid File Wallet</string>
+    <string name="onboarding_slide2_description">Te permite acceder a tus almacenes de datos personales en línea (Pods) en Solid. Puedes ver, subir, editar y compartir los archivos de tus Pods.</string>
+    <string name="onboarding_slide3_title">Primeros pasos</string>
+    <string name="onboarding_slide3_description">Regístrate e inicia sesión con cualquier proveedor de Pods de Solid. Te mostraremos una lista para elegir, o puedes configurar el tuyo. ¡Es código abierto!</string>
+
+    <!-- Login & accounts -->
+    <string name="log_in">Iniciar sesión</string>
+    <string name="continue_string">Continuar</string>
+    <string name="login_title">Inicio de sesión</string>
+    <string name="login_back_title">Bienvenido de nuevo</string>
+    <string name="login_or">O</string>
+    <string name="login_custom_issuer_label">URL del proveedor de Pods</string>
+    <string name="choose_server">Elegir servidor</string>
+    <string name="select_your_server">Selecciona tu servidor</string>
+    <string name="welcome_back_subtitle">Elige un servidor para continuar</string>
+    <string name="dont_have_a_server">¿No tienes servidor?</string>
+    <string name="what_is_a_pod_how_to_get">¿Qué es un Pod y cómo consigo uno?</string>
+    <string name="i_dont_have_a_server">No tengo servidor</string>
+    <string name="redirecting">Redirigiendo…</string>
+    <string name="connecting_to">Conectando con %1$s</string>
+    <string name="accounts">Cuentas</string>
+    <string name="add_account">Añadir cuenta</string>
+    <string name="active_account">Cuenta activa</string>
+    <string name="account_session_expired">Sesión caducada — toca para volver a iniciar sesión</string>
+    <string name="account_session_expired_no_refresh">El proveedor cerró la sesión — vuelve a iniciar sesión y marca «Recordar este cliente»</string>
+    <string name="logout_active_account">Cerrar sesión de la cuenta activa</string>
+    <string name="logout_all">Cerrar todas las sesiones</string>
+    <string name="login_url_invalid">La URL no es válida</string>
+    <string name="login_url_not_https">La URL debe usar HTTPS</string>
+    <string name="login_no_refresh_title">Sesión iniciada por tiempo limitado</string>
+    <string name="login_no_refresh_message">Tu proveedor de Pods no permitió que Solid Share mantuviera la sesión, así que esta sesión terminará cuando caduque su token de acceso — normalmente en menos de una hora.\n\nPara mantener la sesión: abre la página de inicio de sesión del proveedor, cierra la sesión allí (o elige «Usar otro WebID») y vuelve a iniciar sesión con «Recordar este cliente» marcado.</string>
+
+    <!-- Files & container -->
+    <string name="this_folder_is_empty">Esta carpeta está vacía</string>
+    <string name="this_folder_is_empty_description">Los archivos y carpetas que añadas aquí aparecerán cuando estén disponibles</string>
+    <string name="opening">Abriendo…</string>
+    <string name="upload_file">Subir archivo</string>
+    <string name="add_resource">Añadir recurso</string>
+    <string name="take_photo">Hacer foto</string>
+    <string name="record_video">Grabar vídeo</string>
+    <string name="camera_permission_needed_capture">Se necesita el permiso de cámara para hacer fotos y vídeos</string>
+    <string name="media_capture_failed">No se pudo iniciar la cámara. Comprueba el almacenamiento disponible e inténtalo de nuevo.</string>
+    <string name="choose_from_gallery">Elegir de la galería</string>
+    <string name="open_with">Abrir con</string>
+    <string name="open_with_chooser">Abrir con…</string>
+    <string name="no_app_to_open">Ninguna app puede abrir este tipo de archivo</string>
+    <string name="download_to_device">Descargar al dispositivo</string>
+    <string name="create_new_folder">Crear carpeta nueva</string>
+    <string name="folder_name">Nombre de la carpeta</string>
+    <string name="folder_name_already_exists">Ya existe una carpeta o un archivo con este nombre</string>
+    <string name="folder_name_invalid_slash">El nombre de la carpeta no puede contener \"/\"</string>
+    <string name="creating_folder">Creando carpeta…</string>
+    <string name="deleting_resource">Eliminando recurso…</string>
+    <string name="delete_resource">Eliminar recurso</string>
+    <string name="deleting_resource_description">\"%1$s\" se eliminará permanentemente. Esta acción no se puede deshacer.</string>
+    <string name="sort_default">Predeterminado</string>
+    <string name="sort_name">Nombre</string>
+    <string name="sort_last_modified">Última modificación</string>
+    <string name="sort_size">Tamaño</string>
+    <string name="list_view">Vista de lista</string>
+    <string name="grid_view">Vista de cuadrícula</string>
+    <string name="sort_by">Ordenar</string>
+    <string name="scroll_to_top">Volver arriba</string>
+
+    <!-- Resource details -->
+    <string name="info">Información</string>
+    <string name="details">Detalles</string>
+    <string name="details_name">Nombre</string>
+    <string name="details_type">Tipo</string>
+    <string name="details_size">Tamaño</string>
+    <string name="details_items">Elementos</string>
+    <plurals name="item_count">
+        <item quantity="one">%d elemento</item>
+        <item quantity="many">%d elementos</item>
+        <item quantity="other">%d elementos</item>
+    </plurals>
+    <string name="details_created">Creado</string>
+    <string name="details_modified">Modificado</string>
+    <string name="details_location">Ubicación</string>
+    <string name="details_access">Acceso</string>
+    <string name="shared_with">Compartido con</string>
+    <string name="shared_with_loading">Comprobando quién tiene acceso…</string>
+    <string name="shared_with_none">Aún no se ha compartido con nadie</string>
+
+    <!-- Manage sharing -->
+    <string name="manage_access">Gestionar acceso</string>
+    <string name="people_with_access">Personas con acceso</string>
+    <string name="manage_owner">Propietario</string>
+    <string name="manage_you_suffix">%1$s (tú)</string>
+    <string name="add_people">Añadir personas</string>
+    <string name="manage_no_access_title">Nadie más tiene acceso</string>
+    <string name="manage_no_access_message">Añade personas para darles acceso a este recurso.</string>
+    <string name="revoke">Revocar</string>
+    <string name="revoke_access_title">¿Revocar el acceso?</string>
+    <string name="revoke_access_message">%1$s dejará de tener acceso a este recurso.</string>
+    <string name="remove_access">Quitar acceso</string>
+    <string name="change_access">Cambiar acceso</string>
+    <string name="access_granted_relative">Concedido %1$s</string>
+    <string name="can_label">Puede %1$s</string>
+
+    <!-- Share modes -->
+    <string name="share_mode_read">Ver</string>
+    <string name="share_mode_append">Añadir</string>
+    <string name="share_mode_write">Editar</string>
+
+    <!-- Receivers -->
+    <string name="receiver_label">Destinatario</string>
+    <string name="receiver_anyone_with_link">Cualquiera con el enlace</string>
+    <string name="receiver_group_prefix">Grupo · %1$s</string>
+    <string name="receiver_kind_webid">Usuario de Solid concreto (WebID)</string>
+    <string name="receiver_kind_group">Grupo (URI vcard:Group)</string>
+    <string name="receiver_webid_label">WebID del destinatario</string>
+    <string name="group_uri_label">URI del grupo</string>
+
+    <!-- Create share -->
+    <string name="share_resource_title">Compartir recurso</string>
+    <string name="resource_url_label">URL del recurso</string>
+    <string name="access_label">Acceso</string>
+    <string name="who_can_access">Quién puede acceder</string>
+    <string name="access_mode">Modo de acceso</string>
+    <string name="receiver_webid_placeholder">Escribe o pega el WebID del destinatario…</string>
+    <string name="paste">Pegar</string>
+    <string name="share_created_title">Recurso compartido</string>
+    <string name="resource_prefix">Recurso: %1$s</string>
+    <string name="share_create_error_title">No se pudo compartir</string>
+    <string name="share_create_failed">Error al compartir</string>
+    <string name="creating_share">Compartiendo…</string>
+
+    <!-- Share link panel -->
+    <string name="share_link_app_chip">App SolidShare</string>
+    <string name="share_link_browser_chip">Cualquier navegador</string>
+    <string name="share_link_chooser_title">Compartir enlace</string>
+    <string name="share_link_solid_tab">Enlace de Solid Share</string>
+    <string name="share_link_public_tab">Enlace público</string>
+    <string name="share_link_app_title">Abrir directamente en la app</string>
+    <string name="share_link_app_desc">Este código abre el archivo directamente dentro de la app.</string>
+    <string name="share_link_public_title">Enlace público</string>
+    <string name="share_link_public_desc">Este código abre el archivo directamente en tu navegador.</string>
+    <string name="save_image">Guardar imagen</string>
+    <string name="share_link_button">Compartir enlace</string>
+    <string name="image_saved">Imagen guardada en tu galería</string>
+    <string name="image_save_failed">No se pudo guardar la imagen</string>
+
+    <!-- Share lists (given / received) -->
+    <string name="shared_by_me_tab">Compartido por mí · %1$d</string>
+    <string name="shared_with_me_tab">Compartido conmigo · %1$d</string>
+    <string name="shared_with_me_title">Compartido conmigo</string>
+    <string name="rebuild_share_index">Reconstruir el índice de compartidos</string>
+    <string name="scan_or_paste">Escanear o pegar</string>
+    <string name="show_share_link">Mostrar enlace para compartir</string>
+    <string name="open_in_container">Abrir en la carpeta</string>
+    <string name="reshare">Volver a compartir</string>
+    <string name="remove_from_list">Quitar de la lista</string>
+    <string name="from_webid">de %1$s</string>
+    <string name="group_by_label">Agrupar por</string>
+    <string name="group_by_sender">Remitente</string>
+    <string name="group_by_time">Fecha</string>
+    <string name="shared_relative">Compartido %1$s</string>
+    <string name="added_relative">Añadido %1$s</string>
+    <string name="time_bucket_today">Hoy</string>
+    <string name="time_bucket_yesterday">Ayer</string>
+    <string name="time_bucket_this_week">Antes esta semana</string>
+    <string name="time_bucket_this_month">Antes este mes</string>
+    <string name="time_bucket_earlier">Anteriores</string>
+    <string name="time_bucket_no_date">Sin fecha</string>
+    <string name="nothing_shared_yet_title">Aún no has compartido nada</string>
+    <string name="nothing_shared_yet_subtitle">Comparte un archivo o una carpeta desde la sección Archivos para empezar a colaborar.</string>
+    <string name="nothing_shared_with_you_title">Aún no han compartido nada contigo</string>
+    <string name="nothing_shared_with_you_subtitle">Toca el botón para escanear un QR de compartición o pegar un enlace.</string>
+    <string name="nothing_received_subtitle">Escanea un código QR o pega un enlace de compartición para añadir un recurso.</string>
+    <string name="access_removed_title">Acceso retirado</string>
+    <string name="lost_access_body">Ya no tienes acceso a \"%1$s\". Se quitará de tu lista de recibidos. ¿Quieres pedirle a %2$s que lo comparta de nuevo?</string>
+    <string name="access_verified">Acceso verificado: %1$s</string>
+    <string name="no_access_to_resource">Sin acceso a ese recurso</string>
+
+    <!-- Scan & receive share -->
+    <string name="checking_access">Comprobando acceso…</string>
+    <string name="scan_paste_hint">Pega un enlace de compartición o un WebID</string>
+    <string name="open_share">Abrir compartido</string>
+
+    <!-- No access -->
+    <string name="no_access_yet_title">Aún sin acceso</string>
+    <string name="no_access_body_with_owner">Aún no tienes acceso a \"%1$s\". ¿Pedirle a %2$s que lo comparta contigo?</string>
+    <string name="no_access_body_no_owner">Aún no tienes acceso a \"%1$s\", y no pudimos identificar a su propietario para pedírselo.</string>
+    <string name="ask_for_access">Pedir acceso</string>
+    <string name="request_access">Solicitar acceso</string>
+
+    <!-- Confirm access -->
+    <string name="confirm_access_title">Confirmar acceso</string>
+    <string name="access_required_title">Acceso necesario</string>
+    <string name="you_have_access">Tienes acceso</string>
+    <string name="add_to_my_shares">Añadir a mis compartidos</string>
+    <string name="not_now">Ahora no</string>
+    <string name="back_to_my_files">Volver a mis archivos</string>
+    <string name="shared_by_owner">Compartido por %1$s</string>
+    <string name="the_owner">el propietario</string>
+    <string name="access_required_heading">Necesitas permiso para acceder a este archivo</string>
+    <string name="access_required_body">%1$s no ha concedido acceso. Selecciona un rol y envía la solicitud.</string>
+    <string name="request_access_mode">Solicitar acceso «%1$s»</string>
+    <string name="you_are_owner_title">Esto es tuyo</string>
+    <string name="you_are_owner_body">Eres el propietario de \"%1$s\", así que no hace falta añadirlo a tus compartidos recibidos.</string>
+    <string name="got_it">Entendido</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Editar perfil</string>
+    <string name="share_digital_card">Compartir tarjeta digital</string>
+    <string name="appearance">Apariencia</string>
+    <string name="about">Acerca de</string>
+    <string name="theme_system">Seguir el sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="about_app_version">Versión %1$s</string>
+    <string name="about_app_description">Solid Share te permite llevar tus datos contigo por la web descentralizada de Solid.</string>
+    <string name="about_privacy_policy">Política de privacidad</string>
+    <string name="profile_updated">Perfil actualizado</string>
+    <string name="profile_update_failed">No se pudo actualizar tu perfil: %1$s</string>
+    <string name="profile_field_read_only">Solo lectura</string>
+    <string name="profile_field_name">Nombre</string>
+    <string name="profile_field_given_name">Nombre de pila</string>
+    <string name="profile_field_family_name">Apellidos</string>
+    <string name="profile_field_role">Cargo</string>
+    <string name="profile_field_organization">Organización</string>
+    <string name="profile_field_email">Correo electrónico</string>
+    <string name="profile_field_phone">Teléfono</string>
+    <string name="profile_field_pod_provider">Proveedor de Pods</string>
+
+    <!-- Language -->
+    <string name="language">Idioma</string>
+    <string name="language_system">Seguir el sistema</string>
+    <string name="language_summary_system">Seguir el sistema · %1$s</string>
+
+    <!-- Resource types -->
+    <string name="type_folder">Carpeta</string>
+    <string name="type_file">Archivo</string>
+    <string name="type_file_with_format">Archivo %1$s</string>
+    <string name="type_image_format">Imagen %1$s</string>
+    <string name="type_video_format">Vídeo %1$s</string>
+    <string name="type_audio_format">Audio %1$s</string>
+    <string name="type_pdf_document">Documento PDF</string>
+    <string name="type_text_document">Documento de texto</string>
+    <string name="type_html_document">Documento HTML</string>
+    <string name="type_css_stylesheet">Hoja de estilos CSS</string>
+    <string name="type_javascript_file">Archivo JavaScript</string>
+    <string name="type_markdown_document">Documento Markdown</string>
+    <string name="type_json_file">Archivo JSON</string>
+    <string name="type_zip_archive">Archivo ZIP</string>
+    <string name="type_tar_archive">Archivo TAR</string>
+    <string name="type_gzip_archive">Archivo GZIP</string>
+    <string name="type_word_document">Documento de Word</string>
+    <string name="type_spreadsheet">Hoja de cálculo</string>
+    <string name="type_presentation">Presentación</string>
+    <string name="type_short_image">Imagen</string>
+    <string name="type_short_video">Vídeo</string>
+    <string name="type_short_audio">Audio</string>
+    <string name="type_short_pdf">PDF</string>
+    <string name="type_short_sheet">Hoja</string>
+    <string name="type_short_slides">Diapositivas</string>
+    <string name="type_short_doc">Documento</string>
+    <string name="type_short_archive">Comprimido</string>
+    <string name="type_short_code">Código</string>
+
+    <!-- Share profile & QR -->
+    <string name="share_my_profile">Compartir mi perfil</string>
+    <string name="profile_link">Enlace del perfil</string>
+    <string name="share_profile_scan_hint">Escanea para ver este perfil</string>
+    <string name="copy_link">Copiar enlace</string>
+    <string name="download">Descargar</string>
+    <string name="link_copied">Enlace copiado</string>
+    <string name="duplicate">Duplicar</string>
+    <string name="make_available_offline">Hacer disponible sin conexión</string>
+    <string name="make_offline_unavailable">El acceso sin conexión aún no está disponible</string>
+    <string name="remove_offline_copy">Quitar la copia sin conexión</string>
+    <string name="available_offline">Disponible sin conexión</string>
+    <string name="sync_pending">Esperando sincronización</string>
+    <string name="sync_error">Error de sincronización</string>
+    <string name="offline_actions_hint">Algunas acciones necesitan conexión</string>
+    <string name="offline_scan_hint">Estás sin conexión — conéctate para escanear</string>
+    <string name="offline_banner">Estás sin conexión. Se muestra tu última copia sincronizada.</string>
+    <string name="offline_banner_synced">Estás sin conexión. Última sincronización %1$s.</string>
+    <string name="saved_for_offline">Guardado para usar sin conexión</string>
+    <string name="offline_copy_removed">Copia sin conexión eliminada</string>
+    <string name="shared_with_offline">Estás sin conexión. Conéctate para ver quién tiene acceso.</string>
+    <string name="send_a_copy">Enviar una copia</string>
+    <string name="send_a_copy_chooser">Enviar una copia…</string>
+    <string name="duplicating">Duplicando…</string>
+    <string name="resource_duplicated">Copia creada</string>
+    <string name="qr_saved_to_gallery">Código QR guardado en Imágenes/SolidShare</string>
+    <string name="qr_save_failed">No se pudo guardar el código QR</string>
+    <string name="share_via">Compartir mediante</string>
+
+    <!-- Scan QR -->
+    <string name="scan_qr">Escanear código QR</string>
+    <string name="scan_universal_subtitle">Apunta con la cámara a un código QR de SolidShare o pega un enlace abajo</string>
+    <string name="scan_not_recognized">Ese código QR no es un recurso compartido ni un perfil de SolidShare</string>
+    <string name="flash_on">Encender el flash</string>
+    <string name="flash_off">Apagar el flash</string>
+    <string name="pick_image">Elegir una imagen con código QR</string>
+    <string name="camera_permission_needed">Se necesita el permiso de cámara para escanear códigos QR</string>
+    <string name="grant_permission">Conceder permiso</string>
+    <string name="camera_permission_title">Se necesita acceso a la cámara</string>
+    <string name="camera_permission_rationale">Solid Share usa la cámara para escanear códigos QR. El acceso a la cámara está desactivado: abre Ajustes y activa el permiso de cámara para Solid Share.</string>
+    <string name="open_settings">Abrir ajustes</string>
+
+    <!-- Permissions -->
+    <string name="permission_allow">Permitir</string>
+    <string name="permission_not_now">Ahora no</string>
+    <string name="camera_permission_capture_rationale">Solid Share necesita acceso a la cámara para hacer fotos y vídeos que puedas subir a tu Pod.</string>
+    <string name="camera_permission_capture_settings">El acceso a la cámara está desactivado. Abre Ajustes y activa el permiso de cámara para que Solid Share pueda hacer fotos y vídeos.</string>
+    <string name="notifications_permission_title">Activar notificaciones</string>
+    <string name="notifications_permission_rationale">Solid Share puede avisarte de subidas y descargas, y de cuando alguien comparte algo contigo o cambia tu acceso. Puedes desactivarlo cuando quieras en Ajustes.</string>
+    <string name="notifications_permission_settings_rationale">Las notificaciones están desactivadas. Abre Ajustes y permite las notificaciones de Solid Share para recibir avisos de transferencias y comparticiones.</string>
+    <string name="notifications_permission_banner">Activa las notificaciones para recibir avisos de comparticiones y transferencias de archivos.</string>
+    <string name="notifications_permission_enable">Activar</string>
+    <string name="storage_permission_title">Guardar en tu dispositivo</string>
+    <string name="storage_permission_rationale">Solid Share necesita acceso al almacenamiento para guardar descargas en tu dispositivo en Android 9 y anteriores.</string>
+    <string name="storage_permission_settings">El acceso al almacenamiento está desactivado. Abre Ajustes y permite el almacenamiento para que Solid Share guarde descargas en Android 9 y anteriores.</string>
+
+    <!-- Public profile -->
+    <string name="loading_profile">Cargando perfil…</string>
+
+    <!-- Notifications -->
+    <string name="notifications">Notificaciones</string>
+    <string name="notifications_empty_title">Todo al día</string>
+    <string name="notifications_empty_subtitle">No hay notificaciones ahora mismo.</string>
+    <string name="notifications_empty_unread">No hay notificaciones sin leer ahora mismo.</string>
+    <string name="notifications_empty_requests">No hay solicitudes ahora mismo.</string>
+    <string name="notifications_tab_all">Todas</string>
+    <string name="notifications_tab_unread">Sin leer</string>
+    <string name="notifications_tab_unread_count">Sin leer %1$d</string>
+    <string name="notifications_tab_requests">Solicitudes</string>
+    <string name="notifications_request_subtitle">Quiere acceder a un archivo tuyo</string>
+    <string name="notifications_accepted_subtitle">Ya puedes abrir el archivo</string>
+    <string name="notifications_updated_subtitle">Tu nivel de acceso ha cambiado</string>
+    <string name="notifications_offer_title">%1$s ha compartido un recurso contigo</string>
+    <string name="notifications_updated_title">%1$s ha actualizado tu acceso</string>
+    <string name="notifications_revoked_title">%1$s ha dejado de compartir un recurso</string>
+    <string name="notifications_rejected_title">%1$s ha rechazado tu solicitud de acceso</string>
+    <string name="notifications_accepted_title">%1$s ha aceptado tu solicitud</string>
+    <string name="notifications_request_title">%1$s ha solicitado acceso</string>
+    <string name="notifications_decision_granted_title">Has aprobado compartir con %1$s</string>
+    <string name="notifications_decision_rejected_title">Has rechazado compartir con %1$s</string>
+    <string name="notifications_request_pending">Pendiente</string>
+    <string name="notifications_request_granted">Concedido</string>
+    <string name="notifications_time_unknown">Hora desconocida</string>
+    <string name="notifications_dismiss">Descartar</string>
+    <string name="notifications_accept">Aceptar</string>
+    <string name="notifications_reject">Rechazar</string>
+    <string name="notifications_reject_title">Rechazar solicitud</string>
+    <string name="notifications_reject_reason_hint">Motivo (opcional)</string>
+    <string name="notifications_reject_reason_prompt">Si quieres, envía un motivo a %1$s.</string>
+
+    <!-- Transfer notifications -->
+    <string name="transfer_downloading">Descargando %1$s</string>
+    <string name="transfer_uploading">Subiendo…</string>
+    <string name="transfer_download_complete">Descarga completada</string>
+    <string name="transfer_upload_complete">Subida completada</string>
+
+    <!-- Sharing notices -->
+    <string name="added_to_shares">Añadido a tus compartidos</string>
+    <string name="access_request_sent">Solicitud de acceso enviada</string>
+    <string name="access_request_sent_and_removed">Solicitud de acceso enviada y quitada de tu lista.</string>
+    <string name="removed_from_your_list">Quitado de tu lista.</string>
+    <string name="notice_index_rebuilt">Índice de compartidos reconstruido.</string>
+    <string name="access_revoked">Acceso revocado</string>
+    <string name="access_updated">Acceso actualizado</string>
+    <string name="notif_granted_access">Acceso «%1$s» concedido</string>
+    <string name="notif_request_rejected">Solicitud rechazada</string>
+
+    <!-- Receive share -->
+    <string name="choose_receiver_title">Recibir este recurso compartido</string>
+    <string name="choose_receiver_subtitle">Elige qué cuenta debe recibir este recurso compartido.</string>
+
+    <!-- Errors -->
+    <string name="error_incomplete_scan">No se pudo leer todo tu Pod ahora mismo, así que la lista de compartidos no se reconstruyó. Inténtalo de nuevo.</string>
+
+    <!-- Error layer: operation headlines (AppOperation) -->
+    <string name="op_load_files">No se pudieron cargar tus archivos</string>
+    <string name="op_open_folder">No se pudo abrir esta carpeta</string>
+    <string name="op_open_file">No se pudo abrir este archivo</string>
+    <string name="op_create_folder">No se pudo crear la carpeta</string>
+    <string name="op_upload_file">No se pudo subir</string>
+    <string name="op_download_file">No se pudo descargar</string>
+    <string name="op_send_file_copy">No se pudo enviar la copia</string>
+    <string name="op_delete_resource">No se pudo eliminar</string>
+    <string name="op_duplicate_resource">No se pudo duplicar</string>
+    <string name="op_load_resource_details">No se pudieron cargar los detalles</string>
+    <string name="op_load_shares">No se pudo cargar la compartición</string>
+    <string name="op_refresh_shares">No se pudieron actualizar tus compartidos</string>
+    <string name="op_rebuild_share_index">No se pudo reconstruir tu lista de compartidos</string>
+    <string name="op_create_share">No se pudo compartir esto</string>
+    <string name="op_update_share_access">No se pudo cambiar el acceso</string>
+    <string name="op_revoke_share">No se pudo revocar el acceso</string>
+    <string name="op_check_access">No se pudo comprobar tu acceso</string>
+    <string name="op_add_received_share">No se pudo añadir este recurso compartido</string>
+    <string name="op_remove_received_share">No se pudo quitar este recurso compartido</string>
+    <string name="op_request_access">No se pudo enviar tu solicitud de acceso</string>
+    <string name="op_open_shared_item">No se pudo abrir este elemento compartido</string>
+    <string name="op_copy_shared_item">No se pudo guardar una copia</string>
+    <string name="op_load_notifications">No se pudieron cargar las notificaciones</string>
+    <string name="op_delete_notification">No se pudo eliminar la notificación</string>
+    <string name="op_answer_access_request">No se pudo enviar tu respuesta</string>
+    <string name="op_load_contacts">No se pudieron cargar los contactos</string>
+    <string name="op_refresh_contacts">No se pudieron actualizar los contactos</string>
+    <string name="op_load_address_books">No se pudieron cargar las libretas de direcciones</string>
+    <string name="op_save_contact">No se pudo guardar el contacto</string>
+    <string name="op_delete_contact">No se pudo eliminar el contacto</string>
+    <string name="op_merge_contacts">No se pudieron combinar estos contactos</string>
+    <string name="op_import_contacts">No se pudieron importar los contactos</string>
+    <string name="op_export_contacts">No se pudieron exportar los contactos</string>
+    <string name="op_sync_contacts">La sincronización de contactos no terminó</string>
+    <string name="op_load_wallet">No se pudo cargar tu cartera</string>
+    <string name="op_load_ticket">No se pudo cargar esta entrada</string>
+    <string name="op_save_ticket">No se pudo guardar la entrada</string>
+    <string name="op_delete_ticket">No se pudo eliminar la entrada</string>
+    <string name="op_import_ticket">No se pudo importar este pase</string>
+    <string name="op_refresh_pass">No se pudo actualizar este pase</string>
+    <string name="op_sign_in">No se pudo iniciar sesión</string>
+    <string name="op_sign_out">No se pudo cerrar la sesión</string>
+    <string name="op_switch_account">No se pudo cambiar de cuenta</string>
+    <string name="op_load_pod_providers">No se pudieron cargar los proveedores de Pods</string>
+    <string name="op_load_profile">No se pudo cargar el perfil</string>
+    <string name="op_update_profile">No se pudo actualizar tu perfil</string>
+    <string name="op_scan_code">No se pudo usar este código</string>
+    <string name="op_save_to_device">No se pudo guardar en tu dispositivo</string>
+    <string name="op_sync_pending_changes">No se pudieron sincronizar tus cambios pendientes</string>
+    <string name="op_generic">Algo ha salido mal</string>
+
+    <!-- Error layer: cause sentences (AppError) -->
+    <string name="error_subject_your_pod">tu Pod</string>
+    <string name="error_subject_this_item">Este elemento</string>
+    <string name="error_subject_the_recipient">el destinatario</string>
+    <string name="error_offline">Estás sin conexión. Volverá a funcionar en cuanto te reconectes.</string>
+    <string name="error_server_unreachable">No se pudo contactar con %1$s. Tu dispositivo está conectado, así que el Pod puede estar caído o bloqueado en esta red.</string>
+    <string name="error_timeout">%1$s tardó demasiado en responder. Puede estar ocupado — inténtalo de nuevo en un momento.</string>
+    <string name="error_insecure_connection">No se pudo verificar la conexión segura con %1$s, así que no se envió nada. Evita reintentarlo en una red pública.</string>
+    <string name="error_requires_connection">Esto necesita una conexión activa con tu Pod, así que no se puede dejar en cola para más tarde.</string>
+    <string name="error_sign_in_required">Has cerrado la sesión. Inicia sesión para continuar.</string>
+    <string name="error_session_expired">Tu sesión en %1$s ha caducado. Vuelve a iniciar sesión para continuar.</string>
+    <string name="error_no_active_account">No hay ninguna cuenta activa ahora mismo. Inicia sesión o elige una en tu perfil.</string>
+    <string name="error_no_pod_storage">Tu perfil WebID no apunta a ningún espacio de almacenamiento, así que no hay Pod del que leer.</string>
+    <string name="error_permission_denied">No tienes permiso para esto. Solo el propietario puede concederlo.</string>
+    <string name="error_permission_denied_owner">No tienes permiso para esto. %1$s es el propietario y puede darte acceso.</string>
+    <string name="error_permission_denied_not_owner">Solo el propietario de este elemento puede cambiar quién tiene acceso a él.</string>
+    <string name="error_permission_denied_ask_owner">Aún no tienes acceso a esto. %1$s puede compartirlo contigo.</string>
+    <string name="error_permission_denied_ask_owner_unknown">Aún no tienes acceso a esto. Su propietario puede compartirlo contigo.</string>
+    <string name="error_access_unverified">Tu Pod no dio una respuesta clara sobre tu acceso. Inténtalo de nuevo en un momento.</string>
+    <string name="error_not_found">%1$s ya no está en el Pod. Puede que se haya movido, renombrado o eliminado.</string>
+    <string name="error_not_found_cannot_share">%1$s ya no está en tu Pod, así que no hay nada que compartir.</string>
+    <string name="error_conflict">Ya existe algo con ese nombre, o falta la carpeta a la que pertenece.</string>
+    <string name="error_changed_elsewhere">Esto cambió en tu Pod después de que lo abrieras. Recarga e inténtalo de nuevo.</string>
+    <string name="error_sharing_changed_elsewhere">Alguien cambió al mismo tiempo quién puede acceder a esto. Vuelve a abrir la compartición e inténtalo de nuevo.</string>
+    <string name="error_operation_not_allowed">%1$s no permite esto en este recurso.</string>
+    <string name="error_unsupported_access_control">%1$s controla el acceso de una forma que SolidShare aún no admite, así que allí no se puede compartir.</string>
+    <string name="error_rate_limited">%1$s está limitando la frecuencia con la que SolidShare puede contactarlo. Espera un momento e inténtalo de nuevo.</string>
+    <string name="error_server_problem">%1$s tuvo un problema en su lado (error %2$d). Suele ser temporal.</string>
+    <string name="error_server_problem_no_status">%1$s tuvo un problema en su lado. Suele ser temporal.</string>
+    <string name="error_unexpected_response">%1$s respondió de una forma que SolidShare no esperaba (HTTP %2$d).</string>
+    <string name="error_unexpected_response_no_status">%1$s respondió de una forma que SolidShare no esperaba.</string>
+    <string name="error_too_large">Esto supera el tamaño que %1$s acepta para un solo recurso.</string>
+    <string name="error_pod_storage_full">Tu Pod en %1$s no tiene espacio. Libera algo e inténtalo de nuevo.</string>
+    <string name="error_device_storage_full">Tu dispositivo no tiene almacenamiento. Libera espacio e inténtalo de nuevo.</string>
+    <string name="error_unreadable_data">No se pudieron leer los datos que devolvió %1$s. Puede que usen un formato que SolidShare no entiende.</string>
+    <string name="error_recipient_no_inbox">%1$s no tiene una bandeja de entrada configurada, así que SolidShare no puede avisarle. Envíale el enlace de otra forma.</string>
+    <string name="error_no_inbox_for_request">%1$s no tiene una bandeja de entrada configurada, así que tu solicitud no se puede entregar. Pídeselo de otra forma.</string>
+    <string name="error_recipient_inbox_refused">La bandeja de entrada de %1$s rechazó el mensaje. Puede que necesite permitir mensajes tuyos.</string>
+    <string name="error_notification_not_delivered">No se pudo entregar el mensaje a %1$s. Aun así podrá abrir un enlace que le envíes.</string>
+    <string name="error_authenticity_check_failed">Esa notificación decía venir de alguien que no era, así que se ignoró.</string>
+    <string name="error_cancelled">Eso se detuvo antes de terminar.</string>
+    <string name="error_local_file_unavailable">No se pudo leer ese archivo de tu dispositivo. Puede que se haya movido, o que SolidShare ya no tenga permiso para abrirlo.</string>
+    <string name="error_invalid_input">Eso no se pudo leer.</string>
+    <string name="error_invalid_scan">Ese código no es un enlace de Solid Share ni un perfil WebID.</string>
+    <string name="error_invalid_pass">Ese archivo no es un pase que SolidShare pueda leer.</string>
+    <string name="error_unexpected">Algo inesperado ha salido mal. Inténtalo de nuevo — si sigue pasando, anota lo que estabas haciendo e infórmanos.</string>
+    <string name="error_sign_in_incomplete">El inicio de sesión no se completó. Inténtalo de nuevo.</string>
+    <string name="error_sign_in_rejected">%1$s rechazó el inicio de sesión. Comprueba la cuenta e inténtalo de nuevo.</string>
+    <string name="error_sign_in_provider_not_found">No se encontró ese proveedor de Pods. Comprueba la dirección e inténtalo de nuevo.</string>
+    <string name="error_sign_in_not_a_provider">%1$s no respondió como un proveedor de identidad de Solid. Comprueba la dirección e inténtalo de nuevo.</string>
+    <string name="error_details">Detalles</string>
+    <string name="error_action_sign_in">Iniciar sesión</string>
+
+    <!-- Home hub -->
+    <string name="home_greeting">Hola, %1$s</string>
+    <string name="home_welcome">Bienvenido</string>
+    <string name="home_hub_caption">Tus datos, en tu Pod</string>
+    <string name="home_card_contacts_title">Contactos</string>
+    <string name="home_card_contacts_subtitle">Tu libreta de direcciones, sincronizada con este dispositivo</string>
+    <string name="home_card_wallet_title">Cartera</string>
+    <string name="home_card_wallet_subtitle">Entradas y pases, siempre a mano</string>
+    <string name="home_action_upload">Subir</string>
+    <string name="home_action_new_folder">Nueva carpeta</string>
+    <string name="home_action_scan">Escanear</string>
+    <string name="home_action_add_ticket">Añadir entrada</string>
+    <string name="home_inbox_title">Bandeja de entrada</string>
+    <string name="home_inbox_caught_up">Todo al día</string>
+    <string name="home_inbox_review">Revisar</string>
+    <plurals name="home_inbox_unread">
+        <item quantity="one">%d sin leer</item>
+        <item quantity="many">%d sin leer</item>
+        <item quantity="other">%d sin leer</item>
+    </plurals>
+    <plurals name="home_inbox_requests">
+        <item quantity="one">%d solicitud</item>
+        <item quantity="many">%d solicitudes</item>
+        <item quantity="other">%d solicitudes</item>
+    </plurals>
+    <string name="home_recent_files_title">Archivos recientes</string>
+    <string name="home_recent_opened">Abiertos</string>
+    <string name="home_recent_changed">Modificados</string>
+    <string name="home_recent_empty_opened">Los archivos que abras aparecerán aquí.</string>
+    <string name="home_recent_empty_changed">Los archivos de las carpetas que hayas visitado aparecerán aquí.</string>
+    <string name="home_see_all">Ver todo</string>
+    <string name="home_open_folder">Abrir carpeta</string>
+    <string name="home_view_files">Ver</string>
+    <string name="home_sharing_title">Compartición</string>
+    <string name="home_shared_with_you">Compartido contigo</string>
+    <string name="home_shared_by_you">Compartido por ti</string>
+    <string name="home_sharing_empty">Aún no hay nada compartido.</string>
+    <plurals name="home_share_people">
+        <item quantity="one">%d persona</item>
+        <item quantity="many">%d personas</item>
+        <item quantity="other">%d personas</item>
+    </plurals>
+    <string name="home_sync_offline">Estás sin conexión. Se muestran los datos guardados.</string>
+    <plurals name="home_sync_pending">
+        <item quantity="one">%d cambio pendiente de subir</item>
+        <item quantity="many">%d cambios pendientes de subir</item>
+        <item quantity="other">%d cambios pendientes de subir</item>
+    </plurals>
+    <plurals name="home_sync_failed">
+        <item quantity="one">%d cambio no se pudo sincronizar</item>
+        <item quantity="many">%d cambios no se pudieron sincronizar</item>
+        <item quantity="other">%d cambios no se pudieron sincronizar</item>
+    </plurals>
+    <string name="home_sync_retry">Reintentar</string>
+    <string name="home_upload_queued">Subida en cola</string>
+    <string name="home_folder_queued">Carpeta en cola</string>
+    <string name="home_wallet_next_up">Próximamente</string>
+    <plurals name="home_wallet_more_upcoming">
+        <item quantity="one">%d más próximamente</item>
+        <item quantity="many">%d más próximamente</item>
+        <item quantity="other">%d más próximamente</item>
+    </plurals>
+    <string name="home_wallet_no_upcoming">No hay pases próximos</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">Contactos</string>
+    <string name="contacts_default_book_title">Contactos</string>
+    <string name="contacts_search_hint">Buscar contactos</string>
+    <string name="contacts_empty_title">Aún no hay contactos</string>
+    <string name="contacts_empty_subtitle">Activa la sincronización del dispositivo o importa un archivo .vcf en los ajustes de contactos.</string>
+    <string name="contacts_no_matches">Ningún contacto coincide con tu búsqueda</string>
+    <string name="contacts_all_books">Todas</string>
+    <string name="contacts_refresh_failed">No se pudieron actualizar los contactos — se muestra tu última copia sincronizada</string>
+    <string name="contacts_books_unreadable">No se pudo leer tu libreta de direcciones del Pod</string>
+    <string name="contact_not_found">Este contacto ya no existe</string>
+
+    <!-- Contact details -->
+    <string name="contact_phone_label">Teléfono</string>
+    <string name="contact_email_label">Correo electrónico</string>
+    <string name="contact_type_home">Casa</string>
+    <string name="contact_type_work">Trabajo</string>
+    <string name="contact_phone_type_mobile">Móvil</string>
+    <string name="contact_phone_type_pager">Buscapersonas</string>
+    <string name="contact_address_label">Dirección</string>
+    <string name="contact_po_box_label">Apartado postal %1$s</string>
+    <string name="contact_birthday_label">Cumpleaños</string>
+    <string name="contact_anniversary_label">Aniversario</string>
+    <string name="contact_organization_label">Empresa</string>
+    <string name="contact_job_title_label">Puesto</string>
+    <string name="contact_role_label">Cargo</string>
+    <string name="contact_note_label">Nota</string>
+    <string name="contact_geo_label">Ubicación</string>
+    <string name="contact_languages_label">Idiomas</string>
+    <string name="contact_links_label">Enlaces</string>
+    <string name="contact_groups_label">Grupos</string>
+    <string name="contact_view_profile">Ver perfil de Solid</string>
+    <string name="contact_delete_title">Eliminar contacto</string>
+    <string name="contact_delete_message">\"%1$s\" se eliminará permanentemente de tu Pod y de este dispositivo.</string>
+    <string name="contact_link_type_homepage">Página web</string>
+    <string name="contact_link_type_publicid">ID público</string>
+
+    <!-- Address books -->
+    <string name="books_title">Libretas de direcciones</string>
+    <string name="books_settings_subtitle">Crea, renombra o elimina las libretas donde viven tus contactos</string>
+    <string name="books_empty_title">Aún no hay libretas de direcciones</string>
+    <string name="books_empty_description">Tu primera libreta se crea automáticamente cuando añades un contacto.</string>
+    <string name="books_requires_connection">Estás sin conexión. Conéctate para gestionar las libretas de direcciones.</string>
+    <string name="book_new">Nueva libreta de direcciones</string>
+    <string name="book_name_label">Nombre</string>
+    <string name="book_private_label">Privada</string>
+    <string name="book_private_support">Solo tú puedes encontrarla; las libretas públicas aparecen en tu índice de tipos público</string>
+    <string name="book_rename">Renombrar</string>
+    <string name="book_delete">Eliminar libreta</string>
+    <string name="book_delete_title">¿Eliminar esta libreta de direcciones?</string>
+    <string name="book_delete_warning">«%1$s» y los %2$d contactos que contiene se quitarán de tu Pod. Los contactos sincronizados desde este dispositivo se crearán de nuevo en tu libreta predeterminada en la próxima sincronización.</string>
+    <string name="book_subtitle">%1$d contactos · %2$s</string>
+    <string name="book_private_badge">Privada</string>
+    <string name="book_public_badge">Pública</string>
+    <string name="book_actions">Acciones de la libreta de direcciones</string>
+
+    <string name="contacts_settings_title">Ajustes de contactos</string>
+    <string name="contacts_settings_device_section">Contactos del dispositivo</string>
+    <string name="contacts_settings_device_description">Lleva a tu Pod los contactos de tu teléfono y de tus cuentas de Google. Es una copia única — tus contactos del teléfono y de Google nunca se modifican.</string>
+    <string name="contacts_settings_device_import">Importar contactos del teléfono y de Google</string>
+    <string name="contacts_settings_device_import_subtitle">Copiar los contactos del dispositivo a tu Pod (una vez)</string>
+    <string name="contacts_device_import_notification_title">Importando contactos del dispositivo</string>
+    <string name="contacts_device_import_started">Importación iniciada — recibirás una notificación cuando termine</string>
+    <string name="contacts_device_import_empty">No se encontraron contactos del dispositivo para importar</string>
+    <string name="contacts_delete_all">Eliminar todos los contactos</string>
+    <string name="contacts_delete_all_subtitle">Quitar todos los contactos de este Pod</string>
+    <string name="contacts_delete_all_message">Esto elimina permanentemente todos los contactos de este Pod. No se puede deshacer.</string>
+    <string name="contacts_delete_all_done">%1$d contactos eliminados</string>
+    <string name="contacts_settings_files_section">Archivos</string>
+    <string name="contacts_settings_import_vcf">Importar desde un archivo .vcf</string>
+    <string name="contacts_settings_import_vcf_subtitle">Copiar contactos de un archivo vCard a tu Pod</string>
+    <string name="contacts_settings_export_vcf">Exportar a un archivo .vcf</string>
+    <string name="contacts_settings_export_vcf_subtitle">Guardar todos los contactos del Pod como archivo vCard</string>
+    <string name="contacts_settings_export_empty">No hay contactos en este Pod para exportar</string>
+    <string name="contacts_settings_mirror_info">Tus contactos del Pod también aparecen en la app Contactos de este teléfono bajo tu cuenta de Solid, una cuenta por cada WebID con sesión iniciada. Al cerrar la sesión se quitan del dispositivo.</string>
+    <string name="contacts_vcf_invalid">No se encontraron contactos en ese archivo</string>
+    <string name="contacts_import_progress">Importando %1$d de %2$d…</string>
+    <string name="contacts_import_notification_title">Importando contactos</string>
+    <string name="contacts_import_complete_title">Importación completada</string>
+    <string name="contacts_import_started">Importación iniciada — recibirás una notificación cuando termine</string>
+    <string name="contacts_import_done">%1$d importados, %2$d ya existían</string>
+    <string name="contacts_export_notification_title">Exportando contactos</string>
+    <string name="contacts_export_complete_title">Exportación completada</string>
+    <string name="contacts_export_progress">Exportando %1$d de %2$d…</string>
+    <string name="contacts_export_started">Exportación iniciada — recibirás una notificación cuando termine</string>
+    <string name="contacts_export_saved">Contactos exportados</string>
+    <string name="contacts_merge_title">Revisar duplicados</string>
+    <string name="contacts_merge_found">%1$d posibles duplicados por revisar</string>
+    <string name="contacts_merge_review_action">Revisar</string>
+    <string name="contacts_merge_empty_title">Sin duplicados</string>
+    <string name="contacts_merge_empty_subtitle">No encontramos contactos que parezcan la misma persona.</string>
+    <string name="contacts_merge_card_subtitle">%1$d contactos parecen la misma persona</string>
+    <string name="contacts_merge_survivor">Conservado</string>
+    <string name="contacts_merge_action">Combinar</string>
+    <string name="contacts_merge_dismiss">No son duplicados</string>
+    <string name="contacts_merge_done">Contactos combinados</string>
+    <string name="contacts_merge_untitled">Contacto sin nombre</string>
+    <string name="contacts_permission_title">Acceso a contactos</string>
+    <string name="contacts_permission_rationale">Solid Share necesita acceso a tus contactos para sincronizarlos con tu Pod y mantener los contactos de tu Pod disponibles en el dispositivo.</string>
+    <string name="contacts_permission_settings">El acceso a contactos está desactivado. Abre Ajustes y permite los contactos para Solid Share.</string>
+    <string name="contacts_permission_grant">Permitir acceso</string>
+
+    <!-- Contacts sync -->
+    <string name="contacts_sync_now">Sincronizar ahora</string>
+    <string name="contacts_sync_now_subtitle">Ejecutar ahora mismo una sincronización del Pod y del dispositivo</string>
+    <string name="contacts_sync_requested">Sincronización solicitada</string>
+
+    <!-- Add profile to contacts -->
+    <string name="contact_add_to_contacts">Añadir a contactos</string>
+    <string name="contact_add_added">Añadido a tus contactos</string>
+    <string name="contact_add_already_exists">Ya está en tus contactos</string>
+    <string name="contact_add_already_exists_named">%1$s ya está en tus contactos</string>
+    <string name="contact_add_own_profile">Esta es la cuenta que estás usando</string>
+
+    <!-- Share from contacts -->
+    <string name="share_pick_from_contacts">Elegir de los contactos</string>
+    <string name="share_contacts_empty_title">No hay contactos con WebID</string>
+    <string name="share_contacts_empty_subtitle">Añade perfiles de Solid a tus contactos escaneando su código QR.</string>
+
+    <!-- Entity sharing -->
+    <string name="share_ticket_title">Compartir entrada</string>
+    <string name="share_contact_title">Compartir contacto</string>
+    <string name="entity_kind_ticket">Entrada</string>
+    <string name="entity_kind_contact">Contacto</string>
+    <string name="entity_can_view">Puede ver</string>
+    <string name="entity_no_people">Aún no se ha compartido con nadie</string>
+    <string name="entity_share_created">Compartido</string>
+    <string name="public_pass_link">Enlace público del pase</string>
+    <string name="public_pass_link_desc">Cualquiera con el enlace puede descargar el archivo del pase</string>
+    <string name="public_pass_no_artifact_hint">Esta entrada no tiene un archivo de pase que compartir públicamente</string>
+    <string name="public_pass_prohibited_hint">El emisor no permite compartir este pase</string>
+    <string name="public_pass_show_link">Mostrar enlace</string>
+    <string name="public_pass_enabled">El enlace público del pase está activado</string>
+    <string name="public_pass_disabled">Enlace público del pase desactivado</string>
+    <string name="shared_ticket_title">Entrada compartida</string>
+    <string name="shared_contact_title">Contacto compartido</string>
+    <string name="shared_by_label">Compartido por %1$s</string>
+    <string name="add_to_my_wallet">Añadir a mi cartera</string>
+    <string name="add_to_my_contacts">Añadir a mis contactos</string>
+    <string name="already_in_wallet">Ya está en tu cartera</string>
+    <string name="added_to_wallet">Añadido a tu cartera</string>
+    <string name="entity_view_ticket">Ver entrada</string>
+    <string name="entity_view_contact">Ver contacto</string>
+
+    <!-- Wallet -->
+    <string name="wallet_title">Cartera</string>
+    <string name="wallet_upcoming">Próximos</string>
+    <string name="wallet_past">Caducados</string>
+    <string name="wallet_empty_title">Tu cartera está vacía</string>
+    <string name="wallet_empty_subtitle">Añade entradas y pases escaneando su código de barras, importando un archivo de pase o introduciéndolos a mano.</string>
+    <string name="wallet_add_ticket">Añadir entrada</string>
+    <string name="wallet_add_import">Importar archivo de pase</string>
+    <string name="wallet_add_manual">Introducir manualmente</string>
+    <string name="wallet_import_unreadable">No se pudo leer ese archivo de pase</string>
+
+    <!-- Ticket form & details -->
+    <string name="ticket_form_new_title">Nueva entrada</string>
+    <string name="ticket_form_edit_title">Editar entrada</string>
+    <string name="ticket_form_needs_title">Primero ponle un título a la entrada</string>
+    <string name="ticket_field_title">Título</string>
+    <string name="ticket_field_category">Categoría</string>
+    <string name="ticket_field_token">Contenido del código de barras</string>
+    <string name="ticket_field_barcode_format">Formato del código de barras</string>
+    <string name="ticket_field_event">Evento</string>
+    <string name="ticket_field_starts">Empieza</string>
+    <string name="ticket_field_ends">Termina</string>
+    <string name="ticket_field_venue">Lugar</string>
+    <string name="ticket_field_venue_address">Dirección del lugar</string>
+    <string name="ticket_field_seat">Asiento</string>
+    <string name="ticket_field_seat_section">Sección</string>
+    <string name="ticket_field_seat_row">Fila</string>
+    <string name="ticket_field_seat_number">Asiento</string>
+    <string name="ticket_field_gate">Puerta</string>
+    <string name="ticket_field_terminal">Terminal</string>
+    <string name="ticket_field_platform">Andén</string>
+    <string name="ticket_field_carrier">Compañía</string>
+    <string name="ticket_field_service_number">Número de vuelo / servicio</string>
+    <string name="ticket_field_from">Desde</string>
+    <string name="ticket_field_from_code">Código de origen</string>
+    <string name="ticket_field_to">Hasta</string>
+    <string name="ticket_field_to_code">Código de destino</string>
+    <string name="ticket_field_departure">Salida</string>
+    <string name="ticket_field_arrival">Llegada</string>
+    <string name="ticket_import_title">Añadir entrada</string>
+    <string name="ticket_import_loading">Leyendo tu entrada…</string>
+    <string name="ticket_import_none">No se encontró ninguna entrada</string>
+    <string name="ticket_import_none_subtitle">No encontramos ninguna entrada, tarjeta de embarque ni tarjeta en este archivo.</string>
+    <string name="wallet_expired_badge">Caducado</string>
+    <string name="wallet_refresh_failed">No se pudieron actualizar las entradas. Se muestran las copias guardadas.</string>
+    <string name="wallet_pending_sync">Esperando sincronización</string>
+    <string name="requires_connection">Necesita conexión</string>
+    <string name="pass_field_date">Fecha</string>
+    <string name="pass_field_seat">Asiento</string>
+    <string name="pass_field_flight">Vuelo</string>
+    <string name="pass_field_service">Servicio</string>
+    <string name="pass_field_holder">Titular</string>
+    <string name="pass_field_number">N.º</string>
+    <string name="pass_field_valid_until">Válido hasta</string>
+    <string name="pass_label_door">Puerta</string>
+    <string name="pass_label_boarding">Embarque</string>
+    <string name="pass_label_gate_closes">Cierre de puerta</string>
+    <string name="pass_label_class">Clase</string>
+    <string name="pass_label_group">Grupo</string>
+    <string name="pass_label_sequence">Secuencia</string>
+    <string name="pass_label_status">Estado</string>
+    <string name="pass_label_frequent_flyer">Viajero frecuente</string>
+    <string name="pass_label_program">Programa</string>
+    <string name="pass_label_balance">Saldo</string>
+    <string name="pass_label_zone">Zona</string>
+    <string name="ticket_field_performers">Artistas</string>
+    <string name="ticket_field_priority">Prioridad</string>
+    <string name="ticket_field_security">Seguridad</string>
+    <string name="ticket_field_member_number">Número de socio</string>
+    <string name="pass_value_front">Delante</string>
+    <string name="pass_value_rear">Detrás</string>
+    <string name="pass_value_economy">Turista</string>
+    <string name="pass_value_premium_economy">Turista premium</string>
+    <string name="pass_value_business">Business</string>
+    <string name="pass_value_first">Primera</string>
+    <string name="ticket_import_add">Añadir</string>
+    <string name="ticket_import_add_all">Añadir todo</string>
+    <string name="ticket_import_added">Añadido</string>
+    <string name="ticket_import_found_count">%1$d pases en este archivo</string>
+    <string name="ticket_untitled">Entrada sin título</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_edit">Editar</string>
+    <string name="ticket_field_number">Número de entrada</string>
+    <string name="ticket_field_holder">Titular de la entrada</string>
+    <string name="ticket_field_issuer">Emisor</string>
+    <string name="ticket_field_price">Precio</string>
+    <string name="ticket_field_currency">Moneda</string>
+    <string name="ticket_field_valid_from">Válido desde</string>
+    <string name="ticket_field_valid_through">Válido hasta</string>
+    <string name="ticket_field_notes">Notas</string>
+    <string name="ticket_barcode_description">Código de barras de la entrada</string>
+    <string name="ticket_delete_title">Eliminar entrada</string>
+    <string name="ticket_delete_message">\"%1$s\" se eliminará permanentemente de tu Pod.</string>
+    <string name="ticket_open_pass">Abrir el pase original</string>
+    <string name="ticket_no_viewer">Ninguna app de este dispositivo puede abrir el archivo del pase</string>
+    <string name="ticket_category_event">Evento</string>
+    <string name="ticket_category_flight">Vuelo</string>
+    <string name="ticket_category_train">Tren</string>
+    <string name="ticket_category_bus">Autobús</string>
+    <string name="ticket_category_boat">Barco</string>
+    <string name="ticket_category_cinema">Cine</string>
+    <string name="ticket_category_loyalty">Tarjeta de fidelidad</string>
+    <string name="ticket_category_coupon">Cupón</string>
+    <string name="ticket_category_generic">Pase</string>
+
+</resources>

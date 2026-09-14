@@ -2,6 +2,7 @@ package com.erfangholami.solidshare.domain.error
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.erfangholami.solidshare.util.AppLocales
 import com.erfangholami.solidshare.util.NetworkMonitor
 import com.erfangholami.solidshare.util.StringProvider
 import io.mockk.every
@@ -24,7 +25,7 @@ class ErrorPresenterTest {
     private val presenter: ErrorPresenter = run {
         val monitor = mockk<NetworkMonitor>()
         every { monitor.currentlyOnline() } returns true
-        ErrorPresenter(AppErrorMapper(monitor), StringProvider(context))
+        ErrorPresenter(AppErrorMapper(monitor), StringProvider(context, AppLocales(context)))
     }
 
     @Test

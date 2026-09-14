@@ -1,7 +1,7 @@
 <resources>
 
     <!-- App -->
-    <string name="app_name">Solid Share</string>
+    <string name="app_name" translatable="false">Solid Share</string>
 
     <!-- Common actions & labels -->
     <string name="cancel">Cancel</string>
@@ -46,7 +46,7 @@
     <string name="login_back_title">Welcome Back</string>
     <string name="login_or">OR</string>
     <string name="login_custom_issuer_label">Pod provider URL</string>
-    <string name="login_custom_issuer_placeholder">https://your-pod-server.example</string>
+    <string name="login_custom_issuer_placeholder" translatable="false">https://your-pod-server.example</string>
     <string name="choose_server">Choose Server</string>
     <string name="select_your_server">Select your server</string>
     <string name="welcome_back_subtitle">Choose a server to continue</string>
@@ -114,11 +114,11 @@
     <string name="details_modified">Modified</string>
     <string name="details_location">Location</string>
     <string name="details_access">Access</string>
-    <string name="details_url">URL</string>
+    <string name="details_url" translatable="false">URL</string>
     <string name="shared_with">Shared with</string>
     <string name="shared_with_loading">Checking who has access…</string>
     <string name="shared_with_none">Not shared with anyone yet</string>
-    <string name="shared_with_overflow">+%1$d</string>
+    <string name="shared_with_overflow" translatable="false">+%1$d</string>
 
     <!-- Manage sharing -->
     <string name="manage_access">Manage access</string>
@@ -159,7 +159,7 @@
     <string name="receiver_webid_placeholder">Type or paste receiver WebID…</string>
     <string name="paste">Paste</string>
     <string name="share_created_title">Share created</string>
-    <string name="share_summary">%1$s → %2$s</string>
+    <string name="share_summary" translatable="false">%1$s → %2$s</string>
     <string name="resource_prefix">Resource: %1$s</string>
     <string name="share_create_error_title">Couldn\'t create share</string>
     <string name="share_create_failed">Failed to create share</string>
@@ -262,8 +262,48 @@
     <string name="profile_field_organization">Organization</string>
     <string name="profile_field_email">Email</string>
     <string name="profile_field_phone">Phone</string>
-    <string name="profile_field_webid">WebID</string>
+    <string name="profile_field_webid" translatable="false">WebID</string>
     <string name="profile_field_pod_provider">Pod provider</string>
+
+    <!-- Language -->
+    <string name="language">Language</string>
+    <string name="language_system">Follow system</string>
+    <string name="language_summary_system">Follow system · %1$s</string>
+    <string name="language_name_en" translatable="false">English</string>
+    <string name="language_name_de" translatable="false">Deutsch</string>
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_fr" translatable="false">Français</string>
+    <string name="language_name_it" translatable="false">Italiano</string>
+
+    <!-- Resource types -->
+    <string name="type_folder">Folder</string>
+    <string name="type_file">File</string>
+    <string name="type_file_with_format">%1$s file</string>
+    <string name="type_image_format">%1$s image</string>
+    <string name="type_video_format">%1$s video</string>
+    <string name="type_audio_format">%1$s audio</string>
+    <string name="type_pdf_document">PDF document</string>
+    <string name="type_text_document">Text document</string>
+    <string name="type_html_document">HTML document</string>
+    <string name="type_css_stylesheet">CSS stylesheet</string>
+    <string name="type_javascript_file">JavaScript file</string>
+    <string name="type_markdown_document">Markdown document</string>
+    <string name="type_json_file">JSON file</string>
+    <string name="type_zip_archive">ZIP archive</string>
+    <string name="type_tar_archive">TAR archive</string>
+    <string name="type_gzip_archive">GZIP archive</string>
+    <string name="type_word_document">Word document</string>
+    <string name="type_spreadsheet">Spreadsheet</string>
+    <string name="type_presentation">Presentation</string>
+    <string name="type_short_image">Image</string>
+    <string name="type_short_video">Video</string>
+    <string name="type_short_audio">Audio</string>
+    <string name="type_short_pdf">PDF</string>
+    <string name="type_short_sheet">Sheet</string>
+    <string name="type_short_slides">Slides</string>
+    <string name="type_short_doc">Doc</string>
+    <string name="type_short_archive">Archive</string>
+    <string name="type_short_code">Code</string>
 
     <!-- Share profile & QR -->
     <string name="share_my_profile">Share my profile</string>
@@ -354,7 +394,7 @@
     <string name="notifications_reject_title">Reject request</string>
     <string name="notifications_reject_reason_hint">Reason (optional)</string>
     <string name="notifications_reject_reason_prompt">Optionally send %1$s a reason.</string>
-    <string name="notifications_summary_quoted">\"%1$s\"</string>
+    <string name="notifications_summary_quoted" translatable="false">\"%1$s\"</string>
 
     <!-- Transfer notifications -->
     <string name="transfer_downloading">Downloading %1$s</string>
@@ -561,7 +601,7 @@
     <string name="contact_type_home">Home</string>
     <string name="contact_type_work">Work</string>
     <string name="contact_phone_type_mobile">Mobile</string>
-    <string name="contact_phone_type_fax">Fax</string>
+    <string name="contact_phone_type_fax" translatable="false">Fax</string>
     <string name="contact_phone_type_pager">Pager</string>
     <string name="contact_address_label">Address</string>
     <string name="contact_po_box_label">PO Box %1$s</string>
@@ -575,12 +615,12 @@
     <string name="contact_languages_label">Languages</string>
     <string name="contact_links_label">Links</string>
     <string name="contact_groups_label">Groups</string>
-    <string name="contact_webid_label">WebID</string>
+    <string name="contact_webid_label" translatable="false">WebID</string>
     <string name="contact_view_profile">View Solid profile</string>
     <string name="contact_delete_title">Delete contact</string>
     <string name="contact_delete_message">"%1$s" will be permanently deleted from your pod and this device.</string>
     <string name="contact_link_type_homepage">Homepage</string>
-    <string name="contact_link_type_webid">WebID</string>
+    <string name="contact_link_type_webid" translatable="false">WebID</string>
     <string name="contact_link_type_publicid">Public ID</string>
 
     <!-- Contacts settings -->
@@ -690,7 +730,7 @@
     <string name="added_to_wallet">Added to your wallet</string>
     <string name="entity_view_ticket">View ticket</string>
     <string name="entity_view_contact">View contact</string>
-    <string name="entity_chip_label">%1$s · %2$s</string>
+    <string name="entity_chip_label" translatable="false">%1$s · %2$s</string>
 
     <!-- Wallet -->
     <string name="wallet_title">Wallet</string>
@@ -761,7 +801,7 @@
     <string name="ticket_field_priority">Priority</string>
     <string name="ticket_field_security">Security</string>
     <string name="ticket_field_member_number">Member number</string>
-    <string name="ticket_field_wifi">Wi-Fi</string>
+    <string name="ticket_field_wifi" translatable="false">Wi-Fi</string>
     <string name="pass_value_front">Front</string>
     <string name="pass_value_rear">Rear</string>
     <string name="pass_value_economy">Economy</string>

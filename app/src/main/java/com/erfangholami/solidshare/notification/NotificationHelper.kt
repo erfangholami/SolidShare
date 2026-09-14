@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.presentation.MainActivity
+import com.erfangholami.solidshare.util.AppLocales
 
 object NotificationHelper {
 
@@ -253,7 +254,7 @@ object NotificationHelper {
     ): Notification {
         val indeterminate = progress < 0
         return NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.transfer_downloading, fileName))
+            .setContentTitle(AppLocales.localized(context).getString(R.string.transfer_downloading, fileName))
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(BRAND_COLOR)
             .setProgress(100, if (indeterminate) 0 else progress, indeterminate)
@@ -272,7 +273,7 @@ object NotificationHelper {
     ): Notification {
         val indeterminate = progress < 0
         return NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.transfer_uploading))
+            .setContentTitle(AppLocales.localized(context).getString(R.string.transfer_uploading))
             .setContentText(fileName)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(BRAND_COLOR)
@@ -302,7 +303,7 @@ object NotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         return NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.transfer_download_complete))
+            .setContentTitle(AppLocales.localized(context).getString(R.string.transfer_download_complete))
             .setContentText(fileName)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(BRAND_COLOR)
@@ -318,7 +319,7 @@ object NotificationHelper {
         webId: String? = null,
     ): Notification {
         return NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setContentTitle(context.getString(R.string.transfer_upload_complete))
+            .setContentTitle(AppLocales.localized(context).getString(R.string.transfer_upload_complete))
             .setContentText(fileName)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(BRAND_COLOR)

@@ -107,7 +107,7 @@ internal fun ContainerItemRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = item.getItemSubtitle(item.itemCount?.let { itemCountLabel(it) }),
+                text = item.subtitle(item.itemCount?.let { itemCountLabel(it) }),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -193,7 +193,7 @@ internal fun ContainerItemCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = item.getItemSubtitle(item.itemCount?.let { itemCountLabel(it) }),
+                    text = item.subtitle(item.itemCount?.let { itemCountLabel(it) }),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

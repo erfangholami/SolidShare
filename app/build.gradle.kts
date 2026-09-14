@@ -108,6 +108,18 @@ android {
         compose = true
     }
 
+    androidResources {
+        localeFilters += listOf("en", "de", "es", "fr", "it")
+    }
+
+    // The in-app language switch needs every language on the device, so the Play bundle must not
+    // split resources by locale — Play would otherwise install only the phone's language.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         // The published APK must byte-match F-Droid's rebuild, so never strip the native libs that
         // arrive inside AARs — stripped output depends on which NDK, if any, the build host has.
@@ -189,6 +201,7 @@ dependencies {
 
 
     implementation(libs.google.android.material)
+    implementation(libs.androidx.appcompat)
 
     //Compose
     implementation(platform(libs.androidx.compose.bom))

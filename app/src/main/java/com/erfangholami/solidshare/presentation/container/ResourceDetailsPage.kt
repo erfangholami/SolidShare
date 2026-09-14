@@ -210,7 +210,7 @@ private fun ResourcePreview(item: ContainerItem) {
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = item.shortTypeLabel(),
+            text = item.resourceType.shortLabel,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -227,16 +227,17 @@ private fun DetailsCard(item: ContainerItem, onCopyUrl: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
         )
         Spacer(Modifier.height(8.dp))
+        val locale = currentLocale()
         DetailRow(stringResource(R.string.details_name), item.name)
         DetailRow(stringResource(R.string.details_type), item.typeLabel())
-        item.sizeLabel()?.let { DetailRow(stringResource(R.string.details_size), it) }
+        item.sizeLabel(locale)?.let { DetailRow(stringResource(R.string.details_size), it) }
         if (item.isContainer) {
             item.itemCount?.let {
                 DetailRow(stringResource(R.string.details_items), itemCountLabel(it))
             }
         }
-        item.createdLabel()?.let { DetailRow(stringResource(R.string.details_created), it) }
-        item.modifiedLabel()?.let { DetailRow(stringResource(R.string.details_modified), it) }
+        item.createdLabel(locale)?.let { DetailRow(stringResource(R.string.details_created), it) }
+        item.modifiedLabel(locale)?.let { DetailRow(stringResource(R.string.details_modified), it) }
         item.parentContainerName()?.let { DetailRow(stringResource(R.string.details_location), it) }
         DetailRow(stringResource(R.string.details_access), accessLabel(item.access))
         UrlRow(url = item.identifier, onCopy = onCopyUrl)

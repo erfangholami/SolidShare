@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.AlertDialog
@@ -72,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.domain.model.PublicProfile
+import com.erfangholami.solidshare.domain.model.AppLanguage
 import com.erfangholami.solidshare.domain.model.ThemeMode
 import com.erfangholami.solidshare.presentation.components.AccountRow
 import com.erfangholami.solidshare.presentation.components.AddAccountRow
@@ -100,9 +102,12 @@ fun Profile(
     val activeWebId by viewModel.activeWebId.collectAsStateWithLifecycle()
     val publicProfile by viewModel.publicProfile.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val language by viewModel.language.collectAsStateWithLifecycle()
+    val effectiveLanguage by viewModel.effectiveLanguage.collectAsStateWithLifecycle()
     val isOnline by rememberIsOnline()
 
     var showAppearanceSheet by rememberSaveable { mutableStateOf(false) }
+    var showLanguageSheet by rememberSaveable { mutableStateOf(false) }
     var showAboutSheet by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(navigateToLogin) {
@@ -241,6 +246,15 @@ fun Profile(
 
                 SettingsCard(
                     onAppearanceClick = { showAppearanceSheet = true },
+                    languageSummary = if (language == AppLanguage.SYSTEM) {
+                        stringResource(
+                            R.string.language_summary_system,
+                            stringResource(effectiveLanguage.labelRes()),
+                        )
+                    } else {
+                        stringResource(language.labelRes())
+                    },
+                    onLanguageClick = { showLanguageSheet = true },
                     onAboutClick = { showAboutSheet = true },
                     onLogoutClick = { viewModel.logout() },
                     onLogoutAllClick = { viewModel.logoutAll() },
@@ -260,6 +274,17 @@ fun Profile(
                 showAppearanceSheet = false
             },
             onDismiss = { showAppearanceSheet = false },
+        )
+    }
+
+    if (showLanguageSheet) {
+        LanguageSheet(
+            current = language,
+            onSelect = {
+                showLanguageSheet = false
+                viewModel.setLanguage(it)
+            },
+            onDismiss = { showLanguageSheet = false },
         )
     }
 
@@ -327,6 +352,8 @@ private fun AccountsCard(
 @Composable
 private fun SettingsCard(
     onAppearanceClick: () -> Unit,
+    languageSummary: String,
+    onLanguageClick: () -> Unit,
     onAboutClick: () -> Unit,
     onLogoutClick: () -> Unit,
     onLogoutAllClick: () -> Unit,
@@ -343,6 +370,13 @@ private fun SettingsCard(
                 icon = Icons.Outlined.DarkMode,
                 label = stringResource(R.string.appearance),
                 onClick = onAppearanceClick,
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+            SettingRow(
+                icon = Icons.Outlined.Language,
+                label = stringResource(R.string.language),
+                onClick = onLanguageClick,
+                supporting = languageSummary,
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
             SettingRow(
@@ -379,6 +413,7 @@ private fun SettingRow(
     onClick: () -> Unit,
     tintError: Boolean = false,
     showChevron: Boolean = true,
+    supporting: String? = null,
 ) {
     val tint = if (tintError) MaterialTheme.colorScheme.error
     else MaterialTheme.colorScheme.onSurface
@@ -392,12 +427,20 @@ private fun SettingRow(
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(16.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            color = tint,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = tint,
+            )
+            if (supporting != null) {
+                Text(
+                    text = supporting,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         if (showChevron) {
             Icon(
                 Icons.Filled.ChevronRight,
@@ -443,6 +486,44 @@ private fun AppearanceSheet(
                     RadioButton(selected = mode == current, onClick = { onSelect(mode) })
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(labelRes), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguageSheet(
+    current: AppLanguage,
+    onSelect: (AppLanguage) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val options = remember { listOf(AppLanguage.SYSTEM) + AppLanguage.supported }
+
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        Column(modifier = Modifier.padding(bottom = 16.dp)) {
+            Text(
+                stringResource(R.string.language),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            )
+            options.forEach { language ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onSelect(language) }
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = language == current, onClick = { onSelect(language) })
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        stringResource(language.labelRes()),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
                 }
             }
         }
@@ -585,6 +666,8 @@ private fun SettingsCardPreview() {
         Column(modifier = Modifier.padding(16.dp)) {
             SettingsCard(
                 onAppearanceClick = {},
+                languageSummary = "Follow system · English",
+                onLanguageClick = {},
                 onAboutClick = {},
                 onLogoutClick = {},
                 onLogoutAllClick = {},

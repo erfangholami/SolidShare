@@ -75,6 +75,11 @@ added is in [CHANGELOG.md](CHANGELOG.md).
 - **Every write queues** and drains by itself when the connection comes back
 - **Pin a file** to keep its content available offline
 
+### Languages
+
+- **English, German, Spanish, French and Italian** — the app follows the phone language and falls
+  back to English, and the Profile page lets you pick one explicitly
+
 ### Free software
 
 - **Two builds** — a Play build with crash reporting, and the F-Droid build, fully free software

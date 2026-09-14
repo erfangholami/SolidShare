@@ -10,6 +10,10 @@ import java.util.Locale
 import kotlin.math.ln
 import kotlin.math.pow
 
+private const val SAME_YEAR_PATTERN = "MMM d"
+private const val WITH_YEAR_PATTERN = "MMM d, yyyy"
+private const val FULL_TIMESTAMP_PATTERN = "MMM d, yyyy, HH:mm"
+
 @Serializable
 data class ContainerItem(
     val identifier: String,
@@ -26,47 +30,17 @@ data class ContainerItem(
     val createdTime: Long? = null,
     val itemCount: Int? = null,
 ) {
-    fun getItemSubtitle(itemCountLabel: String? = null): String {
-        if (isContainer) {
-            val date = lastModified?.let(::formatLastModified)
-            return listOfNotNull("Folder", itemCountLabel, date).joinToString(" · ")
-        }
-        val type = when {
-            mimeType != null -> formatMimeType(mimeType)
-            extension != null -> "${extension.uppercase()} File"
-            else -> "File"
-        }
-        val size = sizeLabel()
-        val date = lastModified?.let(::formatLastModified)
-        return listOfNotNull(type, size, date).joinToString(" · ")
-    }
+    fun sizeLabel(locale: Locale = Locale.getDefault()): String? =
+        sizeBytes?.takeIf { it > 0 }?.let { formatFileSize(it, locale) }
 
-    fun typeLabel(): String = when {
-        isContainer -> "Folder"
-        mimeType != null -> formatMimeType(mimeType)
-        extension != null -> "${extension.uppercase()} File"
-        else -> "File"
-    }
+    fun lastModifiedLabel(locale: Locale = Locale.getDefault()): String? =
+        lastModified?.let { formatLastModified(it, locale) }
 
-    fun shortTypeLabel(): String = when (resourceType) {
-        ResourceType.FOLDER -> "Folder"
-        ResourceType.IMAGE -> "Image"
-        ResourceType.VIDEO -> "Video"
-        ResourceType.AUDIO -> "Audio"
-        ResourceType.PDF -> "PDF"
-        ResourceType.SPREADSHEET -> "Sheet"
-        ResourceType.PRESENTATION -> "Slides"
-        ResourceType.DOCUMENT -> "Doc"
-        ResourceType.ZIP -> "Archive"
-        ResourceType.CODE -> "Code"
-        ResourceType.OTHERS -> "File"
-    }
+    fun modifiedLabel(locale: Locale = Locale.getDefault()): String? =
+        lastModified?.let { formatFullTimestamp(it, locale) }
 
-    fun sizeLabel(): String? = sizeBytes?.takeIf { it > 0 }?.let(::formatFileSize)
-
-    fun modifiedLabel(): String? = lastModified?.let(::formatFullTimestamp)
-
-    fun createdLabel(): String? = createdTime?.let(::formatFullTimestamp)
+    fun createdLabel(locale: Locale = Locale.getDefault()): String? =
+        createdTime?.let { formatFullTimestamp(it, locale) }
 
     fun parentContainerName(): String? {
         val withoutLast = identifier.trimEnd('/').substringBeforeLast('/', "")
@@ -141,51 +115,21 @@ fun getResourceType(isContainer: Boolean, mimeType: String?, extension: String?)
     }
 }
 
-private fun formatFileSize(bytes: Long): String {
+private fun formatFileSize(bytes: Long, locale: Locale): String {
     if (bytes < 1024) return "$bytes B"
     val units = arrayOf("KB", "MB", "GB", "TB")
     val exp = (ln(bytes.toDouble()) / ln(1024.0)).toInt().coerceIn(1, units.size)
     val value = bytes / 1024.0.pow(exp.toDouble())
-    return String.format(Locale.getDefault(), "%.1f %s", value, units[exp - 1])
+    return String.format(locale, "%.1f %s", value, units[exp - 1])
 }
 
-private val sameYearFormatter = DateTimeFormatter.ofPattern("MMM d", Locale.getDefault())
-private val withYearFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
-private val fullTimestampFormatter =
-    DateTimeFormatter.ofPattern("MMM d, yyyy, HH:mm", Locale.getDefault())
-
-private fun formatLastModified(epochMillis: Long): String {
+private fun formatLastModified(epochMillis: Long, locale: Locale): String {
     val date = Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()).toLocalDate()
-    val formatter = if (date.year == LocalDate.now().year) sameYearFormatter else withYearFormatter
-    return date.format(formatter)
+    val pattern = if (date.year == LocalDate.now().year) SAME_YEAR_PATTERN else WITH_YEAR_PATTERN
+    return date.format(DateTimeFormatter.ofPattern(pattern, locale))
 }
 
-private fun formatFullTimestamp(epochMillis: Long): String =
-    Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()).format(fullTimestampFormatter)
-
-private fun formatMimeType(mime: String): String = when {
-    mime.startsWith("image/") -> "${mime.substringAfter("image/").uppercase().take(8)} Image"
-    mime.startsWith("video/") -> "${mime.substringAfter("video/").uppercase().take(8)} Video"
-    mime.startsWith("audio/") -> "${mime.substringAfter("audio/").uppercase().take(8)} Audio"
-    mime == "application/pdf" -> "PDF Document"
-    mime.startsWith("text/") -> when (mime.substringAfter("text/")) {
-        "plain" -> "Text Document"
-        "html" -> "HTML Document"
-        "css" -> "CSS Stylesheet"
-        "javascript" -> "JavaScript File"
-        "markdown" -> "Markdown Document"
-        else -> "${mime.substringAfter("text/").replaceFirstChar { it.uppercase() }} File"
-    }
-
-    mime == "application/json" -> "JSON File"
-    mime.contains("zip") -> "ZIP Archive"
-    mime.contains("tar") -> "TAR Archive"
-    mime.contains("gzip") -> "GZIP Archive"
-    mime.contains("word") || mime.contains("document") -> "Word Document"
-    mime.contains("sheet") || mime.contains("excel") -> "Spreadsheet"
-    mime.contains("presentation") || mime.contains("powerpoint") -> "Presentation"
-    else -> {
-        val sub = mime.substringAfter("/").replace(Regex("[+;].*"), "")
-        if (sub.length in 1..16) "${sub.replaceFirstChar { it.uppercase() }} File" else "File"
-    }
-}
+private fun formatFullTimestamp(epochMillis: Long, locale: Locale): String =
+    Instant.ofEpochMilli(epochMillis)
+        .atZone(ZoneId.systemDefault())
+        .format(DateTimeFormatter.ofPattern(FULL_TIMESTAMP_PATTERN, locale))

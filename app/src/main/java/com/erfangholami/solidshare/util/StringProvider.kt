@@ -9,8 +9,11 @@ import javax.inject.Singleton
 @Singleton
 class StringProvider @Inject constructor(
     @param:ApplicationContext private val context: Context,
+    private val appLocales: AppLocales,
 ) {
-    fun getString(@StringRes id: Int, vararg formatArgs: Any): String =
-        if (formatArgs.isEmpty()) context.getString(id)
-        else context.getString(id, *formatArgs)
+    fun getString(@StringRes id: Int, vararg formatArgs: Any): String {
+        val localized = appLocales.localize(context)
+        return if (formatArgs.isEmpty()) localized.getString(id)
+        else localized.getString(id, *formatArgs)
+    }
 }

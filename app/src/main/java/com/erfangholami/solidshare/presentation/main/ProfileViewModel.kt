@@ -14,12 +14,16 @@ import com.erfangholami.solidshare.data.repo.file.FileRepository
 import com.erfangholami.solidshare.data.repo.outbox.OutboxRepository
 import com.erfangholami.solidshare.data.repo.settings.SettingsRepository
 import com.erfangholami.solidshare.domain.model.PublicProfile
+import com.erfangholami.solidshare.domain.model.AppLanguage
 import com.erfangholami.solidshare.domain.model.ThemeMode
+import com.erfangholami.solidshare.util.AppLocales
 import com.erfangholami.solidshare.presentation.login.LoginViewModel
 import com.erfangholami.solidshare.telemetry.AuthAnalytics
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -36,6 +40,7 @@ class ProfileViewModel @Inject constructor(
     private val dataModules: DataModuleRegistry,
     private val authAnalytics: AuthAnalytics,
     private val errors: ErrorPresenter,
+    private val appLocales: AppLocales,
 ) : ViewModel() {
 
     val accounts: StateFlow<List<PublicProfile>> = authRepository.loggedInProfilesFlow
@@ -54,6 +59,18 @@ class ProfileViewModel @Inject constructor(
     val themeMode: StateFlow<ThemeMode> = settingsRepository.getSettingPreferences()
         .map { it.themeMode }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
+
+    private val _language = MutableStateFlow(appLocales.selected())
+    val language: StateFlow<AppLanguage> = _language.asStateFlow()
+
+    private val _effectiveLanguage = MutableStateFlow(appLocales.effective())
+    val effectiveLanguage: StateFlow<AppLanguage> = _effectiveLanguage.asStateFlow()
+
+    fun setLanguage(language: AppLanguage) {
+        appLocales.apply(language)
+        _language.value = appLocales.selected()
+        _effectiveLanguage.value = appLocales.effective()
+    }
 
     val logoutLoading = mutableStateOf(false)
 
