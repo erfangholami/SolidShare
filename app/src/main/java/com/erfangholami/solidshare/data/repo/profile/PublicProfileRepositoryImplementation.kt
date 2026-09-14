@@ -1,6 +1,7 @@
 package com.erfangholami.solidshare.data.repo.profile
 
 import com.erfangholami.androidsolidservices.api.resource.SolidResourceManager
+import com.erfangholami.androidsolidservices.api.resource.writableProfileDocument
 import com.erfangholami.androidsolidservices.shared.result.SolidResult
 import com.erfangholami.androidsolidservices.shared.model.profile.SolidAccount
 import com.erfangholami.androidsolidservices.shared.model.profile.WebId
@@ -65,7 +66,10 @@ class PublicProfileRepositoryImplementation @Inject constructor(
         edits: ProfileEdits,
     ): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val docUri = webId.substringBefore("#")
+            val docUri = when (val r = resourceManager.writableProfileDocument(webId)) {
+                is SolidResult.Success -> r.value
+                is SolidResult.Failure -> throw r.error.asException()
+            }
             val original = when (val r = resourceManager.read(webId, docUri, WebId::class.java)) {
                 is SolidResult.Success -> r.value
                 is SolidResult.Failure -> throw r.error.asException()
