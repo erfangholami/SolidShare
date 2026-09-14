@@ -1,8 +1,7 @@
 package com.erfangholami.solidshare.presentation.notifications
 
 import android.Manifest
-import android.content.ActivityNotFoundException
-import android.content.Intent
+
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -77,7 +76,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
+
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.erfangholami.solidshare.R
@@ -101,6 +100,7 @@ import com.erfangholami.solidshare.presentation.sharing.displayNameForUri
 import com.erfangholami.solidshare.presentation.sharing.resourceTypeForUri
 import com.erfangholami.solidshare.presentation.sharing.shortenWebId
 import com.erfangholami.solidshare.presentation.theme.AppTheme
+import com.erfangholami.solidshare.presentation.util.openDownloadedFile
 import com.erfangholami.solidshare.util.formatRelativeTime
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -139,18 +139,7 @@ fun NotificationsPage(
         viewModel.openEvent.collect { event ->
             when (event) {
                 is NotificationsViewModel.OpenEvent.OpenFile -> {
-                    val uri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.provider",
-                        event.file,
-                    )
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(uri, event.mimeType)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    try {
-                        context.startActivity(Intent.createChooser(intent, openWithChooser))
-                    } catch (_: ActivityNotFoundException) {
+                    if (!context.openDownloadedFile(event.file, event.mimeType, openWithChooser)) {
                         viewModel.showNotice(noAppMsg)
                     }
                 }

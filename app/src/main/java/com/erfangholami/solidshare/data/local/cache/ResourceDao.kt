@@ -26,6 +26,13 @@ interface ResourceDao {
     )
     fun observeErrorUris(webId: String): Flow<List<String>>
 
+    @Query(
+        "SELECT * FROM cached_resource WHERE webId = :webId AND isContainer = 0 " +
+            "AND syncState != 'PENDING_DELETE' AND lastModified IS NOT NULL " +
+            "ORDER BY lastModified DESC LIMIT :limit",
+    )
+    fun observeRecentlyModified(webId: String, limit: Int): Flow<List<CachedResourceEntity>>
+
     @Upsert
     suspend fun upsert(item: CachedResourceEntity)
 

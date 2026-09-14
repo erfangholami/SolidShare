@@ -1,8 +1,10 @@
 package com.erfangholami.solidshare.presentation.notifications
 
 import androidx.compose.runtime.Immutable
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.data.repo.auth.AuthRepository
 import com.erfangholami.solidshare.data.repo.file.FileRepository
@@ -20,6 +22,7 @@ import com.erfangholami.solidshare.domain.model.NotificationItem
 import com.erfangholami.solidshare.domain.model.NotificationKind
 import com.erfangholami.solidshare.domain.model.ShareMode
 import com.erfangholami.solidshare.domain.model.ShareRequest
+import com.erfangholami.solidshare.presentation.navigation.NotificationsRoute
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityRegistry
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityUi
 import com.erfangholami.solidshare.presentation.sharing.displayNameForUri
@@ -47,6 +50,7 @@ enum class NotificationTab { ALL, UNREAD, REQUESTS }
 
 @HiltViewModel
 class NotificationsViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
     private val stringProvider: StringProvider,
     private val authRepository: AuthRepository,
     private val notificationsRepository: NotificationsRepository,
@@ -84,7 +88,9 @@ class NotificationsViewModel @Inject constructor(
 
     fun entityUiFor(typeIri: String?): SharedEntityUi? = entityRegistry.forType(typeIri)
 
-    private val _uiState = MutableStateFlow(UiState())
+    private val initialTab: NotificationTab = savedStateHandle.toRoute<NotificationsRoute>().tab
+
+    private val _uiState = MutableStateFlow(UiState(selectedTab = initialTab))
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 
     private val _openEvent = MutableSharedFlow<OpenEvent>()
@@ -102,7 +108,7 @@ class NotificationsViewModel @Inject constructor(
                 .collect { webId ->
                     val isSwitch = currentWebId != null && currentWebId != webId
                     currentWebId = webId
-                    if (isSwitch) _uiState.value = UiState()
+                    if (isSwitch) _uiState.value = UiState(selectedTab = initialTab)
                     load(webId, isRefresh = false)
                 }
         }

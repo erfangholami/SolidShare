@@ -26,10 +26,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.erfangholami.solidshare.R
-import com.erfangholami.solidshare.presentation.navigation.ContactsRoute
 import com.erfangholami.solidshare.presentation.navigation.MainNavItem
 import com.erfangholami.solidshare.presentation.navigation.ScanRoute
-import com.erfangholami.solidshare.presentation.navigation.WalletRoute
 import com.erfangholami.solidshare.presentation.permissions.rememberPermissionGate
 import com.erfangholami.solidshare.presentation.rememberIsOnline
 import kotlinx.coroutines.launch
@@ -104,6 +102,14 @@ fun MainPage(
         }
     }
 
+    val openScan: () -> Unit = {
+        if (isOnline) {
+            parentNavController.navigate(ScanRoute)
+        } else {
+            scope.launch { snackbarHostState.showSnackbar(offlineScanMessage) }
+        }
+    }
+
     LaunchedEffect(pendingContainer) {
         if (pendingContainer != null) changeTab(MainNavItem.Directory)
     }
@@ -132,13 +138,7 @@ fun MainPage(
                 items = bottomItems,
                 currentDestination = nestedEntry?.destination,
                 onItemClick = changeTab,
-                onAddClick = {
-                    if (isOnline) {
-                        parentNavController.navigate(ScanRoute)
-                    } else {
-                        scope.launch { snackbarHostState.showSnackbar(offlineScanMessage) }
-                    }
-                },
+                onAddClick = openScan,
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -153,7 +153,10 @@ fun MainPage(
             composable<MainNavItem.Home> {
                 Home(
                     viewModel = hiltViewModel<HomeViewModel>(),
+                    shareViewModel = shareViewModel,
                     onOpen = { route -> parentNavController.navigate(route) },
+                    onOpenTab = changeTab,
+                    onScan = openScan,
                 )
             }
             composable<MainNavItem.Directory> {

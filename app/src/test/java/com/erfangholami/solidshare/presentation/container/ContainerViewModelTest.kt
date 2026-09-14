@@ -98,6 +98,7 @@ class ContainerViewModelTest {
                 resourceManager = resourceManager,
                 resourceDao = resourceDao,
                 blobDao = blobDao,
+                recentOpenDao = db.recentOpenDao(),
                 keyManager = keyManager,
                 networkMonitor = networkMonitor,
             ),

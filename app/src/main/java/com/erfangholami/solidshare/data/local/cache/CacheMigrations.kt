@@ -95,3 +95,21 @@ val MIGRATION_6_7: Migration = object : Migration(6, 7) {
         db.execSQL("DROP TABLE IF EXISTS `cached_ticket`")
     }
 }
+
+/**
+ * Adds the `recent_open` table behind the Home page's "recently opened" list.
+ *
+ * The table only records which cached files the user opened and when; every other table is
+ * left as it is, so the queues and caches survive the bump untouched.
+ */
+val MIGRATION_7_8: Migration = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `recent_open` (" +
+                "`webId` TEXT NOT NULL, " +
+                "`identifier` TEXT NOT NULL, " +
+                "`openedAt` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`webId`, `identifier`))",
+        )
+    }
+}

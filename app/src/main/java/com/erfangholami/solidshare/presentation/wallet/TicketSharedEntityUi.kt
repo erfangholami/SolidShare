@@ -11,6 +11,7 @@ import com.erfangholami.solidshare.presentation.navigation.SharedTicketRoute
 import com.erfangholami.solidshare.presentation.navigation.TicketSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.WalletRoute
 import com.erfangholami.solidshare.presentation.sharing.HomeModuleCard
+import com.erfangholami.solidshare.presentation.sharing.HomeQuickAction
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityUi
 import javax.inject.Inject
 
@@ -26,7 +27,17 @@ class TicketSharedEntityUi @Inject constructor(
         icon = Icons.Filled.AccountBalanceWallet,
         titleRes = R.string.home_card_wallet_title,
         subtitleRes = R.string.home_card_wallet_subtitle,
-        route = WalletRoute,
+        route = WalletRoute(),
+        content = { onOpen -> WalletHomeCardContent(onOpen) },
+    )
+
+    override val homeQuickActions: List<HomeQuickAction> = listOf(
+        HomeQuickAction(
+            order = 10,
+            icon = Icons.Filled.ConfirmationNumber,
+            labelRes = R.string.home_action_add_ticket,
+            route = WalletRoute(openAdd = true),
+        ),
     )
 
     override fun receivedShareRoute(resourceUri: String, ownerWebId: String?): Any =

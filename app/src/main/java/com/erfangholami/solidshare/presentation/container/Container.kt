@@ -38,6 +38,7 @@ import com.erfangholami.solidshare.presentation.components.ResourceActionsSheet
 import com.erfangholami.solidshare.presentation.permissions.rememberPermissionGate
 import com.erfangholami.solidshare.presentation.sharing.ShareLinkPanel
 import com.erfangholami.solidshare.presentation.util.copyText
+import com.erfangholami.solidshare.presentation.util.openDownloadedFile
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -93,24 +94,8 @@ fun Container(
         viewModel.fileOpenEvent.collect { event ->
             when (event) {
                 is ContainerViewModel.FileOpenEvent.OpenFile -> {
-                    val uri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.provider",
-                        event.file,
-                    )
-                    val type = event.mimeType
-                        .takeIf { it.isNotBlank() && it != "application/octet-stream" }
-                        ?: "*/*"
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(uri, type)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    try {
-                        context.startActivity(Intent.createChooser(intent, openWithChooser))
-                    } catch (_: ActivityNotFoundException) {
-                        scope.launch {
-                            snackbarHostState.showSnackbar(noAppMsg)
-                        }
+                    if (!context.openDownloadedFile(event.file, event.mimeType, openWithChooser)) {
+                        scope.launch { snackbarHostState.showSnackbar(noAppMsg) }
                     }
                 }
 

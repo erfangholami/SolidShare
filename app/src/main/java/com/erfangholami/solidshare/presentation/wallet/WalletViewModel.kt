@@ -16,7 +16,6 @@ import com.erfangholami.solidshare.domain.error.rethrowIfCancellation
 import com.erfangholami.solidshare.util.StringProvider
 import com.erfangholami.solidshare.worker.PassRefreshWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,22 +86,13 @@ class WalletViewModel @Inject constructor(
         observedWebId = webId
         observeJob = viewModelScope.launch {
             ticketsRepository.observeTickets(webId).collect { tickets ->
-                val now = Instant.now()
-                val (upcoming, past) = tickets.partition { ticket ->
-                    val reference = ticketInstantOrNull(ticket.eventStart)
-                        ?: ticketInstantOrNull(ticket.validThrough)
-                    reference == null || !reference.isBefore(now)
-                }
+                val (upcoming, past) = tickets.splitUpcoming()
                 _state.update {
                     it.copy(
                         loading = it.loading && tickets.isEmpty(),
                         error = null,
-                        upcoming = upcoming.sortedBy { t ->
-                            ticketInstantOrNull(t.eventStart) ?: Instant.MAX
-                        },
-                        past = past.sortedByDescending { t ->
-                            ticketInstantOrNull(t.eventStart) ?: Instant.MIN
-                        },
+                        upcoming = upcoming,
+                        past = past,
                     )
                 }
             }

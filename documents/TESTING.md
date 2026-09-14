@@ -57,8 +57,9 @@ The one non-empty baseline is honest rather than tolerated, and it is named in
 | Read cache | `data/repo/file/FileRepositoryCacheTest` | Offline serving of a null-ETag cached blob **with no network call** (the weak-ETag fix); observe/cache round-trip; pin and unpin without re-downloading; clear-on-logout removes rows *and* files |
 | Resource DAO | `data/local/cache/ResourceDaoTest` | `PENDING_DELETE` excluded from listings; `replaceContainer` never clobbers a locally-pending row the server still lists; folders-first ordering; per-WebID purge |
 | Blob DAO | `data/local/cache/BlobDaoTest` | LRU ordering excludes pinned and pending-upload blobs |
+| Recent-open DAO | `data/local/cache/RecentOpenDaoTest` | Newest-first join with the resource cache; folders, pending-delete and uncached rows excluded; re-opening moves a file to the front; `trim` and per-WebID purge |
 | Outbox DAO | `data/local/cache/OutboxDaoTest` | `nextActionable` skips future retries and ignores `ERROR`/`IN_FLIGHT`; `resetInFlight`; `deleteByTarget` |
-| Migrations | `data/local/cache/CacheMigrationTest` | Both folds into the generic tables carry queued writes across, including a provisional offline create |
+| Migrations | `data/local/cache/CacheMigrationTest` | Both folds into the generic tables carry queued writes across, including a provisional offline create; `recent_open` arrives empty with the queues untouched; the migrated schema equals what Room generates |
 | Converters and mappers | `CacheConvertersTest`, `CacheMappersTest` | Enum/list/access round-trips; lossless entity↔domain mapping |
 | Sync badge | `presentation/container/SyncBadgeTest` | Precedence: error > pending > offline > none |
 

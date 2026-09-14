@@ -11,8 +11,9 @@ import androidx.room.TypeConverters
         OutboxOpEntity::class,
         CachedEntityEntity::class,
         ModuleOutboxOpEntity::class,
+        RecentOpenEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = false,
 )
 @TypeConverters(CacheConverters::class)
@@ -22,4 +23,5 @@ abstract class SolidCacheDatabase : RoomDatabase() {
     abstract fun outboxDao(): OutboxDao
     abstract fun cachedEntityDao(): CachedEntityDao
     abstract fun moduleOutboxDao(): ModuleOutboxDao
+    abstract fun recentOpenDao(): RecentOpenDao
 }

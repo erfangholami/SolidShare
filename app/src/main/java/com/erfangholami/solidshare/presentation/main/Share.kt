@@ -1,7 +1,5 @@
 package com.erfangholami.solidshare.presentation.main
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -55,12 +53,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,7 +75,6 @@ import com.erfangholami.solidshare.presentation.navigation.ManageSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.NotificationsRoute
 import com.erfangholami.solidshare.presentation.navigation.PublicProfileRoute
 import com.erfangholami.solidshare.presentation.navigation.ResourceDetailsRoute
-import com.erfangholami.solidshare.presentation.navigation.SharedContainerRoute
 import com.erfangholami.solidshare.presentation.notifications.TopBarNotificationBell
 import com.erfangholami.solidshare.presentation.sharing.ShareLinkPanel
 import com.erfangholami.solidshare.presentation.sharing.displayNameForUri
@@ -108,10 +103,8 @@ fun Share(
     val ownedResource by viewModel.ownedResource.collectAsStateWithLifecycle()
     val isOnline by rememberIsOnline()
 
-    val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    val openWithChooser = stringResource(R.string.open_with_chooser)
     val noAppMsg = stringResource(R.string.no_app_to_open)
     val linkCopiedMsg = stringResource(R.string.link_copied)
 
@@ -121,39 +114,11 @@ fun Share(
         viewModel.load()
     }
 
-    LaunchedEffect(Unit) {
-        viewModel.openEvent.collect { event ->
-            when (event) {
-                is ShareViewModel.OpenEvent.OpenFile -> {
-                    val uri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.provider",
-                        event.file,
-                    )
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(uri, event.mimeType)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    try {
-                        context.startActivity(Intent.createChooser(intent, openWithChooser))
-                    } catch (_: ActivityNotFoundException) {
-                        viewModel.showNotice(noAppMsg)
-                    }
-                }
-
-                is ShareViewModel.OpenEvent.BrowseContainer ->
-                    navController.navigate(
-                        SharedContainerRoute(
-                            containerUrl = event.containerUrl,
-                            ownerWebId = event.ownerWebId,
-                        ),
-                    )
-
-                is ShareViewModel.OpenEvent.OpenEntity ->
-                    navController.navigate(event.route)
-            }
-        }
-    }
+    HandleShareOpenEvents(
+        viewModel = viewModel,
+        onNavigate = { route -> navController.navigate(route) },
+        onNoApp = { viewModel.showNotice(noAppMsg) },
+    )
 
     var selectedTab by rememberSaveable { mutableStateOf(0) }
     var qrSharePayload by remember { mutableStateOf<QrPayload?>(null) }
@@ -221,7 +186,7 @@ fun Share(
                         }
                     }
                     TopBarNotificationBell(
-                        onClick = { navController.navigate(NotificationsRoute) },
+                        onClick = { navController.navigate(NotificationsRoute()) },
                     )
                     AccountSwitcherCircle(
                         activeProfile = activeProfile,

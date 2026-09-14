@@ -191,4 +191,27 @@ class ResourceDaoTest {
         assertNull(dao.findByIdentifier(TEST_WEB_ID, TEST_CONTAINER + "mine"))
         assertNotNull(dao.findByIdentifier(other, TEST_CONTAINER + "theirs"))
     }
+
+    @Test
+    fun observeRecentlyModified_listsFilesNewestFirst_excludingFoldersAndDeleted() = runTest {
+        dao.upsertAll(
+            listOf(
+                resourceEntity("old.txt").copy(lastModified = 1_000L),
+                resourceEntity("new.txt").copy(lastModified = 3_000L),
+                resourceEntity("mid.txt").copy(lastModified = 2_000L),
+                resourceEntity("undated.txt").copy(lastModified = null),
+                resourceEntity("folder", isContainer = true).copy(lastModified = 9_000L),
+                resourceEntity("gone.txt", syncState = SyncState.PENDING_DELETE).copy(lastModified = 8_000L),
+            ),
+        )
+
+        assertEquals(
+            listOf("new.txt", "mid.txt"),
+            dao.observeRecentlyModified(TEST_WEB_ID, 2).first().map { it.name },
+        )
+        assertEquals(
+            listOf("new.txt", "mid.txt", "old.txt"),
+            dao.observeRecentlyModified(TEST_WEB_ID, 10).first().map { it.name },
+        )
+    }
 }

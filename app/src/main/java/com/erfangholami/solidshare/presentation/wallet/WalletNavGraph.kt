@@ -12,6 +12,7 @@ import com.erfangholami.solidshare.presentation.navigation.WalletRoute
 import com.erfangholami.solidshare.presentation.navigation.ticketEditTypeMap
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.toRoute
 import com.erfangholami.solidshare.presentation.navigation.NavGraphContributor
 import javax.inject.Inject
 
@@ -27,8 +28,12 @@ class WalletNavGraph @Inject constructor() : NavGraphContributor {
                 popExitTransition = {
                     slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End)
                 },
-            ) {
-                WalletPage(navController, hiltViewModel<WalletViewModel>())
+            ) { entry ->
+                WalletPage(
+                    navController = navController,
+                    viewModel = hiltViewModel<WalletViewModel>(),
+                    openAdd = entry.toRoute<WalletRoute>().openAdd,
+                )
             }
             composable<TicketDetailRoute>(
                 enterTransition = {

@@ -100,8 +100,10 @@ MainNavItem (Scaffold + NavigationBar)
 `MainPage` takes the app-level `parentNavController` and creates its own `nestedNavController` for
 the bottom tabs. Tab composables that navigate outside Main are given the parent controller.
 
-Home is the data-module hub: a greeting plus one card per module, and those cards come from
-`SharedEntityRegistry.homeCards()` rather than being listed in `Home.kt`.
+Home is the overview tab ([HOME.md](HOME.md)): a greeting, a sync strip, quick actions, the inbox
+row, recent files, one card per data module and a sharing card. The module cards and the module
+quick actions come from `SharedEntityRegistry` rather than being listed in `Home.kt`, and a card may
+carry live content the module renders itself.
 
 ### A read, end to end
 

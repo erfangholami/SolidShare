@@ -185,7 +185,7 @@ fun Profile(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TopBarNotificationBell(
-                    onClick = { navController.navigate(NotificationsRoute) },
+                    onClick = { navController.navigate(NotificationsRoute()) },
                 )
             }
 

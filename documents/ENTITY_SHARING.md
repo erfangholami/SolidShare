@@ -98,14 +98,16 @@ interface SharedEntityUi {
     val icon: ImageVector
     @get:StringRes val kindLabelRes: Int
     val homeCard: HomeModuleCard? get() = null
+    val homeQuickActions: List<HomeQuickAction> get() = emptyList()
     fun receivedShareRoute(resourceUri: String, ownerWebId: String?): Any
     fun manageShareRoute(resourceUri: String): Any
     suspend fun resolveName(webId: String, resourceUri: String): String? = null
 }
 ```
 
-`SharedEntityRegistry.forType(typeIri)` is the only lookup, and `homeCards()` is where the Home
-hub's cards come from. Handlers: `TicketSharedEntityUi`, `ContactSharedEntityUi`.
+`SharedEntityRegistry.forType(typeIri)` is the only lookup; `homeCards()` and `homeQuickActions()`
+are where Home's module cards and quick-action tiles come from ([HOME.md](HOME.md)). Handlers:
+`TicketSharedEntityUi`, `ContactSharedEntityUi`.
 
 The rule this exists to enforce: **no generic surface names a module.** The Share tab, the
 notifications hub, the confirm-access sheet and Home all go through the registry, and

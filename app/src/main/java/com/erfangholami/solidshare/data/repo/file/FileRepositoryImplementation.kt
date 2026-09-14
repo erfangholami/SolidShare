@@ -25,6 +25,8 @@ import com.erfangholami.solidshare.data.local.cache.BlobDao
 import com.erfangholami.solidshare.data.local.cache.BlobState
 import com.erfangholami.solidshare.data.local.cache.CacheKeyManager
 import com.erfangholami.solidshare.data.local.cache.CachedBlobEntity
+import com.erfangholami.solidshare.data.local.cache.RecentOpenDao
+import com.erfangholami.solidshare.data.local.cache.RecentOpenEntity
 import com.erfangholami.solidshare.data.local.cache.ResourceDao
 import com.erfangholami.solidshare.data.local.cache.toCacheEntity
 import com.erfangholami.solidshare.data.local.cache.toDomain
@@ -57,6 +59,7 @@ class FileRepositoryImplementation @Inject constructor(
     private val resourceManager: SolidResourceManager,
     private val resourceDao: ResourceDao,
     private val blobDao: BlobDao,
+    private val recentOpenDao: RecentOpenDao,
     private val keyManager: CacheKeyManager,
     private val networkMonitor: NetworkMonitor,
 ) : FileRepository {
@@ -271,6 +274,17 @@ class FileRepositoryImplementation @Inject constructor(
     override fun observeErrorUris(webId: String): Flow<List<String>> =
         resourceDao.observeErrorUris(webId)
 
+    override fun observeRecentlyModified(webId: String, limit: Int): Flow<List<ContainerItem>> =
+        resourceDao.observeRecentlyModified(webId, limit).map { rows -> rows.map { it.toDomain() } }
+
+    override fun observeRecentlyOpened(webId: String, limit: Int): Flow<List<ContainerItem>> =
+        recentOpenDao.observeRecentlyOpened(webId, limit).map { rows -> rows.map { it.toDomain() } }
+
+    override suspend fun recordOpened(webId: String, fileUrl: String) {
+        recentOpenDao.upsert(RecentOpenEntity(webId, fileUrl, System.currentTimeMillis()))
+        recentOpenDao.trim(webId, RECENT_OPEN_KEEP)
+    }
+
     override suspend fun pinOffline(webId: String, fileUrl: String) {
         if (blobDao.find(webId, fileUrl) == null) downloadFile(webId, fileUrl)
         blobDao.setPinned(webId, fileUrl, true)
@@ -286,6 +300,7 @@ class FileRepositoryImplementation @Inject constructor(
         }
         blobDao.purgeRowsForWebId(webId)
         resourceDao.purgeForWebId(webId)
+        recentOpenDao.purgeForWebId(webId)
     }
 
     private suspend fun persistBlob(
@@ -582,6 +597,7 @@ class FileRepositoryImplementation @Inject constructor(
 
     companion object {
         private const val MAX_PARALLEL_HEADS = 8
+        private const val RECENT_OPEN_KEEP = 50
         private const val MAX_BLOB_CACHE_BYTES = 512L * 1024 * 1024
         private const val BLOB_DIR = "blob_cache"
         private const val OPEN_DIR = "open"

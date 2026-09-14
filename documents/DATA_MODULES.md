@@ -36,7 +36,7 @@ The one on-device shape the app owns is the encrypted cache, described in §2.
 | `DataModuleLifecycle` | `data/repo/datamodule/DataModuleLifecycle.kt` | `moduleId`, `drain(webId)`, `clearCache(webId)` — implemented by each module's repository interface. |
 | `DataModuleRegistry` | `data/repo/datamodule/DataModuleRegistry.kt` | Fan-out over every registered module: clear all caches for a WebID, drain everything the outbox reports as pending. |
 | `ModuleOutboxWorker` | `worker/ModuleOutboxWorker.kt` | One worker for every module, driven entirely by the registry. |
-| `SharedEntityUi` / `SharedEntityRegistry` | `presentation/sharing/SharedEntityUi.kt` | The per-module UI descriptor: icon, kind label, home hub card, the routes for a received or managed share, and how to resolve an entity's display name. |
+| `SharedEntityUi` / `SharedEntityRegistry` | `presentation/sharing/SharedEntityUi.kt` | The per-module UI descriptor: icon, kind label, home hub card (optionally with live `content` the module renders itself), Home quick actions, the routes for a received or managed share, and how to resolve an entity's display name. |
 | `ReceiverPickerContributor` | `presentation/sharing/ReceiverPicker.kt` | Lets a module contribute the "pick a receiver from my data" sheet without sharing code importing that module. |
 
 ### What a module still writes
@@ -107,7 +107,9 @@ Adding a module means writing its files and registering them. Concretely:
    module id, so **no schema change and no database version bump, for either**.
 4. Screens, ViewModels and routes.
 5. A `SharedEntityUi` implementation if the module's entities are shareable, with a `homeCard` if
-   it deserves a hub card.
+   it deserves a hub card — give it `content` for live content under the header, the way Wallet
+   shows its next pass — and `homeQuickActions` for tiles in Home's quick-action row
+   ([HOME.md](HOME.md)).
 6. A `NavGraphContributor` — your destinations, living in your own package
    (`ContactsNavGraph`, `WalletNavGraph` are the two examples).
 7. A `ScanContributor`, if the module claims QR payloads, deep links or open-with files
@@ -119,7 +121,7 @@ Adding a module means writing its files and registering them. Concretely:
    `di/EntityShareModule.kt`, plus the repository binding in `di/RepositoryModule.kt`.
 
 Every one of those is a **new** file plus a binding line. No generic file changes shape: `Home`
-reads its cards from the registry, the Share tab and the notifications hub route through it,
+reads its cards and quick actions from the registry, the Share tab and the notifications hub route through it,
 `ConfirmAccessViewModel` asks it for a display name, the outbox worker drains through
 `DataModuleRegistry`, and `AppNavHost` iterates `NavGraphRegistry`. Both architecture-test
 baselines are empty, so the next module that reaches for a generic file fails the build.

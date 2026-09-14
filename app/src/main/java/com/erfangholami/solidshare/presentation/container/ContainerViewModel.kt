@@ -229,6 +229,9 @@ class ContainerViewModel @Inject constructor(
                     return@launch
                 }
                 val downloaded = fileRepository.downloadFile(webId, item.identifier)
+                if (operation == AppOperation.OPEN_FILE) {
+                    runCatching { fileRepository.recordOpened(webId, item.identifier) }
+                }
                 _fileOpenEvent.emit(event(File(downloaded.path), downloaded.mimeType))
             } catch (e: Exception) {
                 e.rethrowIfCancellation()

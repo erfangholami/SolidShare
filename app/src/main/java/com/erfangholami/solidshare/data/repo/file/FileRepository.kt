@@ -74,6 +74,21 @@ interface FileRepository {
         webId: String,
     ): Flow<List<String>>
 
+    fun observeRecentlyModified(
+        webId: String,
+        limit: Int,
+    ): Flow<List<ContainerItem>>
+
+    fun observeRecentlyOpened(
+        webId: String,
+        limit: Int,
+    ): Flow<List<ContainerItem>>
+
+    suspend fun recordOpened(
+        webId: String,
+        fileUrl: String,
+    )
+
     suspend fun pinOffline(
         webId: String,
         fileUrl: String,

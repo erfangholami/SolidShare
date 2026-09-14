@@ -71,7 +71,7 @@ fun Files(
                 },
                 actions = {
                     TopBarNotificationBell(
-                        onClick = { navController.navigate(NotificationsRoute) },
+                        onClick = { navController.navigate(NotificationsRoute()) },
                     )
                     AccountSwitcherCircle(
                         activeProfile = activeProfile,

@@ -7,8 +7,10 @@ import com.erfangholami.solidshare.data.local.cache.CachedEntityDao
 import com.erfangholami.solidshare.data.local.cache.CacheKeyManager
 import com.erfangholami.solidshare.data.local.cache.MIGRATION_5_6
 import com.erfangholami.solidshare.data.local.cache.MIGRATION_6_7
+import com.erfangholami.solidshare.data.local.cache.MIGRATION_7_8
 import com.erfangholami.solidshare.data.local.cache.ModuleOutboxDao
 import com.erfangholami.solidshare.data.local.cache.OutboxDao
+import com.erfangholami.solidshare.data.local.cache.RecentOpenDao
 import com.erfangholami.solidshare.data.local.cache.ResourceDao
 import com.erfangholami.solidshare.data.local.cache.SolidCacheDatabase
 import dagger.Module
@@ -57,10 +59,14 @@ object CacheModule {
     fun provideModuleOutboxDao(database: SolidCacheDatabase): ModuleOutboxDao =
         database.moduleOutboxDao()
 
+    @Provides
+    fun provideRecentOpenDao(database: SolidCacheDatabase): RecentOpenDao =
+        database.recentOpenDao()
+
     private fun open(context: Context, passphrase: ByteArray): SolidCacheDatabase =
         Room.databaseBuilder(context, SolidCacheDatabase::class.java, DATABASE_NAME)
             .openHelperFactory(SupportOpenHelperFactory(passphrase))
-            .addMigrations(MIGRATION_5_6, MIGRATION_6_7)
+            .addMigrations(MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 }

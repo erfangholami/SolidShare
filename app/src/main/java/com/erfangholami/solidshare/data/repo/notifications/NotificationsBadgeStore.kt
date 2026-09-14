@@ -4,6 +4,7 @@ import android.util.Log
 import com.erfangholami.solidshare.data.repo.auth.AuthRepository
 import com.erfangholami.solidshare.data.repo.settings.SettingsRepository
 import com.erfangholami.solidshare.domain.model.NotificationItem
+import com.erfangholami.solidshare.domain.model.NotificationKind
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +26,7 @@ import javax.inject.Singleton
 
 data class NotificationsBadgeState(
     val unreadCount: Int = 0,
+    val requestCount: Int = 0,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -41,7 +43,10 @@ class NotificationsBadgeStore @Inject constructor(
 
     val state: StateFlow<NotificationsBadgeState> =
         combine(itemsFlow(), lastSeenFlow()) { items, lastSeen ->
-            NotificationsBadgeState(unreadCount = unreadCount(items, lastSeen))
+            NotificationsBadgeState(
+                unreadCount = unreadCount(items, lastSeen),
+                requestCount = items.count { it.kind == NotificationKind.ACCESS_REQUEST },
+            )
         }.stateIn(scope, SharingStarted.WhileSubscribed(5_000L), NotificationsBadgeState())
 
     fun refresh() {

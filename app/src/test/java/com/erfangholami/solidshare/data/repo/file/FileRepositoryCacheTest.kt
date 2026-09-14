@@ -72,6 +72,7 @@ class FileRepositoryCacheTest {
             resourceManager = resourceManager,
             resourceDao = resourceDao,
             blobDao = blobDao,
+            recentOpenDao = db.recentOpenDao(),
             keyManager = keyManager,
             networkMonitor = networkMonitor,
         )
@@ -79,6 +80,18 @@ class FileRepositoryCacheTest {
 
     @After
     fun tearDown() = db.close()
+
+    @Test
+    fun recordOpened_surfacesTheFileInRecentlyOpened() = runTest {
+        resourceDao.upsertAll(listOf(resourceEntity("a"), resourceEntity("b"), resourceEntity("c")))
+
+        repo.recordOpened(TEST_WEB_ID, TEST_CONTAINER + "a")
+        repo.recordOpened(TEST_WEB_ID, TEST_CONTAINER + "b")
+
+        val recent = repo.observeRecentlyOpened(TEST_WEB_ID, 5).first()
+        assertEquals(setOf("a", "b"), recent.map { it.name }.toSet())
+        assertTrue(repo.observeRecentlyModified(TEST_WEB_ID, 5).first().map { it.name }.containsAll(listOf("a", "b", "c")))
+    }
 
     @Test
     fun observeContainer_emitsCachedItemsAsDomain() = runTest {

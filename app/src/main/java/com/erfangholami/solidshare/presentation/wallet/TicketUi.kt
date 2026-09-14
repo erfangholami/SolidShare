@@ -29,6 +29,7 @@ import com.erfangholami.solidshare.data.passimport.normalizePassDateTime
 import com.erfangholami.solidshare.domain.model.TicketBarcodeFormat
 import com.erfangholami.solidshare.domain.model.Ticket
 import com.erfangholami.solidshare.domain.model.TicketCategory
+import com.erfangholami.solidshare.domain.model.TicketSummaryItem
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -113,6 +114,23 @@ fun isTicketExpired(ticket: Ticket, now: Instant = Instant.now()): Boolean {
     val reference = ticketInstantOrNull(ticket.event?.start ?: ticket.journey?.from?.time)
         ?: return false
     return reference.isBefore(now)
+}
+
+/**
+ * Splits tickets into (upcoming, past) around [now], each half sorted the way the wallet lists
+ * them: upcoming soonest first, past most recent first. A ticket with no usable date counts as
+ * upcoming, so it never silently disappears into the past.
+ */
+fun List<TicketSummaryItem>.splitUpcoming(
+    now: Instant = Instant.now(),
+): Pair<List<TicketSummaryItem>, List<TicketSummaryItem>> {
+    val (upcoming, past) = partition { ticket ->
+        val reference = ticketInstantOrNull(ticket.eventStart)
+            ?: ticketInstantOrNull(ticket.validThrough)
+        reference == null || !reference.isBefore(now)
+    }
+    return upcoming.sortedBy { ticketInstantOrNull(it.eventStart) ?: Instant.MAX } to
+        past.sortedByDescending { ticketInstantOrNull(it.eventStart) ?: Instant.MIN }
 }
 
 fun ticketInstantOrNull(raw: String?): Instant? {

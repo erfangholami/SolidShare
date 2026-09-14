@@ -15,7 +15,7 @@ The one deliberate exception is sharing, which is online-only for a reason state
 
 Offline support owns nothing on the pod. It owns one thing on the device: `solid_cache.db`, a Room
 database encrypted with SQLCipher (the passphrase is generated once and held in the Android
-Keystore by `data/local/cache/CacheKeyManager.kt`), currently at **version 7**, with five tables:
+Keystore by `data/local/cache/CacheKeyManager.kt`), currently at **version 8**, with six tables:
 
 | Table | Entity | Holds |
 |---|---|---|
@@ -24,6 +24,7 @@ Keystore by `data/local/cache/CacheKeyManager.kt`), currently at **version 7**, 
 | `outbox_op` | `OutboxOpEntity` | The **file** queue: `UPLOAD` · `CREATE_FOLDER` · `DELETE` · `COPY`, each with a blob path for pending bytes |
 | `cached_entity` | `CachedEntityEntity` | Every data module's rows: PK `(module, webId, uri)`, generic `sortKey` / `groupKey` / `searchText`, everything else in `detailJson` |
 | `module_outbox_op` | `ModuleOutboxOpEntity` | Every data module's queue: `(module, webId, type, payload, status, attempts, nextRetryAt, …)` with module-defined `type` and `payload` strings |
+| `recent_open` | `RecentOpenEntity` | The files the user opened, per WebID, with `openedAt` — joined with `cached_resource` for Home's *Recently opened* list ([HOME.md](HOME.md)) |
 
 Blob bytes live outside the database as encrypted files in app-private storage; the row holds the
 path. `TicketBlobStore` is the same idea for pass images and `.pkpass` artifacts.
@@ -165,8 +166,9 @@ Cached rows are rebuildable from the pod; queued writes are the user's unsynced 
 nowhere else. `MIGRATION_5_6` folded the per-module queues into `module_outbox_op` carrying every
 queued row across, and `MIGRATION_6_7` did the same for the caches into `cached_entity`. Because
 both tables are now module-agnostic, a new module needs no schema change at all — the class of bug
-is gone rather than managed. The destructive fallback remains only for a database with no path at
-all. **Never bump the version without a real migration.**
+is gone rather than managed. `MIGRATION_7_8` added `recent_open` the same way: one `CREATE TABLE`,
+nothing dropped. The destructive fallback remains only for a database with no path at all.
+**Never bump the version without a real migration.**
 
 ## 5. Extension points
 

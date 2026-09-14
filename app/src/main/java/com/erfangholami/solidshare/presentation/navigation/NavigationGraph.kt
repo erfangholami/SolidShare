@@ -35,6 +35,7 @@ import com.erfangholami.solidshare.presentation.login.LoginViewModel
 import com.erfangholami.solidshare.presentation.main.EditProfile
 import com.erfangholami.solidshare.presentation.main.EditProfileViewModel
 import com.erfangholami.solidshare.presentation.main.MainPage
+import com.erfangholami.solidshare.presentation.notifications.NotificationTab
 import com.erfangholami.solidshare.presentation.notifications.NotificationsPage
 import com.erfangholami.solidshare.presentation.notifications.NotificationsViewModel
 import com.erfangholami.solidshare.presentation.onboard.Onboarding
@@ -74,7 +75,7 @@ fun AppNavHost(
         if (navController.currentDestination?.isOnMain() != true) {
             navController.currentBackStackEntryFlow.first { it.destination.isOnMain() }
         }
-        navController.navigate(NotificationsRoute)
+        navController.navigate(NotificationsRoute())
         onOpenNotificationsHandled()
     }
     LaunchedEffect(openContacts) {
@@ -325,7 +326,7 @@ data class ManageSharingRoute(
 )
 
 @Serializable
-object NotificationsRoute
+data class NotificationsRoute(val tab: NotificationTab = NotificationTab.ALL)
 
 @Serializable
 object ContactsRoute
@@ -355,7 +356,7 @@ data class SharedContactRoute(
 )
 
 @Serializable
-object WalletRoute
+data class WalletRoute(val openAdd: Boolean = false)
 
 @Serializable
 data class TicketDetailRoute(val ticketUri: String)

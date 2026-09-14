@@ -176,9 +176,26 @@ class CacheMigrationTest {
     }
 
     @Test
+    fun `the recent-open table arrives empty and leaves the queues alone`() {
+        insertLegacy("ticket_outbox_op", webId = ALICE, type = "CREATE", payload = "{}")
+
+        MIGRATION_5_6.migrate(db)
+        MIGRATION_6_7.migrate(db)
+        MIGRATION_7_8.migrate(db)
+
+        assertTrue(tableExists("recent_open"))
+        db.query("SELECT COUNT(*) FROM recent_open").use {
+            assertTrue(it.moveToFirst())
+            assertEquals(0, it.getInt(0))
+        }
+        assertEquals(1, readModuleOutbox().size)
+    }
+
+    @Test
     fun `the migrated tables are exactly what Room itself would create`() {
         MIGRATION_5_6.migrate(db)
         MIGRATION_6_7.migrate(db)
+        MIGRATION_7_8.migrate(db)
 
         val context = ApplicationProvider.getApplicationContext<Context>()
         val fresh = Room.inMemoryDatabaseBuilder(context, SolidCacheDatabase::class.java)
@@ -186,7 +203,7 @@ class CacheMigrationTest {
             .build()
         try {
             val freshDb = fresh.openHelper.writableDatabase
-            listOf("cached_entity", "module_outbox_op").forEach { table ->
+            listOf("cached_entity", "module_outbox_op", "recent_open").forEach { table ->
                 assertEquals(
                     "migration DDL for `$table` must match Room's expected schema, or every " +
                         "upgrading device throws at first open",
