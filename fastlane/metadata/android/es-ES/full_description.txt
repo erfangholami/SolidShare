@@ -1,0 +1,51 @@
+Solid Share acerca el ecosistema Solid a los usuarios de Android de a pie. Inicia sesión con tu pod de Solid y úsalo como cartera de datos personal: explora y gestiona tus archivos, guarda en él tu libreta de direcciones y tus entradas y pases, y comparte lo que quieras con quien tú elijas.
+
+Solid es un estándar web abierto para almacenes de datos personales, llamados pods. Tu pod es tuyo: elige un proveedor o monta el tuyo propio. Solid Share no tiene servidor propio: la app habla directamente con tu pod, y nada de lo que guardas pasa por nosotros.
+
+ARCHIVOS
+
+* Explora carpetas y recursos en lista o cuadrícula, ordenados por nombre, tipo o fecha
+* Sube desde el almacenamiento del dispositivo, o haz una foto o un vídeo y súbelo al momento
+* Descarga recursos y ábrelos con cualquier app compatible
+* Duplica un archivo o una carpeta como copia privada, accesible solo para ti
+
+COMPARTIR
+
+* Da acceso a cualquier archivo o carpeta a un usuario de Solid concreto (por WebID) o a cualquiera con el enlace
+* Niveles de acceso Ver, Añadir y Editar en lugar de los crudos Read, Append y Write
+* Cada recurso compartido genera un código QR y un enlace que abre directamente en la app
+* Dos listas en tu pod: lo que has compartido y lo que han compartido contigo
+* Amplía, reduce o revoca un acceso en cualquier momento; el destinatario se entera cuando cambia
+* Pide acceso al propietario cuando un recurso te lo deniega, y acepta o rechaza tú mismo las solicitudes que recibas
+* Funciona entre servidores Solid, con Web Access Control y Access Control Policy como alternativa
+
+CARTERA
+
+* Entradas de eventos, tarjetas de embarque, entradas de cine, tarjetas de fidelidad y cupones, guardados como recursos Solid normales de tu propiedad
+* Importación de archivos .pkpass de Apple Wallet, leídos por completo, con el archivo original guardado en tu pod junto a la entrada
+* Códigos de barras regenerados en la misma simbología que usó el emisor, para que los escáneres de acceso lean exactamente el mismo código, con más brillo de pantalla al abrirlos
+* Los pases con servicio web del emisor se mantienen actualizados solos
+* Un formato abierto de QR de entradas, para que cualquier emisor ofrezca «añadir al pod» con un toque y sin integración
+
+CONTACTOS
+
+* Tu libreta de direcciones en tu pod, en el vocabulario vCard estándar, con ida y vuelta completa
+* Sincronización bidireccional con la app Contactos del teléfono, una cuenta de Android por pod
+* Importa desde las cuentas del teléfono o desde un archivo .vcf, y exporta todo de vuelta
+* Los posibles duplicados se proponen para revisión y solo se combinan cuando tú lo dices, nunca en silencio
+
+SIN CONEXIÓN
+
+* Todo lo que has visto está en el dispositivo, en una base de datos cifrada, y se abre sin conexión
+* Cada escritura se pone en cola y se envía sola cuando vuelve la conexión
+* Fija un archivo para mantener su contenido disponible sin conexión
+
+CUENTAS
+
+* Inicia sesión en varios pods a la vez y cambia entre ellos
+* Inrupt, Solid Community, Data Pod o cualquier URL de emisor OIDC personalizada
+* Una sesión caducada es un estado, no un cierre de sesión: reconecta con un toque y tus datos siguen en su sitio
+
+Solid Share es software libre bajo licencia MIT. Se distribuye en dos compilaciones: la de F-Droid no enlaza ninguna dependencia propietaria, y la de Google Play añade informes de fallos.
+
+Código fuente: https://github.com/erfangholami/SolidShare

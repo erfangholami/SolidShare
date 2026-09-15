@@ -244,6 +244,14 @@ fastlane/metadata/android/en-US/
     └── phoneScreenshots/     # 30 × 1080×2340, shown in filename order
 ```
 
+The same layout exists for `de-DE`, `es-ES`, `fr-FR` and `it-IT`, text files only: the title and
+both descriptions, and from `v0.5.0` (`500.txt`) onwards a changelog per release, since that is the
+first release the app itself speaks those languages in. Releases up to 0.4.4 keep English-only
+changelogs; a store shows a changelog only for the release it was published with, so translating
+the old ones would change nothing. Images are not duplicated; both stores fall back to the `en-US`
+ones. A translated changelog obeys the same 500-character cap, and the release workflow checks
+every locale that has a file for the version being tagged.
+
 Two conventions matter. **A changelog is named after its `versionCode`**, which the build derives
 from the tag as `major × 10000 + minor × 100 + patch` — so `v0.4.0` is `400.txt` and `v0.4.1` is
 `401.txt`. Every new tag needs its own file, or that release ships with no "what's new"; check the

@@ -158,6 +158,20 @@ jobs:
           fi
           echo "$file ok ($chars characters)"
 
+      # Translated changelogs are optional — a locale without one falls back to en-US — but one that
+      # exists must fit the same cap, or the store rejects the whole listing update.
+      - name: Check the translated store changelogs for this version
+        run: |
+          for file in fastlane/metadata/android/*/changelogs/${{ steps.version.outputs.code }}.txt; do
+            [ -s "$file" ] || continue
+            chars=$(tr -d '\n' < "$file" | wc -c | tr -d ' ')
+            if [ "$chars" -gt 500 ]; then
+              echo "::error::$file is $chars characters; F-Droid and Play both cap it at 500."
+              exit 1
+            fi
+            echo "$file ok ($chars characters)"
+          done
+
       # Flavours are built as separate tasks: `assembleRelease` would build both at once and the two
       # dex merges together exhaust the default daemon heap.
       - name: Build FOSS APK
