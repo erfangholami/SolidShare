@@ -110,6 +110,88 @@
             </intent-filter>
         </activity>
 
+        <!--
+            An uninstalled app must not keep a grant. ACTION_PACKAGE_FULLY_REMOVED is one of the
+            few implicit broadcasts a manifest receiver may still register for, and it arrives
+            only when the package is gone for good rather than being replaced by an update.
+        -->
+        <receiver
+            android:name=".ipc.AppRemovedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            The consent screen the client SDK's AuthorizeWithSolid contract launches. The
+            DEFAULT category is required: the SDK sends an Intent with an action and a package
+            but no component, and activity resolution only matches filters that declare it.
+        -->
+        <activity
+            android:name=".presentation.apps.AppAuthorizeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.SolidShare.Dialog">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.AUTHORIZE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            The five services other apps reach through the AndroidSolidServices client SDK.
+            They are bound by action, never by class name, so these classes can move. No
+            android:permission guards them: the guard is the grant the user approved, which
+            the host library checks on every verb, and a custom permission would add nothing
+            a malicious app could not declare for itself.
+        -->
+        <service
+            android:name=".ipc.SolidShareAuthenticatorService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.AUTHENTICATOR" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ipc.SolidShareResourceService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.RESOURCES" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ipc.SolidShareDataModulesService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.DATA_MODULES" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ipc.SolidShareSharingService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.SHARING" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".ipc.SolidShareNotificationsService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.erfangholami.androidsolidservices.action.NOTIFICATIONS" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".sync.SolidAuthenticatorService"
             android:exported="false">

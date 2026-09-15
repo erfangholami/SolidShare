@@ -453,6 +453,9 @@
     <string name="op_load_pod_providers">Impossible de charger les fournisseurs de Pods</string>
     <string name="op_load_profile">Impossible de charger le profil</string>
     <string name="op_update_profile">Impossible de mettre à jour votre profil</string>
+    <string name="op_load_app_access">Impossible de charger l’accès des applications</string>
+    <string name="op_change_app_access">Impossible de modifier l’accès de cette application</string>
+    <string name="op_revoke_app_access">Impossible de retirer l’accès de cette application</string>
     <string name="op_scan_code">Impossible d’utiliser ce code</string>
     <string name="op_save_to_device">Impossible d’enregistrer sur votre appareil</string>
     <string name="op_sync_pending_changes">Impossible de synchroniser vos modifications en attente</string>
@@ -824,4 +827,44 @@
     <string name="ticket_category_coupon">Bon de réduction</string>
     <string name="ticket_category_generic">Pass</string>
 
+
+    <!-- App access -->
+    <string name="apps_tab">Applis (%1$d)</string>
+    <string name="app_access_title">Accès des applications</string>
+    <string name="app_access_manage">Gérer l’accès</string>
+    <string name="app_access_revoke">Retirer l’accès</string>
+    <string name="app_access_revoke_confirm">%1$s ne pourra plus atteindre ce pod. L’application continue de fonctionner, mais ses requêtes échouent.</string>
+    <string name="app_access_remove_target">Retirer</string>
+    <string name="app_access_granted_at">Accordé %1$s</string>
+    <string name="app_access_not_installed">Non installée</string>
+    <string name="app_access_gone">Cette application n’a plus accès.</string>
+    <string name="app_access_add_folder">Ajouter un dossier</string>
+    <string name="app_access_pick_folder">Choisir un dossier</string>
+    <string name="app_access_folder_up">Remonter d’un niveau</string>
+    <string name="app_access_use_this_folder">Utiliser ce dossier</string>
+    <string name="app_access_no_subfolders">Aucun dossier ici. Utilisez celui-ci ou revenez en arrière.</string>
+    <string name="app_access_empty_title">Aucune application n’a encore accès</string>
+    <string name="app_access_empty_message">Les applications qui utilisent Solid demandent l’accès ici. Vous décidez ce qu’elles peuvent faire, et où.</string>
+    <string name="app_access_target_pod">Tout le pod</string>
+    <string name="app_access_target_none">Rien</string>
+    <string name="app_access_level_view">Consulter</string>
+    <string name="app_access_level_add">Ajouter</string>
+    <string name="app_access_level_edit">Modifier</string>
+    <string name="app_access_level_full">Accès complet</string>
+    <string name="app_access_level_view_detail">Lire ce qui existe</string>
+    <string name="app_access_level_add_detail">Ajouter de nouveaux éléments, sans modifier les existants</string>
+    <string name="app_access_level_edit_detail">Ajouter, modifier et supprimer</string>
+    <string name="app_access_level_full_detail">Modifier, plus partager avec d’autres personnes et envoyer depuis votre boîte de réception</string>
+    <string name="app_authorize_wants_access">veut accéder à votre pod Solid</string>
+    <string name="app_authorize_account_section">Compte</string>
+    <string name="app_authorize_account_selected">Compte sélectionné</string>
+    <string name="app_authorize_level_section">Ce qu’elle peut faire</string>
+    <string name="app_authorize_where_section">Où</string>
+    <string name="app_authorize_no_targets">Ce compte n’a pas de stockage à accorder. Connectez-vous d’abord à un pod.</string>
+    <string name="app_authorize_allow">Autoriser</string>
+    <plurals name="app_access_folder_count">
+        <item quantity="one">%1$d dossier</item>
+        <item quantity="many">%1$d dossiers</item>
+        <item quantity="other">%1$d dossiers</item>
+    </plurals>
 </resources>

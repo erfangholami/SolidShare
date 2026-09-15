@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
 
     private var openNotifications by mutableStateOf(false)
     private var openContacts by mutableStateOf(false)
+    private var openAddAccount by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +46,9 @@ class MainActivity : AppCompatActivity() {
         }
         if (intent?.getBooleanExtra(EXTRA_OPEN_CONTACTS, false) == true) {
             openContacts = true
+        }
+        if (intent?.getBooleanExtra(EXTRA_ADD_ACCOUNT, false) == true) {
+            openAddAccount = true
         }
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -65,6 +69,8 @@ class MainActivity : AppCompatActivity() {
                         onOpenNotificationsHandled = { openNotifications = false },
                         openContacts = openContacts,
                         onOpenContactsHandled = { openContacts = false },
+                        openAddAccount = openAddAccount,
+                        onAddAccountHandled = { openAddAccount = false },
                         pendingShareLink = pendingShareLink,
                         onShareLinkHandled = { viewModel.consumePendingShareLink() },
                         pendingModuleRoute = pendingModuleRoute,
@@ -85,6 +91,9 @@ class MainActivity : AppCompatActivity() {
         }
         if (intent.getBooleanExtra(EXTRA_OPEN_CONTACTS, false)) {
             openContacts = true
+        }
+        if (intent.getBooleanExtra(EXTRA_ADD_ACCOUNT, false)) {
+            openAddAccount = true
         }
     }
 
@@ -137,6 +146,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_OPEN_NOTIFICATIONS = "open_notifications"
         const val EXTRA_OPEN_CONTACTS = "open_contacts"
+        const val EXTRA_ADD_ACCOUNT = "add_account"
         private const val MAX_INCOMING_FILE_BYTES = 20L * 1024 * 1024
     }
 }

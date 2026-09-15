@@ -27,6 +27,7 @@ import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.domain.model.TicketDraft
 import com.erfangholami.solidshare.domain.model.ContainerItem
 import com.erfangholami.solidshare.domain.model.ParsedShareLink
+import com.erfangholami.solidshare.presentation.apps.AppAccessPage
 import com.erfangholami.solidshare.presentation.container.ResourceDetailsPage
 import com.erfangholami.solidshare.presentation.container.ResourceDetailsViewModel
 import com.erfangholami.solidshare.presentation.container.SharedContainerPage
@@ -64,6 +65,8 @@ fun AppNavHost(
     onOpenNotificationsHandled: () -> Unit = {},
     openContacts: Boolean = false,
     onOpenContactsHandled: () -> Unit = {},
+    openAddAccount: Boolean = false,
+    onAddAccountHandled: () -> Unit = {},
     pendingShareLink: ParsedShareLink? = null,
     onShareLinkHandled: () -> Unit = {},
     pendingModuleRoute: Any? = null,
@@ -85,6 +88,14 @@ fun AppNavHost(
         }
         navController.navigate(ContactsRoute)
         onOpenContactsHandled()
+    }
+    LaunchedEffect(openAddAccount) {
+        if (!openAddAccount) return@LaunchedEffect
+        if (navController.currentDestination?.isOnMain() != true) {
+            navController.currentBackStackEntryFlow.first { it.destination.isOnMain() }
+        }
+        navController.navigate(AuthNavItem.Login(isAddingAccount = true))
+        onAddAccountHandled()
     }
     LaunchedEffect(pendingShareLink) {
         val link = pendingShareLink ?: return@LaunchedEffect
@@ -117,6 +128,7 @@ fun AppNavHost(
         sharedContainerGraph(navController)
         resourceDetailsGraph(navController)
         manageSharingGraph(navController)
+        appAccessGraph(navController)
         notificationsGraph(navController)
         moduleGraphs.forEach { it.register(this, navController) }
     }
@@ -189,6 +201,19 @@ fun NavGraphBuilder.manageSharingGraph(navController: NavController) {
         },
     ) {
         ManageSharingPage(navController, hiltViewModel<ManageSharingViewModel>())
+    }
+}
+
+fun NavGraphBuilder.appAccessGraph(navController: NavController) {
+    composable<AppAccessRoute>(
+        enterTransition = {
+            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start)
+        },
+        popExitTransition = {
+            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End)
+        },
+    ) {
+        AppAccessPage(onBack = { navController.popBackStack() })
     }
 }
 
@@ -317,6 +342,9 @@ data class PublicProfileRoute(val webId: String)
 
 @Serializable
 data class ResourceDetailsRoute(val item: ContainerItem)
+
+@Serializable
+data class AppAccessRoute(val packageName: String)
 
 @Serializable
 data class ManageSharingRoute(

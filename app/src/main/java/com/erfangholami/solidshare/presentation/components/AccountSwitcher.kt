@@ -1,5 +1,6 @@
 package com.erfangholami.solidshare.presentation.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -63,6 +64,7 @@ fun AccountRow(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     statusText: String? = null,
+    @StringRes checkedDescriptionRes: Int = R.string.active_account,
 ) {
     val webId = profile.webId
     val name = displayNameFor(profile)
@@ -99,7 +101,7 @@ fun AccountRow(
             Spacer(Modifier.width(8.dp))
             Icon(
                 Icons.Filled.Check,
-                contentDescription = stringResource(R.string.active_account),
+                contentDescription = stringResource(checkedDescriptionRes),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp),
             )

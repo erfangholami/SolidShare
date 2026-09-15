@@ -107,9 +107,9 @@ class ArchitectureTest {
             .toSortedSet()
 
         assertEquals(
-            "screens, workers and the sync adapter speak AppError, never SolidError or " +
-                "SharingException — repositories throw and AppErrorMapper classifies " +
-                "(documents/ERRORS.md).",
+            "screens, workers, the sync adapter and the IPC services speak AppError, never " +
+                "SolidError or SharingException — repositories throw and AppErrorMapper " +
+                "classifies (documents/ERRORS.md).",
             emptySet<String>(),
             violations,
         )
@@ -152,7 +152,7 @@ class ArchitectureTest {
 
         val RAW_MESSAGE_FALLBACK = Regex("""\.message\s*\?:""")
 
-        val UI_PACKAGES = listOf("presentation", "worker", "sync")
+        val UI_PACKAGES = listOf("presentation", "worker", "sync", "ipc")
 
         val LIBRARY_ERROR_TYPES = listOf(
             "shared.result.SolidError",

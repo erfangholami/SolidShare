@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.data.repo.contacts.ContactsRepository
+import com.erfangholami.solidshare.data.repo.datamodule.DataModuleIds
 import com.erfangholami.solidshare.data.repo.sharing.SharedEntityTypes
 import com.erfangholami.solidshare.presentation.navigation.ContactSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.ContactsRoute
@@ -18,6 +19,8 @@ class ContactSharedEntityUi @Inject constructor(
     private val contactsRepository: ContactsRepository,
 ) : SharedEntityUi {
     override val typeIri: String = SharedEntityTypes.CONTACT
+    override val moduleId: String = DataModuleIds.CONTACTS
+
     override val icon: ImageVector = Icons.Filled.Person
     override val kindLabelRes: Int = R.string.entity_kind_contact
 

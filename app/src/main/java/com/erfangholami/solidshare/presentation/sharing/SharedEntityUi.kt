@@ -10,6 +10,9 @@ interface SharedEntityUi {
     val typeIri: String
     val icon: ImageVector
 
+    val moduleId: String?
+        get() = null
+
     @get:StringRes
     val kindLabelRes: Int
 
@@ -51,7 +54,11 @@ class SharedEntityRegistry @Inject constructor(
 ) {
     private val byType = handlers.associateBy { it.typeIri }
 
+    private val byModule = handlers.mapNotNull { ui -> ui.moduleId?.let { it to ui } }.toMap()
+
     fun forType(typeIri: String?): SharedEntityUi? = typeIri?.let { byType[it] }
+
+    fun forModule(moduleId: String?): SharedEntityUi? = moduleId?.let { byModule[it] }
 
     fun homeCards(): List<HomeModuleCard> =
         handlers.mapNotNull { it.homeCard }.sortedBy { it.order }

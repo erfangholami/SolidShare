@@ -188,6 +188,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.erfangholami.ass.solidandroidapi)
+    implementation(libs.erfangholami.ass.solidandroidhost)
 
     // Firebase reaches only the gms flavour; foss must stay free of it to be F-Droid-eligible.
     "gmsImplementation"(platform(libs.firebase.bom))

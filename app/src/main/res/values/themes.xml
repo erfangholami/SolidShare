@@ -8,4 +8,16 @@
         <item name="windowNoTitle">true</item>
     </style>
 
+    <!--
+        The consent screen another app launches for a result. It floats over whatever that app
+        was showing, so the window is translucent and does not fill the screen.
+    -->
+    <style name="Theme.SolidShare.Dialog" parent="Theme.SolidShare.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+
 </resources>

@@ -1,5 +1,9 @@
 package com.erfangholami.solidshare.presentation.components
 
+import com.erfangholami.androidsolidservices.shared.model.grant.AccessLevel
+import com.erfangholami.androidsolidservices.shared.model.grant.AppGrant
+import com.erfangholami.androidsolidservices.shared.model.grant.GrantEntry
+import com.erfangholami.androidsolidservices.shared.model.grant.GrantTarget
 import com.erfangholami.solidshare.domain.model.AddressBook
 import com.erfangholami.solidshare.domain.model.ContactAddress
 import com.erfangholami.solidshare.domain.model.ContactAddressType
@@ -29,6 +33,7 @@ import com.erfangholami.solidshare.domain.model.TicketSeatInfo
 import com.erfangholami.solidshare.domain.model.TicketSource
 import com.erfangholami.solidshare.domain.model.TicketSummaryItem
 import com.erfangholami.solidshare.domain.model.TicketVenue
+import com.erfangholami.solidshare.presentation.apps.AppAccessItem
 
 internal object PreviewSamples {
 
@@ -66,6 +71,34 @@ internal object PreviewSamples {
 
     fun profiles(vararg names: String): List<PublicProfile> =
         names.map { profile(webId = webIdOf(it), name = it.replaceFirstChar { c -> c.uppercase() }) }
+
+    fun appGrant(
+        packageName: String = "com.example.notes",
+        webId: String = webIdOf("alice"),
+        appLabel: String = "Notes",
+        level: AccessLevel = AccessLevel.EDIT,
+        targets: List<GrantTarget> = listOf(GrantTarget.Resource(RESOURCE)),
+        grantedAt: String = "2026-09-12T10:00:00Z",
+    ): AppGrant = AppGrant(
+        packageName = packageName,
+        webId = webId,
+        appLabel = appLabel,
+        entries = targets.map { GrantEntry(it, level) },
+        grantedAt = grantedAt,
+    )
+
+    fun appAccessItem(
+        packageName: String = "com.example.notes",
+        label: String = "Notes",
+        level: AccessLevel = AccessLevel.EDIT,
+        targets: List<GrantTarget> = listOf(GrantTarget.Resource(RESOURCE)),
+        isInstalled: Boolean = true,
+    ): AppAccessItem = AppAccessItem(
+        grant = appGrant(packageName = packageName, appLabel = label, level = level, targets = targets),
+        label = label,
+        icon = null,
+        isInstalled = isInstalled,
+    )
 
     fun givenShare(
         name: String = "ben",

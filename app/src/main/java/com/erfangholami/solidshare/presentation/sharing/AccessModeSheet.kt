@@ -68,6 +68,7 @@ internal fun SheetRadioRow(
     selected: Boolean,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    description: String? = null,
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
     Row(
@@ -91,11 +92,20 @@ internal fun SheetRadioRow(
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
         )
         Spacer(Modifier.width(16.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            color = LocalContentColor.current.copy(alpha = contentAlpha),
-        )
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = LocalContentColor.current.copy(alpha = contentAlpha),
+            )
+            if (description != null) {
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
+                )
+            }
+        }
     }
 }
 

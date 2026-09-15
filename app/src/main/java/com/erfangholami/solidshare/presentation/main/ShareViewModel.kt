@@ -2,7 +2,8 @@ package com.erfangholami.solidshare.presentation.main
 
 import android.webkit.MimeTypeMap
 import androidx.compose.runtime.Immutable
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.Constraints
 import androidx.work.NetworkType
@@ -10,6 +11,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.erfangholami.solidshare.R
+import com.erfangholami.solidshare.data.repo.apps.AppGrantRepository
 import com.erfangholami.solidshare.data.repo.auth.AuthRepository
 import com.erfangholami.solidshare.data.repo.file.FileRepository
 import com.erfangholami.solidshare.data.repo.notifications.NotificationsBadgeStore
@@ -32,6 +34,8 @@ import com.erfangholami.solidshare.domain.model.ResourceAccess
 import com.erfangholami.solidshare.domain.model.ShareMode
 import com.erfangholami.solidshare.domain.model.ShareReceiver
 import com.erfangholami.solidshare.domain.model.getResourceType
+import com.erfangholami.solidshare.presentation.apps.AppAccessItem
+import com.erfangholami.solidshare.presentation.apps.toItem
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityRegistry
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityUi
 import com.erfangholami.solidshare.presentation.sharing.displayNameForUri
@@ -41,6 +45,7 @@ import com.erfangholami.solidshare.util.StringProvider
 import com.erfangholami.solidshare.worker.DownloadWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,8 +54,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
@@ -58,6 +65,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ShareViewModel @Inject constructor(
+    application: Application,
     private val stringProvider: StringProvider,
     private val authRepository: AuthRepository,
     private val sharingRepository: SharingRepository,
@@ -67,14 +75,16 @@ class ShareViewModel @Inject constructor(
     private val receivedSharesSignal: ReceivedSharesSignal,
     private val workManager: WorkManager,
     private val outboxRepository: OutboxRepository,
-    private val entityRegistry: SharedEntityRegistry,
+    private val appGrantRepository: AppGrantRepository,
+    val entityRegistry: SharedEntityRegistry,
     private val errors: ErrorPresenter,
-) : ViewModel() {
+) : AndroidViewModel(application) {
 
     @Immutable
     data class UiState(
         val given: List<GivenShare> = emptyList(),
         val received: List<ReceivedShare> = emptyList(),
+        val apps: List<AppAccessItem> = emptyList(),
         val isLoading: Boolean = false,
         val isRefreshing: Boolean = false,
         val error: UiError? = null,
@@ -164,6 +174,24 @@ class ShareViewModel @Inject constructor(
         }
         viewModelScope.launch {
             receivedSharesSignal.changed.collect { reloadReceivedSilently() }
+        }
+        observeApps()
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun observeApps() {
+        viewModelScope.launch {
+            val packageManager = getApplication<Application>().packageManager
+            authRepository.activeWebIdFlow
+                .filterNotNull()
+                .distinctUntilChanged()
+                .flatMapLatest { webId -> appGrantRepository.observeGrants(webId) }
+                .catch { _uiState.value = _uiState.value.copy(apps = emptyList()) }
+                .collect { grants ->
+                    _uiState.value = _uiState.value.copy(
+                        apps = grants.map { it.toItem(packageManager) }.sortedBy { it.label.lowercase() },
+                    )
+                }
         }
     }
 
@@ -341,6 +369,19 @@ class ShareViewModel @Inject constructor(
     }
 
     fun entityUiFor(typeIri: String?): SharedEntityUi? = entityRegistry.forType(typeIri)
+
+    fun revokeAppAccess(packageName: String) {
+        viewModelScope.launch {
+            val webId = authRepository.getActiveWebId() ?: return@launch
+            try {
+                appGrantRepository.revoke(packageName, webId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                fail(e, AppOperation.REVOKE_APP_ACCESS, retry = null)
+            }
+        }
+    }
 
     fun downloadReceivedShare(share: ReceivedShare) {
         viewModelScope.launch {

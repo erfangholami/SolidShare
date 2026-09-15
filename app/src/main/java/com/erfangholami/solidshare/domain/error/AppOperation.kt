@@ -69,6 +69,10 @@ enum class AppOperation(@param:StringRes val titleRes: Int) {
     LOAD_PROFILE(R.string.op_load_profile),
     UPDATE_PROFILE(R.string.op_update_profile),
 
+    LOAD_APP_ACCESS(R.string.op_load_app_access),
+    CHANGE_APP_ACCESS(R.string.op_change_app_access),
+    REVOKE_APP_ACCESS(R.string.op_revoke_app_access),
+
     SCAN_CODE(R.string.op_scan_code),
     SAVE_TO_DEVICE(R.string.op_save_to_device),
     SYNC_PENDING_CHANGES(R.string.op_sync_pending_changes),

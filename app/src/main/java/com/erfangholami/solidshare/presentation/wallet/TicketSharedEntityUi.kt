@@ -5,6 +5,7 @@ import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.erfangholami.solidshare.R
+import com.erfangholami.solidshare.data.repo.datamodule.DataModuleIds
 import com.erfangholami.solidshare.data.repo.sharing.SharedEntityTypes
 import com.erfangholami.solidshare.data.repo.tickets.TicketsRepository
 import com.erfangholami.solidshare.presentation.navigation.SharedTicketRoute
@@ -19,6 +20,8 @@ class TicketSharedEntityUi @Inject constructor(
     private val ticketsRepository: TicketsRepository,
 ) : SharedEntityUi {
     override val typeIri: String = SharedEntityTypes.TICKET
+    override val moduleId: String = DataModuleIds.TICKETS
+
     override val icon: ImageVector = Icons.Filled.ConfirmationNumber
     override val kindLabelRes: Int = R.string.entity_kind_ticket
 

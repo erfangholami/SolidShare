@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.AlertDialog
@@ -64,12 +65,16 @@ import androidx.navigation.NavController
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.domain.model.ReceivedShare
 import com.erfangholami.solidshare.domain.model.ShareMode
+import com.erfangholami.solidshare.presentation.apps.AppAccessItem
+import com.erfangholami.solidshare.presentation.apps.AppAccessList
+import com.erfangholami.solidshare.presentation.apps.AppAccessSheet
 import com.erfangholami.solidshare.presentation.components.AccountSwitcherCircle
 import com.erfangholami.solidshare.presentation.components.BannerTone
 import com.erfangholami.solidshare.presentation.components.DismissibleBanner
 import com.erfangholami.solidshare.presentation.components.UiErrorBanner
 import com.erfangholami.solidshare.presentation.container.DeleteResourceDialog
 import com.erfangholami.solidshare.presentation.container.ResourceTypeIcon
+import com.erfangholami.solidshare.presentation.navigation.AppAccessRoute
 import com.erfangholami.solidshare.presentation.navigation.ConfirmAccessRoute
 import com.erfangholami.solidshare.presentation.navigation.ManageSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.NotificationsRoute
@@ -109,6 +114,8 @@ fun Share(
     val linkCopiedMsg = stringResource(R.string.link_copied)
 
     var receivedToDelete by remember { mutableStateOf<ReceivedShare?>(null) }
+    var appSheetFor by remember { mutableStateOf<AppAccessItem?>(null) }
+    var appToRevoke by remember { mutableStateOf<AppAccessItem?>(null) }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.load()
@@ -231,6 +238,16 @@ fun Share(
                             )
                         },
                     )
+                    Tab(
+                        selected = selectedTab == 2,
+                        onClick = { selectedTab = 2 },
+                        text = {
+                            Text(
+                                stringResource(R.string.apps_tab, state.apps.size),
+                                fontWeight = FontWeight.Medium,
+                            )
+                        },
+                    )
                 }
 
                 AnimatedVisibility(
@@ -263,8 +280,11 @@ fun Share(
                 }
 
                 Box(modifier = Modifier.fillMaxSize()) {
-                    val currentTabEmpty =
-                        if (selectedTab == 0) state.given.isEmpty() else state.received.isEmpty()
+                    val currentTabEmpty = when (selectedTab) {
+                        0 -> state.given.isEmpty()
+                        1 -> state.received.isEmpty()
+                        else -> state.apps.isEmpty()
+                    }
                     if (state.isLoading && currentTabEmpty) {
                         CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                     } else when (selectedTab) {
@@ -329,6 +349,15 @@ fun Share(
                             onDelete = { receivedToDelete = it },
                             loadMeta = { viewModel.resourceMetaItem(it) },
                             entityUiFor = viewModel::entityUiFor,
+                        )
+
+                        2 -> AppAccessList(
+                            apps = state.apps,
+                            registry = viewModel.entityRegistry,
+                            onOpen = { packageName ->
+                                navController.navigate(AppAccessRoute(packageName))
+                            },
+                            onMore = { item -> appSheetFor = item },
                         )
                     }
                 }
@@ -413,6 +442,53 @@ fun Share(
                 bareUrl = payload.bareUrl,
             )
         }
+    }
+
+    appSheetFor?.let { item ->
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        ModalBottomSheet(
+            onDismissRequest = { appSheetFor = null },
+            sheetState = sheetState,
+        ) {
+            AppAccessSheet(
+                item = item,
+                onManage = {
+                    appSheetFor = null
+                    navController.navigate(AppAccessRoute(item.packageName))
+                },
+                onRevoke = {
+                    appSheetFor = null
+                    appToRevoke = item
+                },
+            )
+        }
+    }
+
+    appToRevoke?.let { item ->
+        AlertDialog(
+            onDismissRequest = { appToRevoke = null },
+            icon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
+            title = { Text(stringResource(R.string.app_access_revoke)) },
+            text = { Text(stringResource(R.string.app_access_revoke_confirm, item.label)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        appToRevoke = null
+                        viewModel.revokeAppAccess(item.packageName)
+                    },
+                ) {
+                    Text(
+                        text = stringResource(R.string.app_access_revoke),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { appToRevoke = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
     }
 }
 

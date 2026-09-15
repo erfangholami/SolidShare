@@ -467,6 +467,9 @@
     <string name="op_load_pod_providers">Couldn\'t load pod providers</string>
     <string name="op_load_profile">Couldn\'t load the profile</string>
     <string name="op_update_profile">Couldn\'t update your profile</string>
+    <string name="op_load_app_access">Couldn\'t load app access</string>
+    <string name="op_change_app_access">Couldn\'t change this app\'s access</string>
+    <string name="op_revoke_app_access">Couldn\'t remove this app\'s access</string>
     <string name="op_scan_code">Couldn\'t use this code</string>
     <string name="op_save_to_device">Couldn\'t save to your device</string>
     <string name="op_sync_pending_changes">Couldn\'t sync your pending changes</string>
@@ -840,4 +843,44 @@
 
     <!-- Ticket scanning -->
 
+
+    <!-- App access -->
+    <string name="apps_tab">Apps (%1$d)</string>
+    <string name="app_access_title">App access</string>
+    <string name="app_access_manage">Manage access</string>
+    <string name="app_access_revoke">Remove access</string>
+    <string name="app_access_revoke_confirm">%1$s will no longer be able to reach this pod. It keeps running, but its requests start failing.</string>
+    <string name="app_access_remove_target">Remove</string>
+    <string name="app_access_granted_at">Granted %1$s</string>
+    <string name="app_access_not_installed">Not installed</string>
+    <string name="app_access_gone">This app no longer has access.</string>
+    <string name="app_access_add_folder">Add a folder</string>
+    <string name="app_access_pick_folder">Pick a folder</string>
+    <string name="app_access_folder_up">Up one folder</string>
+    <string name="app_access_use_this_folder">Use this folder</string>
+    <string name="app_access_no_subfolders">No folders in here. Use this one, or go back.</string>
+    <string name="app_access_empty_title">No apps have access yet</string>
+    <string name="app_access_empty_message">Apps that use Solid ask for access here. What you allow, and where, is up to you.</string>
+    <string name="app_access_target_pod">Whole pod</string>
+    <string name="app_access_target_none">Nothing</string>
+    <string name="app_access_level_view">View</string>
+    <string name="app_access_level_add">Add</string>
+    <string name="app_access_level_edit">Edit</string>
+    <string name="app_access_level_full">Full access</string>
+    <string name="app_access_level_view_detail">Read what is there</string>
+    <string name="app_access_level_add_detail">Add new items, without changing what is there</string>
+    <string name="app_access_level_edit_detail">Add, change and delete</string>
+    <string name="app_access_level_full_detail">Edit, plus share with other people and send from your inbox</string>
+    <string name="app_authorize_wants_access">wants access to your Solid pod</string>
+    <string name="app_authorize_account_section">Account</string>
+    <string name="app_authorize_account_selected">Selected account</string>
+    <string name="app_authorize_level_section">What it may do</string>
+    <string name="app_authorize_where_section">Where</string>
+    <string name="app_authorize_no_targets">This account has no storage to grant. Sign in to a pod first.</string>
+    <string name="app_authorize_allow">Allow</string>
+    <string name="list_separator" translatable="false">, </string>
+    <plurals name="app_access_folder_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
 </resources>

@@ -453,6 +453,9 @@
     <string name="op_load_pod_providers">No se pudieron cargar los proveedores de Pods</string>
     <string name="op_load_profile">No se pudo cargar el perfil</string>
     <string name="op_update_profile">No se pudo actualizar tu perfil</string>
+    <string name="op_load_app_access">No se pudo cargar el acceso de las aplicaciones</string>
+    <string name="op_change_app_access">No se pudo cambiar el acceso de esta aplicación</string>
+    <string name="op_revoke_app_access">No se pudo quitar el acceso de esta aplicación</string>
     <string name="op_scan_code">No se pudo usar este código</string>
     <string name="op_save_to_device">No se pudo guardar en tu dispositivo</string>
     <string name="op_sync_pending_changes">No se pudieron sincronizar tus cambios pendientes</string>
@@ -824,4 +827,44 @@
     <string name="ticket_category_coupon">Cupón</string>
     <string name="ticket_category_generic">Pase</string>
 
+
+    <!-- App access -->
+    <string name="apps_tab">Apps (%1$d)</string>
+    <string name="app_access_title">Acceso de aplicaciones</string>
+    <string name="app_access_manage">Gestionar el acceso</string>
+    <string name="app_access_revoke">Quitar el acceso</string>
+    <string name="app_access_revoke_confirm">%1$s ya no podrá acceder a este pod. La aplicación sigue funcionando, pero sus peticiones empiezan a fallar.</string>
+    <string name="app_access_remove_target">Quitar</string>
+    <string name="app_access_granted_at">Concedido %1$s</string>
+    <string name="app_access_not_installed">No instalada</string>
+    <string name="app_access_gone">Esta aplicación ya no tiene acceso.</string>
+    <string name="app_access_add_folder">Añadir una carpeta</string>
+    <string name="app_access_pick_folder">Elija una carpeta</string>
+    <string name="app_access_folder_up">Subir un nivel</string>
+    <string name="app_access_use_this_folder">Usar esta carpeta</string>
+    <string name="app_access_no_subfolders">Aquí no hay carpetas. Use esta o vuelva atrás.</string>
+    <string name="app_access_empty_title">Ninguna aplicación tiene acceso todavía</string>
+    <string name="app_access_empty_message">Las aplicaciones que usan Solid piden acceso aquí. Usted decide qué pueden hacer y dónde.</string>
+    <string name="app_access_target_pod">Todo el pod</string>
+    <string name="app_access_target_none">Nada</string>
+    <string name="app_access_level_view">Ver</string>
+    <string name="app_access_level_add">Añadir</string>
+    <string name="app_access_level_edit">Editar</string>
+    <string name="app_access_level_full">Acceso total</string>
+    <string name="app_access_level_view_detail">Leer lo que hay</string>
+    <string name="app_access_level_add_detail">Añadir elementos nuevos, sin cambiar los existentes</string>
+    <string name="app_access_level_edit_detail">Añadir, cambiar y eliminar</string>
+    <string name="app_access_level_full_detail">Editar, además de compartir con otras personas y enviar desde su bandeja de entrada</string>
+    <string name="app_authorize_wants_access">quiere acceder a su pod de Solid</string>
+    <string name="app_authorize_account_section">Cuenta</string>
+    <string name="app_authorize_account_selected">Cuenta seleccionada</string>
+    <string name="app_authorize_level_section">Qué puede hacer</string>
+    <string name="app_authorize_where_section">Dónde</string>
+    <string name="app_authorize_no_targets">Esta cuenta no tiene almacenamiento que conceder. Inicie sesión en un pod primero.</string>
+    <string name="app_authorize_allow">Permitir</string>
+    <plurals name="app_access_folder_count">
+        <item quantity="one">%1$d carpeta</item>
+        <item quantity="many">%1$d carpetas</item>
+        <item quantity="other">%1$d carpetas</item>
+    </plurals>
 </resources>
