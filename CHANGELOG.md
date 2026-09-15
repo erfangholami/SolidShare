@@ -5,6 +5,38 @@ links to the commits it contains. The short "what's new" text that the stores sh
 [`fastlane/metadata/android/en-US/changelogs/`](fastlane/metadata/android/en-US/changelogs/),
 one file per release, named after its `versionCode`.
 
+## [Unreleased]
+
+- **Pick a folder instead of typing one** — the consent screen and the app-access page browse
+  your pod for the folder to grant, and the consent screen can now widen a request to a folder
+  the app did not ask for
+- **Uninstalling an app removes its access**, instead of leaving a grant marked "Not installed"
+- **"Add account" works from Android's own account screen**, rather than reporting that
+  accounts are managed elsewhere
+- **The Files tab refreshes when you come back to it**, so a change made from another app, or
+  on another device, shows without a pull
+
+## [0.5.0] — 2026-09-15
+
+Solid Share becomes the **host app** for Solid on Android. Other apps no longer sign in to a
+pod themselves: they ask Solid Share, and you decide what each one may do and where.
+
+- **App access** — an app asks for a level (View, Add, Edit or Full access) on the whole pod,
+  on named folders, or on a data module such as Contacts. The consent screen shows who is
+  asking, for which account, and what they want; you can narrow it before you allow it
+- **An Apps tab** on the Share page lists every app that has access, what it may do and where,
+  and when you granted it. Tapping one opens a page to change the level, drop a folder, or
+  remove access entirely. An app you have uninstalled shows as "Not installed" until you
+  remove it
+- **Signing an account out removes that account's app grants**, through the same path that
+  clears its contacts and tickets
+- **Grants stay on your device.** Nothing about which apps you use is written to your pod
+- **Built on AndroidSolidServices 0.8.0** — the five bound services, the access checks and the
+  consent protocol come from the library's new `host` module. The Android Solid Services app,
+  which used to be the host, stopped at 0.7.2
+
+Documented in [documents/APP_ACCESS.md](documents/APP_ACCESS.md).
+
 ## [0.4.4] — 2026-09-12
 
 A bug-fix release, driven by the first crash reports from the stores and by the move to

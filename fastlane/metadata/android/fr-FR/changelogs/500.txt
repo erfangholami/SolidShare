@@ -1,0 +1,7 @@
+Solid Share est désormais l’application hôte de Solid sur Android.
+
+* D’autres apps peuvent demander l’accès à votre pod ; vous décidez ce que chacune peut faire
+* Voir, Ajouter, Modifier ou Complet : sur tout le pod, des dossiers choisis ou vos contacts
+* Le nouvel onglet Apps de la page Partager liste chaque app ayant accès, à réduire ou retirer
+* Déconnecter un compte retire ses autorisations d’apps
+* Les autorisations restent sur l’appareil, jamais sur votre pod
