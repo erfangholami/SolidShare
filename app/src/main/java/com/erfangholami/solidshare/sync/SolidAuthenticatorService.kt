@@ -10,8 +10,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.IBinder
+import com.erfangholami.solidshare.presentation.MainActivity
 
-class SolidAccountAuthenticator(context: Context) : AbstractAccountAuthenticator(context) {
+class SolidAccountAuthenticator(private val context: Context) : AbstractAccountAuthenticator(context) {
 
     override fun editProperties(
         response: AccountAuthenticatorResponse?,
@@ -26,8 +27,13 @@ class SolidAccountAuthenticator(context: Context) : AbstractAccountAuthenticator
         requiredFeatures: Array<out String>?,
         options: Bundle?,
     ): Bundle = Bundle().apply {
-        putInt(AccountManager.KEY_ERROR_CODE, AccountManager.ERROR_CODE_UNSUPPORTED_OPERATION)
-        putString(AccountManager.KEY_ERROR_MESSAGE, "Accounts are managed by Solid Share")
+        putParcelable(
+            AccountManager.KEY_INTENT,
+            Intent(context, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_ADD_ACCOUNT, true)
+                .putExtra(AccountManager.KEY_ACCOUNT_AUTHENTICATOR_RESPONSE, response)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        )
     }
 
     @Throws(NetworkErrorException::class)

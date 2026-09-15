@@ -28,6 +28,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.erfangholami.solidshare.R
 import com.erfangholami.solidshare.domain.model.ContainerItem
@@ -89,6 +91,10 @@ fun Container(
         rationaleText = stringResource(R.string.storage_permission_rationale),
         settingsText = stringResource(R.string.storage_permission_settings),
     )
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.refresh()
+    }
 
     LaunchedEffect(Unit) {
         viewModel.fileOpenEvent.collect { event ->
