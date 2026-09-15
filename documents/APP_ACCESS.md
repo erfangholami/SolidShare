@@ -176,8 +176,11 @@ the existing local-storage cause; no new `AppError` variant was needed.
   the architecture rule about generic presentation enforces.
 - **Picking a single file.** The picker returns containers. A grant on one resource is already in
   the model, so this is a mode in the picker rather than anything deeper.
-- **A second host.** Nothing here assumes Solid Share is the only one. The client library resolves
-  the host by package, and that list is the SDK's to grow.
+- **A second host.** Nothing here assumes Solid Share is the only one, but the client library
+  decides: it resolves the host by package *and* checks its signing key, so a second host means
+  adding both to the SDK. That is deliberate — a host cannot enrol itself — and it is why the
+  work was left undone rather than built speculatively: two hosts also split the user's accounts
+  across two apps.
 
 ## 6. Tests
 
