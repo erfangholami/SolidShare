@@ -31,23 +31,25 @@ makes the feature pages read as arbitrary. After that, any feature page stands a
 | 8 | [NOTIFICATIONS.md](NOTIFICATIONS.md) | The bell hub: reading your pod's LDN inbox, why polling beat a live socket, typed rows, and why deleting is a pod write rather than a local dismissal |
 | 9 | [CONTACTS.md](CONTACTS.md) | The address book on your pod, the two-way mirror into the phone's Contacts app, `.vcf` import/export, and duplicate review — which suggests and never merges by itself |
 | 10 | [TICKETS.md](TICKETS.md) | The wallet: passes as pod resources, the open ticket-QR format any issuer can adopt, `.pkpass` import with the original kept, issuer refresh, and the five pass layouts |
-| 11 | [HOME.md](HOME.md) | The overview tab: sync strip, quick actions, inbox row, recent files, module cards with live content, and the sharing card — every one read from a cache the other features already keep |
+| 11 | [APP_ACCESS.md](APP_ACCESS.md) | Solid Share as the host app for every other Solid app on the phone: the five bound services, the consent screen, scoped grants (a level on the pod, on folders, or on a data module), the Apps tab, and why a grant is device-local and never written to the pod |
+| 12 | [HOME.md](HOME.md) | The overview tab: sync strip, quick actions, inbox row, recent files, module cards with live content, and the sharing card — every one read from a cache the other features already keep |
 
 ## Framework and reference
 
 | # | Page | Read it for |
 |---|---|---|
-| 12 | [DATA_MODULES.md](DATA_MODULES.md) | What adding data module number three actually costs. The generic cache and queue tables, the registries, and the rule the design is measured against: new files plus bindings, never edits to generic ones |
-| 13 | [TICKET_VOCAB.md](TICKET_VOCAB.md) | The normative term dictionary for a ticket on a pod — every field a wallet source can yield, and the justification for each term minted under `solidshare:` instead of reused from schema.org |
-| 14 | [Sharing in Solid Share.md](<Sharing in Solid Share.md>) | The original R&D standard by PourMohamad and Gholami. Historical: kept because §6 of [share.md](share.md) measures the implementation against it, criterion by criterion |
+| 13 | [DATA_MODULES.md](DATA_MODULES.md) | What adding data module number three actually costs. The generic cache and queue tables, the registries, and the rule the design is measured against: new files plus bindings, never edits to generic ones |
+| 14 | [TICKET_VOCAB.md](TICKET_VOCAB.md) | The normative term dictionary for a ticket on a pod — every field a wallet source can yield, and the justification for each term minted under `solidshare:` instead of reused from schema.org |
+| 15 | [Sharing in Solid Share.md](<Sharing in Solid Share.md>) | The original R&D standard by PourMohamad and Gholami. Historical: kept because §6 of [share.md](share.md) measures the implementation against it, criterion by criterion |
 
 ## Process
 
 | #  | Page                                               | Read it for                                                                                                                                                                            |
 |----|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 15 | [TESTING.md](TESTING.md)                           | What the suite pins and how to run it — the architecture rules with shrink-only baselines, the stateful fake pod, and the Robolectric/Room/jacoco gotchas that waste an afternoon each |
-| 16 | [MODULARIZATION_PLAN.md](MODULARIZATION_PLAN.md)   | The record of the plan that produced the current structure across both repos, phase by phase, with what actually landed. History, not instructions                                     |
-| 17 | [FEATURE_DOC_TEMPLATE.md](FEATURE_DOC_TEMPLATE.md) | The seven sections every feature page above follows. Start a new page by copying it                                                                                                    |
+| 16 | [TESTING.md](TESTING.md)                           | What the suite pins and how to run it — the architecture rules with shrink-only baselines, the stateful fake pod, and the Robolectric/Room/jacoco gotchas that waste an afternoon each |
+| 17 | [MODULARIZATION_PLAN.md](MODULARIZATION_PLAN.md)   | The record of the plan that produced the current structure across both repos, phase by phase, with what actually landed. History, not instructions                                     |
+| 18 | [FEATURE_DOC_TEMPLATE.md](FEATURE_DOC_TEMPLATE.md) | The seven sections every feature page above follows. Start a new page by copying it                                                                                                    |
+| 18 | [APP_ACCESS_PLAN.md](APP_ACCESS_PLAN.md)           | The plan to make Solid Share the host app other apps reach through the `client` library, with scoped grants and an Apps tab. Proposed, not yet implemented; spans both repos          |
 
 ## Conventions
 

@@ -69,6 +69,15 @@ added is in [CHANGELOG.md](CHANGELOG.md).
 
 - **An in-app inbox** for share offers, accepts, access changes, and requests, per account
 
+### Apps on your phone
+
+- **Other Solid apps reach your pod through Solid Share**, so you sign in once and no other
+  app ever holds your credentials
+- **You decide what each app may do** — View, Add, Edit or Full access — and **where**: your
+  whole pod, chosen folders, or a single data module such as your contacts
+- **An Apps tab** lists every app with access, and narrows or removes it at any time
+- **Grants stay on your device** and are never written to your pod
+
 ### Offline-first
 
 - **Everything you have seen opens with no connection**, from an encrypted database on the device

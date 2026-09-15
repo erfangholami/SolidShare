@@ -95,11 +95,38 @@ offline state rather than a raw error when there is no connection. The sharing e
 behaviours — index collapsing, grant-wins-on-tie, the anti-impersonation gate — are tested in the
 library, which is where that state machine lives.
 
+### App access
+
+`data/repo/apps/AppGrantRepositoryTest` — grants are per account, granting again replaces what
+an app held, revoke removes one app, and signing an account out clears that account's grants
+through the `DataModuleLifecycle` hook. `presentation/apps/AppAuthorizeViewModelTest` — the
+default request, narrowing the level, dropping a target, a storage-relative path resolving
+against two roots, and that what is written is what the user chose rather than what the app
+asked for. `presentation/main/ShareViewModelAppsTest` — the Apps tab follows the active account,
+picks up a new grant without a reload, and stays empty rather than breaking the screen when the
+grant store cannot be read. `presentation/apps/FolderPickerViewModelTest` — the picker opens the
+storage root, lists containers only, builds the breadcrumb, stops going up at the root, and
+reports a folder it cannot list rather than showing the previous one's contents. The verb table, the policy matrix and the binder guards live in the
+AndroidSolidServices `host` module and are not repeated here.
+
 ### On a device
 
 `androidTest/…/CacheKeyManagerTest` — the 32-byte SQLCipher passphrase persists across runs, and
 AES/GCM byte and stream round-trips work. This is the only test that needs hardware, because
 Robolectric cannot shadow the Android Keystore.
+
+**The host services need two apps, so they are a manual pass.** Install the
+AndroidSolidServices client sample beside Solid Share and walk this list; it is the only
+coverage of the real binder between two processes:
+
+1. The sample asks for access. The consent screen names the sample, the account and the scope.
+2. Narrow the scope before allowing — drop a folder, or lower the level — and allow.
+3. A call inside the scope succeeds; a call outside it fails with `NotPermissionException`,
+   whose message names what is held and what the call needed.
+4. The Apps tab lists the sample with that level and scope.
+5. Change the level on the manage page; the sample's next call follows the new level.
+6. Remove access; the sample's next call fails, and the tab is empty.
+7. Sign the account out; the tab stays empty after signing back in.
 
 ## Gotchas
 
