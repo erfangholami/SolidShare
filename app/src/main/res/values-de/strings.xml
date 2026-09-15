@@ -695,6 +695,8 @@
     <string name="share_contact_title">Kontakt teilen</string>
     <string name="entity_kind_ticket">Ticket</string>
     <string name="entity_kind_contact">Kontakt</string>
+    <string name="entity_collection_tickets">Tickets</string>
+    <string name="entity_collection_contacts">Kontakte</string>
     <string name="entity_can_view">Darf ansehen</string>
     <string name="entity_no_people">Noch mit niemandem geteilt</string>
     <string name="entity_share_created">Geteilt</string>

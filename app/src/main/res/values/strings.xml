@@ -714,6 +714,8 @@
     <string name="share_contact_title">Share contact</string>
     <string name="entity_kind_ticket">Ticket</string>
     <string name="entity_kind_contact">Contact</string>
+    <string name="entity_collection_tickets">Tickets</string>
+    <string name="entity_collection_contacts">Contacts</string>
     <string name="entity_can_view">Can view</string>
     <string name="entity_no_people">Not shared with anyone yet</string>
     <string name="entity_share_created">Shared</string>

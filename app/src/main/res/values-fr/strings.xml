@@ -702,6 +702,8 @@
     <string name="share_contact_title">Partager le contact</string>
     <string name="entity_kind_ticket">Billet</string>
     <string name="entity_kind_contact">Contact</string>
+    <string name="entity_collection_tickets">Billets</string>
+    <string name="entity_collection_contacts">Contacts</string>
     <string name="entity_can_view">Peut voir</string>
     <string name="entity_no_people">Pas encore partagé</string>
     <string name="entity_share_created">Partagé</string>

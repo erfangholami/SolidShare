@@ -16,6 +16,10 @@ interface SharedEntityUi {
     @get:StringRes
     val kindLabelRes: Int
 
+    @get:StringRes
+    val collectionLabelRes: Int
+        get() = kindLabelRes
+
     val homeCard: HomeModuleCard?
         get() = null
 

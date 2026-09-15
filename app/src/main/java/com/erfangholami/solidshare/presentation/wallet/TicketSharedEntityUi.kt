@@ -24,6 +24,7 @@ class TicketSharedEntityUi @Inject constructor(
 
     override val icon: ImageVector = Icons.Filled.ConfirmationNumber
     override val kindLabelRes: Int = R.string.entity_kind_ticket
+    override val collectionLabelRes: Int = R.string.entity_collection_tickets
 
     override val homeCard: HomeModuleCard = HomeModuleCard(
         order = 2,

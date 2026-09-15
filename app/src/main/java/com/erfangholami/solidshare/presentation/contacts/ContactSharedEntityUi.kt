@@ -23,6 +23,7 @@ class ContactSharedEntityUi @Inject constructor(
 
     override val icon: ImageVector = Icons.Filled.Person
     override val kindLabelRes: Int = R.string.entity_kind_contact
+    override val collectionLabelRes: Int = R.string.entity_collection_contacts
 
     override val homeCard: HomeModuleCard = HomeModuleCard(
         order = 1,

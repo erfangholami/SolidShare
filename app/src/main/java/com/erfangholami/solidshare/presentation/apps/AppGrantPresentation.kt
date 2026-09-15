@@ -65,7 +65,7 @@ internal fun labelFor(target: GrantTarget, registry: SharedEntityRegistry?): Str
     GrantTarget.Pod -> stringResource(R.string.app_access_target_pod)
     is GrantTarget.Resource -> displayNameForUri(target.uri)
     is GrantTarget.Module -> registry?.forModule(target.id)
-        ?.let { stringResource(it.kindLabelRes) }
+        ?.let { stringResource(it.collectionLabelRes) }
         ?: target.id
 }
 
