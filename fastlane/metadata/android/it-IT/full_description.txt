@@ -1,50 +1,69 @@
-Solid Share porta l’ecosistema Solid agli utenti Android di tutti i giorni. Accedi con il tuo pod Solid e usalo come portafoglio personale di dati: sfoglia e gestisci i tuoi file, tienici la rubrica e i tuoi biglietti e pass, e condividi ciò che vuoi con le persone che scegli.
+Solid Share porta Solid agli utenti Android di tutti i giorni. Accedi con il tuo pod Solid e usalo come portafoglio personale di dati: sfoglia i tuoi file, tienici la rubrica e i tuoi pass, condividi ciò che vuoi, e lascia che altre app Solid vi accedano alle condizioni che decidi tu.
 
-Solid è uno standard web aperto per gli archivi di dati personali, chiamati pod. Il tuo pod è tuo: scegli un provider o gestiscine uno tuo. Solid Share non ha alcun server: l’app parla direttamente con il tuo pod, e nulla di ciò che salvi passa da noi.
+Solid è uno standard web aperto per gli archivi di dati personali, chiamati pod. Il tuo pod è tuo: scegli un provider o gestiscine uno tuo. Solid Share non ha alcun server: l'app parla direttamente con il tuo pod, e nulla di ciò che salvi passa da noi.
+
+HOME
+
+* Cos'è cambiato mentre non c'eri: notifiche non lette, richieste di accesso e i file che hai aperto o che sono cambiati
+* Il tuo prossimo pass, ciò che hai condiviso e ciò che è stato condiviso con te, in una schermata
+* Ti dice quando sei offline e quante modifiche attendono di essere caricate
 
 FILE
 
-* Sfoglia cartelle e risorse in elenco o griglia, ordinate per nome, tipo o data
-* Carica dalla memoria del dispositivo, oppure scatta una foto o registra un video e caricalo subito
-* Scarica le risorse e aprile con qualsiasi app compatibile
-* Duplica un file o una cartella come copia privata, accessibile solo a te
+* Sfoglia cartelle e risorse in elenco o griglia, per nome, tipo o data
+* Carica dal dispositivo, oppure scatta una foto o registra un video e caricalo
+* Immagini, PDF e testo si aprono nell'app; il resto con l'app che preferisci
+* Condividi qualsiasi file da qualsiasi app nel tuo pod, uno o più alla volta
+* Duplica un file o una cartella come copia privata
 
 CONDIVISIONE
 
-* Concedi l’accesso a qualsiasi file o cartella a un utente Solid specifico (tramite WebID) o a chiunque abbia il link
-* Livelli di accesso Visualizzare, Aggiungere e Modificare al posto dei grezzi Read, Append e Write
-* Ogni condivisione genera un codice QR e un link che si apre direttamente nell’app
+* Dai accesso a un utente Solid specifico (tramite WebID) o a chiunque abbia il link
+* Livelli Visualizzare, Aggiungere e Modificare al posto dei grezzi Read, Append e Write
+* Ogni condivisione genera un codice QR e un link che si apre nell'app
 * Due elenchi sul tuo pod: ciò che hai condiviso e ciò che è stato condiviso con te
-* Amplia, restringi o revoca una condivisione in qualsiasi momento; il destinatario viene avvisato quando il suo accesso cambia
-* Chiedi l’accesso al proprietario quando una risorsa te lo nega, e accetta o rifiuta tu stesso le richieste che ricevi
-* Funziona tra server Solid diversi, con Web Access Control e Access Control Policy come alternativa
+* Amplia, restringi o revoca una condivisione; il destinatario viene avvisato
+* Chiedi l'accesso al proprietario e rispondi tu stesso alle richieste che ricevi
+* Funziona tra server Solid diversi, con Web Access Control e ACP come alternativa
+
+APP SUL TUO TELEFONO
+
+* Altre app Solid raggiungono il tuo pod tramite Solid Share; nessun'altra tiene le tue credenziali
+* Decidi tu cosa può fare ciascuna app — Visualizzare, Aggiungere, Modificare o Completo — e dove: tutto il pod, le cartelle che scegli o solo i contatti
+* Una scheda App elenca ogni app con accesso, e lo riduce o lo toglie quando vuoi
+* I permessi restano sul tuo dispositivo e non finiscono mai sul tuo pod
 
 PORTAFOGLIO
 
-* Biglietti per eventi, carte d’imbarco, biglietti del cinema, carte fedeltà e buoni sconto, salvati come normali risorse Solid di tua proprietà
-* Importazione dei file .pkpass di Apple Wallet, letti per intero, con il file originale conservato sul tuo pod accanto al biglietto
-* Codici a barre rigenerati nella stessa simbologia usata dall’emittente, così gli scanner all’ingresso leggono esattamente lo stesso codice, con schermo più luminoso all’apertura
-* I pass con un servizio web dell’emittente si tengono aggiornati da soli
-* Un formato aperto di QR per biglietti, così qualsiasi emittente può offrire l’aggiunta al pod con un tocco, senza integrazione
+* Biglietti per eventi, carte d'imbarco, biglietti del cinema, carte fedeltà e buoni, come normali risorse Solid di tua proprietà
+* Importazione dei file .pkpass di Apple Wallet, letti per intero, con l'originale conservato
+* Codici a barre nella simbologia dell'emittente, così gli scanner leggono lo stesso codice
+* I pass con un servizio web dell'emittente si tengono aggiornati da soli
+* Un formato aperto di QR per aggiungere un biglietto al pod con un tocco
 
 CONTATTI
 
 * La tua rubrica sul tuo pod, nel vocabolario vCard standard, con andata e ritorno completi
-* Sincronizzazione bidirezionale con l’app Contatti del telefono, un account Android per pod
+* Sincronizzazione bidirezionale con l'app Contatti, un account Android per pod
 * Importa dagli account del telefono o da un file .vcf, ed esporta tutto di nuovo
-* I possibili duplicati vengono proposti per il controllo e uniti solo su tua richiesta, mai in silenzio
+* I possibili duplicati vengono proposti e uniti solo su tua richiesta
 
 OFFLINE
 
-* Tutto ciò che hai visto è sul dispositivo, in un database cifrato, e si apre senza connessione
-* Ogni scrittura viene messa in coda e inviata da sola quando torna la connessione
+* Tutto ciò che hai visto è cifrato sul dispositivo e si apre senza connessione
+* Ogni scrittura viene messa in coda e parte da sola quando torna la connessione
 * Fissa un file per tenerne il contenuto disponibile offline
 
 ACCOUNT
 
-* Accedi a più pod contemporaneamente e passa dall’uno all’altro
-* Inrupt, Solid Community, Data Pod o qualsiasi URL di issuer OIDC personalizzato
-* Una sessione scaduta è uno stato, non una disconnessione: riconnettiti con un tocco, i tuoi dati restano dove sono
+* Accedi a più pod contemporaneamente e passa dall'uno all'altro
+* Inrupt, Solid Community, Data Pod o qualsiasi URL di issuer OIDC
+* Una sessione scaduta è uno stato, non una disconnessione: riconnettiti con un tocco
+
+LINGUE
+
+* Italiano, inglese, tedesco, spagnolo e francese
+* L'app segue la lingua del telefono, e puoi sceglierne un'altra solo per Solid Share
 
 Solid Share è software libero con licenza MIT. Viene distribuito in due versioni: quella per F-Droid non include alcuna dipendenza proprietaria, quella per Google Play aggiunge la segnalazione degli arresti anomali.
 

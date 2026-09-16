@@ -1,51 +1,70 @@
-Solid Share apporte l’écosystème Solid aux utilisateurs Android de tous les jours. Connectez-vous avec votre pod Solid et utilisez-le comme portefeuille de données personnel : parcourez et gérez vos fichiers, gardez-y votre carnet d’adresses ainsi que vos billets et pass, et partagez ce que vous voulez avec les personnes de votre choix.
+Solid Share rend Solid accessible à tous sur Android. Connectez-vous avec votre pod Solid et servez-vous-en comme portefeuille de données personnel : parcourez vos fichiers, gardez-y votre carnet d'adresses et vos pass, partagez ce que vous voulez, et laissez d'autres apps Solid y accéder à vos conditions.
 
-Solid est un standard web ouvert pour les espaces de données personnels, appelés pods. Votre pod vous appartient — choisissez un fournisseur ou hébergez le vôtre. Solid Share n’a aucun serveur : l’application dialogue directement avec votre pod, et rien de ce que vous stockez ne transite par nous.
+Solid est un standard web ouvert pour les espaces de données personnels, appelés pods. Votre pod vous appartient : choisissez un fournisseur ou hébergez le vôtre. Solid Share n'a aucun serveur : l'application dialogue directement avec votre pod, et rien de ce que vous stockez ne transite par nous.
+
+ACCUEIL
+
+* Ce qui a changé en votre absence : notifications non lues, demandes d'accès, fichiers ouverts ou modifiés
+* Votre prochain pass, ce que vous avez partagé et ce qui l'a été avec vous, sur un écran
+* Il vous dit quand vous êtes hors ligne et combien de modifications attendent
 
 FICHIERS
 
-* Parcourez dossiers et ressources en liste ou en grille, triés par nom, type ou date
-* Téléversez depuis l’appareil, ou prenez une photo ou une vidéo et envoyez-la aussitôt
-* Téléchargez des ressources et ouvrez-les avec n’importe quelle application compatible
-* Dupliquez un fichier ou un dossier en copie privée, accessible à vous seul
+* Parcourez dossiers et ressources en liste ou en grille, par nom, type ou date
+* Téléversez depuis l'appareil, ou prenez une photo ou une vidéo et envoyez-la
+* Images, PDF et texte s'ouvrent dans l'app ; le reste, avec l'app de votre choix
+* Envoyez tout fichier depuis n'importe quelle app vers votre pod, un ou plusieurs
+* Dupliquez un fichier ou un dossier en copie privée
 
 PARTAGE
 
-* Donnez accès à n’importe quel fichier ou dossier à un utilisateur Solid précis (par WebID) ou à toute personne disposant du lien
-* Des niveaux d’accès Voir, Ajouter et Modifier plutôt que les Read, Append et Write bruts
-* Chaque partage produit un code QR et un lien qui s’ouvre directement dans l’application
-* Deux listes conservées sur votre pod : ce que vous avez partagé et ce qui a été partagé avec vous
-* Élargissez, restreignez ou révoquez un partage à tout moment ; le destinataire est prévenu quand son accès change
-* Demandez l’accès au propriétaire lorsqu’une ressource vous le refuse, et acceptez ou refusez vous-même les demandes reçues
-* Fonctionne entre serveurs Solid, avec Web Access Control et Access Control Policy en solution de repli
+* Donnez accès à un utilisateur Solid précis (par WebID) ou à qui a le lien
+* Des niveaux Voir, Ajouter et Modifier plutôt que les Read, Append et Write bruts
+* Chaque partage produit un code QR et un lien qui s'ouvre dans l'application
+* Deux listes sur votre pod : ce que vous avez partagé et ce qui l'a été avec vous
+* Élargissez, restreignez ou révoquez un partage ; le destinataire est prévenu
+* Demandez l'accès au propriétaire et répondez vous-même aux demandes reçues
+* Fonctionne entre serveurs Solid, avec Web Access Control et ACP en repli
+
+LES APPS DE VOTRE TÉLÉPHONE
+
+* D'autres apps Solid atteignent votre pod via Solid Share ; aucune ne détient vos identifiants
+* Vous décidez ce que chacune peut faire — Voir, Ajouter, Modifier ou Complet — et où : tout le pod, les dossiers choisis ou vos seuls contacts
+* Un onglet Apps liste chaque app ayant accès, et le réduit ou le retire quand vous voulez
+* Les autorisations restent sur l'appareil et ne sont jamais écrites sur votre pod
 
 PORTEFEUILLE
 
-* Billets d’événements, cartes d’embarquement, billets de cinéma, cartes de fidélité et bons de réduction, stockés comme des ressources Solid ordinaires qui vous appartiennent
-* Import des fichiers .pkpass d’Apple Wallet, lus intégralement, avec le fichier d’origine conservé sur votre pod à côté du billet
-* Codes-barres regénérés dans la symbologie utilisée par l’émetteur, pour que les scanners lisent exactement le même code, avec un écran plus lumineux à l’ouverture
-* Les pass dotés d’un service web de l’émetteur se tiennent à jour d’eux-mêmes
-* Un format ouvert de QR de billet, pour que tout émetteur puisse proposer l’ajout au pod en un geste, sans intégration
+* Billets, cartes d'embarquement, de cinéma, de fidélité et bons, comme des ressources Solid ordinaires qui vous appartiennent
+* Import des .pkpass d'Apple Wallet, lus intégralement, le fichier d'origine conservé
+* Codes-barres dans la symbologie de l'émetteur, pour que les scanners lisent le même code
+* Les pass dotés d'un service web de l'émetteur se tiennent à jour d'eux-mêmes
+* Un format ouvert de QR pour ajouter un billet au pod en un geste
 
 CONTACTS
 
-* Votre carnet d’adresses sur votre pod, dans le vocabulaire vCard standard, avec un aller-retour complet
-* Synchronisation bidirectionnelle avec l’application Contacts du téléphone, un compte Android par pod
-* Import depuis les comptes du téléphone ou depuis un fichier .vcf, et export de tout en retour
-* Les doublons probables sont proposés à la vérification et fusionnés uniquement sur votre décision, jamais en silence
+* Votre carnet sur votre pod, dans le vocabulaire vCard standard, aller-retour complet
+* Synchronisation bidirectionnelle avec l'app Contacts, un compte Android par pod
+* Importez depuis les comptes du téléphone ou un fichier .vcf, et exportez le tout
+* Les doublons probables sont proposés et fusionnés sur votre seule décision
 
 HORS LIGNE
 
-* Tout ce que vous avez consulté est sur l’appareil, dans une base de données chiffrée, et s’ouvre sans connexion
-* Chaque écriture est mise en file d’attente et envoyée d’elle-même dès le retour de la connexion
+* Tout ce que vous avez consulté est chiffré sur l'appareil et s'ouvre sans connexion
+* Chaque écriture est mise en file et part d'elle-même au retour de la connexion
 * Épinglez un fichier pour garder son contenu disponible hors ligne
 
 COMPTES
 
-* Connectez-vous à plusieurs pods à la fois et passez de l’un à l’autre
-* Inrupt, Solid Community, Data Pod, ou n’importe quelle URL d’émetteur OIDC personnalisée
-* Une session expirée est un état, pas une déconnexion — reconnectez-vous d’un geste, vos données restent en place
+* Connectez-vous à plusieurs pods à la fois et passez de l'un à l'autre
+* Inrupt, Solid Community, Data Pod, ou toute URL d'émetteur OIDC
+* Une session expirée est un état, pas une déconnexion : reconnectez-vous d'un geste
 
-Solid Share est un logiciel libre sous licence MIT. Il existe en deux versions : la version F-Droid n’embarque aucune dépendance propriétaire, et la version Google Play ajoute le rapport de plantages.
+LANGUES
+
+* Français, anglais, allemand, espagnol et italien
+* L'app suit la langue du téléphone, et vous pouvez en choisir une autre pour elle seule
+
+Solid Share est un logiciel libre sous licence MIT. Il existe en deux versions : la version F-Droid n'embarque aucune dépendance propriétaire, et la version Google Play ajoute le rapport de plantages.
 
 Code source : https://github.com/erfangholami/SolidShare

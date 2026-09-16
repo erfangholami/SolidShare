@@ -23,6 +23,16 @@ Solid Share has no server of its own: the app talks to your pod directly, and no
 passes through us. Everything belongs to the account you are signed in with. What each release
 added is in [CHANGELOG.md](CHANGELOG.md).
 
+### Home
+
+- **What changed while you were away** — unread notifications and access requests waiting on you,
+  the files you opened or that changed, what you shared and what was shared with you, and your
+  next pass
+- **Quick actions** — upload, new folder, scan, and add a ticket, from the top of the screen
+- **A sync strip** that appears only when there is something to say: you are offline, changes are
+  waiting to upload, or one failed and can be retried
+- **Reads only what is already on the device**, so it paints at once and works offline
+
 ### Accounts and profile
 
 - **Several pods at once** — Inrupt, Solid Community, Data Pod, or any OIDC issuer; switch between
@@ -34,6 +44,10 @@ added is in [CHANGELOG.md](CHANGELOG.md).
 
 - **Browse your pod** in list or grid, sorted by name, type, or date
 - **Upload, download, and open** files, or capture a photo or video straight into your pod
+- **Images, PDFs and text open inside the app** — pinch to zoom, scroll a PDF page by page, read a
+  note. Anything else opens with the app of your choice
+- **Share any file into your pod** from any app, one or many at a time, picking the account and the
+  folder. The upload queues like any other, so it works with no connection
 - **Duplicate as a private copy**, send a copy to another app, or delete with a confirmation
 - **Transfers run in the background** with progress notifications
 
