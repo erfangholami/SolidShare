@@ -1,7 +1,7 @@
-Solid Share ist jetzt die Host-App für Solid auf Android.
+Solid Share ist jetzt die Host-App für Solid auf Android, spricht vier weitere Sprachen und öffnet Dateien in der App.
 
-* Andere Apps können Zugriff auf deinen Pod anfragen; du entscheidest, was jede darf
-* Ansehen, Hinzufügen, Bearbeiten oder Vollzugriff — für den ganzen Pod, einzelne Ordner oder deine Kontakte
-* Der neue Reiter „Apps“ unter Teilen zeigt jede App mit Zugriff; dort schränkst du ihn ein oder entziehst ihn
-* Beim Abmelden eines Kontos verschwinden dessen App-Freigaben
-* Freigaben bleiben auf dem Gerät und landen nie auf deinem Pod
+* Andere Apps erreichen deinen Pod über Solid Share, mit Zugriff, den du festlegst und entziehst
+* Deutsch, Spanisch, Französisch und Italienisch, nach Telefon oder Wahl
+* Neue Startseite: letzte Dateien, Posteingang, Freigaben, nächster Pass
+* Bilder, PDFs und Text öffnen in der App; teile jede Datei in deinen Pod
+* Anfragen und Benachrichtigungen erreichen jetzt Inrupt-Pods

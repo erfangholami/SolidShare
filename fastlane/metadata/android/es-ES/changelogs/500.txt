@@ -1,7 +1,7 @@
-Solid Share es ahora la app anfitriona de Solid en Android.
+Solid Share es ahora la app anfitriona de Solid en Android, habla cuatro idiomas más y abre archivos sin salir de la app.
 
-* Otras apps pueden pedir acceso a tu pod, y tú decides qué puede hacer cada una
-* Permite acceso Ver, Añadir, Editar o Completo: a todo el pod, a carpetas concretas o a tus contactos
-* La nueva pestaña Apps de la página Compartir muestra cada app con acceso y te deja reducirlo o quitarlo
-* Cerrar la sesión de una cuenta elimina los permisos de apps de esa cuenta
-* Los permisos se quedan en tu dispositivo, nunca en tu pod
+* Otras apps acceden a tu pod mediante Solid Share, con permisos que defines y retiras
+* Alemán, español, francés e italiano, según tu teléfono o tu elección
+* Nuevo Inicio: archivos recientes, bandeja, compartidos y tu próximo pase
+* Imágenes, PDF y texto se abren en la app; comparte cualquier archivo
+* Las notificaciones y solicitudes ya llegan a los pods de Inrupt

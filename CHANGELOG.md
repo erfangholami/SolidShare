@@ -18,8 +18,12 @@ one file per release, named after its `versionCode`.
 
 ## [0.5.0] — 2026-09-15
 
-Solid Share becomes the **host app** for Solid on Android. Other apps no longer sign in to a
-pod themselves: they ask Solid Share, and you decide what each one may do and where.
+Solid Share becomes the **host app** for Solid on Android: other apps no longer sign in to a pod
+themselves, they ask Solid Share, and you decide what each one may do and where. The app also
+speaks four more languages, opens your files without handing them to another app, accepts anything
+shared into it, and answers on Home with what changed while you were away.
+
+**App access — new**
 
 - **App access** — an app asks for a level (View, Add, Edit or Full access) on the whole pod,
   on named folders, or on a data module such as Contacts. The consent screen shows who is
@@ -36,6 +40,46 @@ pod themselves: they ask Solid Share, and you decide what each one may do and wh
   which used to be the host, stopped at 0.7.2
 
 Documented in [documents/APP_ACCESS.md](documents/APP_ACCESS.md).
+
+**Languages — new**
+
+- **German, Spanish, French and Italian**, every screen and every error sentence, alongside
+  English. A missing translation fails the build rather than falling back mid-screen
+- **Follow the phone, or choose** — the app starts in your phone's language when it is one of the
+  five and in English otherwise, and a Language row on your Profile changes it at any time. On
+  Android 13 and newer the choice also appears in the system's per-app language settings
+
+**Home — rebuilt**
+
+- **An overview rather than two cards** — a greeting, then what needs you: unread notifications and
+  access requests, the files you opened or that changed, what you shared and what was shared with
+  you, and your next pass
+- **Quick actions** — upload, new folder, scan, and add a ticket, from the top of Home
+- **A sync strip** that appears only when there is something to say: you are offline, changes are
+  waiting to upload, or a change failed and can be retried
+- Every card reads from what is already on the device, so Home paints at once and works offline.
+  Documented in [documents/HOME.md](documents/HOME.md)
+
+**Files**
+
+- **Images, PDFs and text open inside the app** — pinch to zoom a photo, scroll a PDF page by page,
+  read a note or a Turtle file. Anything else still opens with the app of your choice, and the
+  viewer keeps an "open with" button for when you want one anyway
+- **Share any file into your pod** — Solid Share now appears in every app's share sheet, for one
+  file or many. Pick the account and the folder, create a folder on the way, and the upload queues
+  like any other, so it works with no connection. A pass file still becomes a ticket instead
+- Two files sharing a name arrive as two files, rather than one replacing the other
+
+**Fixes**
+
+- **Notifications reach Inrupt accounts.** Inrupt serves the WebID document read-only, so the
+  inbox link could only live in the extended profile, which is private by default. Nobody could
+  discover it, so no share notification arrived and every access request failed with "hasn't set
+  up an inbox". The inbox is now advertised in a document senders can actually read, and a sender
+  that still finds none falls back to the conventional inbox on the pod
+- **Profile edits work on Inrupt accounts**, by writing to the profile document that accepts
+  writes rather than the read-only one
+- **A name that lives only in your extended profile is no longer blank** in the app
 
 ## [0.4.4] — 2026-09-12
 
