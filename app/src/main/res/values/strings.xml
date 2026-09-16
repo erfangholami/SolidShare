@@ -528,6 +528,23 @@
     <string name="error_details">Details</string>
     <string name="error_action_sign_in">Sign in</string>
 
+    <!-- Save to pod -->
+    <string name="save_to_pod_title">Save to your pod</string>
+    <string name="save_to_pod_here">Save here</string>
+    <string name="save_to_pod_my_pod">My pod</string>
+    <string name="save_to_pod_no_folders">No folders here</string>
+    <plurals name="save_to_pod_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="save_to_pod_queued">
+        <item quantity="one">%d file queued</item>
+        <item quantity="other">%d files queued</item>
+    </plurals>
+
+    <!-- File viewer -->
+    <string name="viewer_text_truncated">This file is long, so only the beginning is shown. Open it with another app to read all of it.</string>
+
     <!-- Home hub -->
     <string name="home_greeting">Hi %1$s</string>
     <string name="home_welcome">Welcome</string>

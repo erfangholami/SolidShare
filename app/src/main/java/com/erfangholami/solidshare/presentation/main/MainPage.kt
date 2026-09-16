@@ -9,12 +9,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,6 +32,8 @@ import com.erfangholami.solidshare.presentation.navigation.MainNavItem
 import com.erfangholami.solidshare.presentation.navigation.ScanRoute
 import com.erfangholami.solidshare.presentation.permissions.rememberPermissionGate
 import com.erfangholami.solidshare.presentation.rememberIsOnline
+import com.erfangholami.solidshare.presentation.upload.SAVED_TO_POD_COUNT
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 private const val RECEIVED_SHARE_MSG_KEY = "received_share_msg"
@@ -124,6 +128,22 @@ fun MainPage(
                 handle[RECEIVED_SHARE_MSG_KEY] = null
             }
         }
+    }
+
+    val viewFilesLabel = stringResource(R.string.home_view_files)
+    val savedToPodCount by (parentEntry?.savedStateHandle
+        ?.getStateFlow<Int?>(SAVED_TO_POD_COUNT, null)
+        ?: remember { MutableStateFlow<Int?>(null) })
+        .collectAsStateWithLifecycle()
+    val savedToPodMessage = savedToPodCount?.let {
+        pluralStringResource(R.plurals.save_to_pod_queued, it, it)
+    }
+
+    LaunchedEffect(savedToPodMessage) {
+        val message = savedToPodMessage ?: return@LaunchedEffect
+        parentEntry?.savedStateHandle?.set(SAVED_TO_POD_COUNT, null)
+        val result = snackbarHostState.showSnackbar(message, actionLabel = viewFilesLabel)
+        if (result == SnackbarResult.ActionPerformed) changeTab(MainNavItem.Directory)
     }
 
     BackHandler(enabled = !onHomeTab || parentNavController.previousBackStackEntry != null) {

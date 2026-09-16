@@ -32,6 +32,7 @@ import com.erfangholami.solidshare.presentation.container.ContainerViewModel
 import com.erfangholami.solidshare.presentation.container.metaSubtitle
 import com.erfangholami.solidshare.presentation.navigation.ContainerNested
 import com.erfangholami.solidshare.presentation.navigation.ContainerRoot
+import com.erfangholami.solidshare.presentation.navigation.FileViewerRoute
 import com.erfangholami.solidshare.presentation.navigation.ManageSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.NotificationsRoute
 import com.erfangholami.solidshare.presentation.navigation.ResourceDetailsRoute
@@ -123,6 +124,7 @@ fun Files(
                             ),
                         )
                     },
+                    onPreview = { item -> navController.navigate(FileViewerRoute(item)) },
                 )
             }
             composable<ContainerNested> {
@@ -146,6 +148,7 @@ fun Files(
                             ),
                         )
                     },
+                    onPreview = { item -> navController.navigate(FileViewerRoute(item)) },
                 )
             }
         }

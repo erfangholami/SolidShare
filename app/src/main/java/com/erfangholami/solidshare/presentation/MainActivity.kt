@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.webkit.MimeTypeMap
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -21,6 +22,8 @@ import com.erfangholami.solidshare.presentation.sharing.LocalReceiverPicker
 import com.erfangholami.solidshare.domain.model.ThemeMode
 import com.erfangholami.solidshare.presentation.navigation.AppNavHost
 import com.erfangholami.solidshare.presentation.theme.AppTheme
+import com.erfangholami.solidshare.presentation.upload.IncomingFile
+import com.erfangholami.solidshare.util.MIME_TYPE_OCTET_STREAM
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -97,41 +100,83 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Anything another app hands over: a pass file becomes a ticket, everything else is offered
+     * to the pod. Only a small single file is read here, because that read exists solely to let a
+     * data module recognise its own format — the upload itself streams from the URI later, so a
+     * large video never passes through memory.
+     */
     private fun handleIncomingContent(intent: Intent?) {
         intent ?: return
         if (intent.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
             return
         }
-        val uri = when (intent.action) {
-            Intent.ACTION_VIEW -> intent.data
-                ?.takeIf { it.scheme == "content" || it.scheme == "file" }
-
-            Intent.ACTION_SEND ->
-                IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
-
-            else -> null
-        } ?: return
+        val uris = incomingUris(intent)
+        if (uris.isEmpty()) return
         lifecycleScope.launch(Dispatchers.IO) {
-            if (fileSize(uri).let { it != null && it > MAX_INCOMING_FILE_BYTES }) return@launch
-            val bytes = runCatching {
-                contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            }.getOrNull() ?: return@launch
-            if (bytes.size > MAX_INCOMING_FILE_BYTES) return@launch
+            val files = uris.mapNotNull { describe(it) }
+            if (files.isEmpty()) return@launch
+            val probe = files.singleOrNull()
+                ?.takeIf { it.sizeBytes == null || it.sizeBytes <= MAX_MODULE_PROBE_BYTES }
+            val bytes = probe?.let { file ->
+                runCatching {
+                    contentResolver.openInputStream(file.uri)?.use { it.readBytes() }
+                }.getOrNull()?.takeIf { it.size <= MAX_MODULE_PROBE_BYTES }
+            }
             withContext(Dispatchers.Main) {
-                viewModel.handleIncomingFile(bytes, fileName = displayName(uri))
+                val claimed = bytes != null && viewModel.handleIncomingFile(bytes, probe.name)
+                if (!claimed) viewModel.offerUpload(files)
             }
         }
     }
 
+    private fun incomingUris(intent: Intent): List<Uri> = when (intent.action) {
+        Intent.ACTION_VIEW ->
+            listOfNotNull(intent.data?.takeIf { it.scheme == "content" || it.scheme == "file" })
+
+        Intent.ACTION_SEND ->
+            listOfNotNull(
+                IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java),
+            )
+
+        Intent.ACTION_SEND_MULTIPLE ->
+            IntentCompat.getParcelableArrayListExtra(
+                intent,
+                Intent.EXTRA_STREAM,
+                Uri::class.java,
+            ).orEmpty().take(MAX_INCOMING_FILES)
+
+        else -> emptyList()
+    }
+
+    /**
+     * Reads what the provider will tell us about [uri], or `null` when it will not.
+     *
+     * Every question asked of a foreign provider can fail — the grant that arrived with the intent
+     * may already be gone — so a file that cannot describe itself is dropped rather than offered
+     * with invented details.
+     */
+    private fun describe(uri: Uri): IncomingFile? {
+        val name = displayName(uri)?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+            ?: return null
+        val mimeType = runCatching { contentResolver.getType(uri) }.getOrNull()
+            ?: MimeTypeMap.getSingleton()
+                .getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase())
+            ?: MIME_TYPE_OCTET_STREAM
+        return IncomingFile(uri, name, mimeType, fileSize(uri))
+    }
+
     private fun displayName(uri: Uri): String? {
         if (uri.scheme == "content") {
-            runCatching {
+            val queried = runCatching {
                 contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                     ?.use { cursor ->
                         val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                        if (cursor.moveToFirst() && index >= 0) return cursor.getString(index)
+                        if (cursor.moveToFirst() && index >= 0) cursor.getString(index) else null
                     }
             }
+            if (queried.isFailure) return null
+            queried.getOrNull()?.let { return it }
         }
         return uri.lastPathSegment
     }
@@ -147,6 +192,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_OPEN_NOTIFICATIONS = "open_notifications"
         const val EXTRA_OPEN_CONTACTS = "open_contacts"
         const val EXTRA_ADD_ACCOUNT = "add_account"
-        private const val MAX_INCOMING_FILE_BYTES = 20L * 1024 * 1024
+        private const val MAX_MODULE_PROBE_BYTES = 8L * 1024 * 1024
+        private const val MAX_INCOMING_FILES = 25
     }
 }

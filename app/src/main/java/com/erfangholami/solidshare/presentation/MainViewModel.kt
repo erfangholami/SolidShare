@@ -8,6 +8,9 @@ import com.erfangholami.solidshare.presentation.navigation.NavGraphContributor
 import com.erfangholami.solidshare.presentation.sharing.ReceiverPickerRegistry
 import com.erfangholami.solidshare.presentation.sharing.ScanRouter
 import com.erfangholami.solidshare.presentation.sharing.ReceiverPickerContributor
+import com.erfangholami.solidshare.presentation.navigation.SaveToPodRoute
+import com.erfangholami.solidshare.presentation.upload.IncomingFile
+import com.erfangholami.solidshare.presentation.upload.IncomingFileHolder
 import com.erfangholami.solidshare.data.repo.settings.SettingsRepository
 import com.erfangholami.solidshare.data.repo.sharing.SharingRepository
 import com.erfangholami.solidshare.domain.error.ErrorPresenter
@@ -29,6 +32,7 @@ class MainViewModel @Inject constructor(
     val errorPresenter: ErrorPresenter,
     private val sharingRepository: SharingRepository,
     private val scanRouter: ScanRouter,
+    private val incomingFiles: IncomingFileHolder,
     settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
@@ -61,10 +65,22 @@ class MainViewModel @Inject constructor(
         }
     }
 
-    fun handleIncomingFile(bytes: ByteArray, fileName: String? = null) {
-        scanRouter.routeContent(bytes, fileName)?.let {
-            _pendingModuleRoute.value = it
-        }
+    /**
+     * Offers [bytes] to the data modules — a pass file becomes a ticket rather than a plain
+     * upload. Returns whether one claimed it, so the caller can fall back to saving the file to
+     * the pod instead.
+     */
+    fun handleIncomingFile(bytes: ByteArray, fileName: String? = null): Boolean {
+        val route = scanRouter.routeContent(bytes, fileName) ?: return false
+        _pendingModuleRoute.value = route
+        return true
+    }
+
+    /** Asks the user where on their pod to put files another app shared with Solid Share. */
+    fun offerUpload(files: List<IncomingFile>) {
+        if (files.isEmpty()) return
+        incomingFiles.stash(files)
+        _pendingModuleRoute.value = SaveToPodRoute
     }
 
     fun consumePendingShareLink() {

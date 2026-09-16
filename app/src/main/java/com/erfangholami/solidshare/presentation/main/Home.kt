@@ -63,6 +63,7 @@ import com.erfangholami.solidshare.presentation.components.PreviewSamples
 import com.erfangholami.solidshare.presentation.components.ProfileAvatar
 import com.erfangholami.solidshare.presentation.container.CreateNewFolderDialog
 import com.erfangholami.solidshare.presentation.navigation.ContactsRoute
+import com.erfangholami.solidshare.presentation.navigation.FileViewerRoute
 import com.erfangholami.solidshare.presentation.navigation.MainNavItem
 import com.erfangholami.solidshare.presentation.navigation.ManageSharingRoute
 import com.erfangholami.solidshare.presentation.navigation.NotificationsRoute
@@ -74,6 +75,7 @@ import com.erfangholami.solidshare.presentation.sharing.HomeQuickAction
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityUi
 import com.erfangholami.solidshare.presentation.theme.AppTheme
 import com.erfangholami.solidshare.presentation.util.openDownloadedFile
+import com.erfangholami.solidshare.presentation.viewer.previewKindFor
 import com.erfangholami.solidshare.util.getPickedFileName
 import com.erfangholami.solidshare.util.getVisualMediaType
 import kotlinx.coroutines.launch
@@ -216,7 +218,13 @@ fun Home(
             },
             onScan = onScan,
             onOpenNotifications = { tab -> onOpen(NotificationsRoute(tab)) },
-            onOpenFile = viewModel::openFile,
+            onOpenFile = { item ->
+                if (previewKindFor(item) != null) {
+                    onOpen(FileViewerRoute(item))
+                } else {
+                    viewModel.openFile(item)
+                }
+            },
             onOpenFileFolder = { item -> shareViewModel.openInContainer(item.identifier) },
             onOpenReceived = { share ->
                 awaitingShareOpen = true

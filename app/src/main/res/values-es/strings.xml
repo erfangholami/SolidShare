@@ -514,6 +514,25 @@
     <string name="error_details">Detalles</string>
     <string name="error_action_sign_in">Iniciar sesión</string>
 
+    <!-- Save to pod -->
+    <string name="save_to_pod_title">Guardar en tu pod</string>
+    <string name="save_to_pod_here">Guardar aquí</string>
+    <string name="save_to_pod_my_pod">Mi pod</string>
+    <string name="save_to_pod_no_folders">Aquí no hay carpetas</string>
+    <plurals name="save_to_pod_files">
+        <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <plurals name="save_to_pod_queued">
+        <item quantity="one">%d archivo en cola</item>
+        <item quantity="many">%d archivos en cola</item>
+        <item quantity="other">%d archivos en cola</item>
+    </plurals>
+
+    <!-- File viewer -->
+    <string name="viewer_text_truncated">Este archivo es largo, así que solo se muestra el principio. Ábrelo con otra app para leerlo entero.</string>
+
     <!-- Home hub -->
     <string name="home_greeting">Hola, %1$s</string>
     <string name="home_welcome">Bienvenido</string>

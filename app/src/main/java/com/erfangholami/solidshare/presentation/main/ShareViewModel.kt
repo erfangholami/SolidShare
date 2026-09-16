@@ -38,8 +38,10 @@ import com.erfangholami.solidshare.presentation.apps.AppAccessItem
 import com.erfangholami.solidshare.presentation.apps.toItem
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityRegistry
 import com.erfangholami.solidshare.presentation.sharing.SharedEntityUi
+import com.erfangholami.solidshare.presentation.navigation.FileViewerRoute
 import com.erfangholami.solidshare.presentation.sharing.displayNameForUri
 import com.erfangholami.solidshare.presentation.sharing.isContainerUri
+import com.erfangholami.solidshare.presentation.viewer.previewKindFor
 import com.erfangholami.solidshare.util.MIME_TYPE_OCTET_STREAM
 import com.erfangholami.solidshare.util.StringProvider
 import com.erfangholami.solidshare.worker.DownloadWorker
@@ -346,8 +348,16 @@ class ShareViewModel @Inject constructor(
                         OpenEvent.BrowseContainer(share.resourceUri, share.ownerWebId),
                     )
                 } else {
-                    val downloaded = fileRepository.downloadFile(webId, share.resourceUri)
-                    _openEvent.emit(OpenEvent.OpenFile(File(downloaded.path), downloaded.mimeType))
+                    val item = detailsItemFor(share)
+                    if (previewKindFor(item) != null) {
+                        fileRepository.probeAccess(webId, share.resourceUri)
+                        _openEvent.emit(OpenEvent.OpenEntity(FileViewerRoute(item)))
+                    } else {
+                        val downloaded = fileRepository.downloadFile(webId, share.resourceUri)
+                        _openEvent.emit(
+                            OpenEvent.OpenFile(File(downloaded.path), downloaded.mimeType),
+                        )
+                    }
                 }
             } catch (e: Exception) {
                 e.rethrowIfCancellation()

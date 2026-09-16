@@ -48,6 +48,11 @@ fun SharedContainerPage(
                 )
             },
             onManageAccess = {},
+            onPreview = { item ->
+                navController.navigate(
+                    com.erfangholami.solidshare.presentation.navigation.FileViewerRoute(item),
+                )
+            },
         )
     }
 }

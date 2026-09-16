@@ -41,6 +41,7 @@ import com.erfangholami.solidshare.presentation.permissions.rememberPermissionGa
 import com.erfangholami.solidshare.presentation.sharing.ShareLinkPanel
 import com.erfangholami.solidshare.presentation.util.copyText
 import com.erfangholami.solidshare.presentation.util.openDownloadedFile
+import com.erfangholami.solidshare.presentation.viewer.previewKindFor
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,6 +53,7 @@ fun Container(
     onContainerClick: (String) -> Unit,
     onResourceInfo: (ContainerItem) -> Unit,
     onManageAccess: (ContainerItem) -> Unit,
+    onPreview: ((ContainerItem) -> Unit)? = null,
     onBack: (() -> Unit)? = null,
     onSharerClick: (() -> Unit)? = null,
 ) {
@@ -181,10 +183,10 @@ fun Container(
                 errored = erroredUris,
             ),
             onItemClick = { item ->
-                if (item.isContainer) {
-                    onContainerClick(item.identifier)
-                } else {
-                    viewModel.onFileClick(item)
+                when {
+                    item.isContainer -> onContainerClick(item.identifier)
+                    onPreview != null && previewKindFor(item) != null -> onPreview(item)
+                    else -> viewModel.onFileClick(item)
                 }
             },
             onItemMoreOptions = { viewModel.onMoreOptionsClick(it) },

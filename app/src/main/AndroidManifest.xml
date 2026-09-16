@@ -93,6 +93,16 @@
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
+
+            <!-- Anything at all can be saved to a pod, so Solid Share accepts every type from the
+                 share sheet. The pass types above stay listed separately because a chooser ranks
+                 an exact match above a wildcard one. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
         </activity>
 
         <activity

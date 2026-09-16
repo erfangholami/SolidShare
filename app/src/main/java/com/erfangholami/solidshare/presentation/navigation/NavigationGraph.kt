@@ -52,6 +52,9 @@ import com.erfangholami.solidshare.presentation.sharing.ShareProfilePage
 import com.erfangholami.solidshare.presentation.sharing.ShareProfileViewModel
 import com.erfangholami.solidshare.presentation.startup.Startup
 import com.erfangholami.solidshare.presentation.startup.StartupViewModel
+import com.erfangholami.solidshare.presentation.upload.SaveToPodSheet
+import com.erfangholami.solidshare.presentation.viewer.FileViewerPage
+import com.erfangholami.solidshare.presentation.viewer.FileViewerViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -127,6 +130,7 @@ fun AppNavHost(
         profileSubGraph(navController)
         sharedContainerGraph(navController)
         resourceDetailsGraph(navController)
+        fileViewerGraph(navController)
         manageSharingGraph(navController)
         appAccessGraph(navController)
         notificationsGraph(navController)
@@ -188,6 +192,20 @@ fun NavGraphBuilder.resourceDetailsGraph(navController: NavController) {
         },
     ) {
         ResourceDetailsPage(navController, hiltViewModel<ResourceDetailsViewModel>())
+    }
+}
+
+fun NavGraphBuilder.fileViewerGraph(navController: NavController) {
+    composable<FileViewerRoute>(
+        typeMap = resourceDetailsTypeMap,
+        enterTransition = {
+            slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start)
+        },
+        popExitTransition = {
+            slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End)
+        },
+    ) {
+        FileViewerPage(navController, hiltViewModel<FileViewerViewModel>())
     }
 }
 
@@ -268,6 +286,11 @@ fun NavGraphBuilder.profileSubGraph(navController: NavController) {
     ) {
         ChooseReceiverDialog(navController)
     }
+    dialog<SaveToPodRoute>(
+        dialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        SaveToPodSheet(navController)
+    }
     composable<PublicProfileRoute> {
         PublicProfilePage(navController, hiltViewModel<PublicProfileViewModel>())
     }
@@ -344,6 +367,9 @@ data class PublicProfileRoute(val webId: String)
 data class ResourceDetailsRoute(val item: ContainerItem)
 
 @Serializable
+data class FileViewerRoute(val item: ContainerItem)
+
+@Serializable
 data class AppAccessRoute(val packageName: String)
 
 @Serializable
@@ -352,6 +378,9 @@ data class ManageSharingRoute(
     val canManage: Boolean = true,
     val resourceSubtitle: String? = null,
 )
+
+@Serializable
+object SaveToPodRoute
 
 @Serializable
 data class NotificationsRoute(val tab: NotificationTab = NotificationTab.ALL)

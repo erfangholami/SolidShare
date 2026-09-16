@@ -54,6 +54,19 @@ connectivity constraint and a `KEEP` policy.
 `ContainerViewState`, and `Container.kt` is its ViewModel host. `ResourceDetailsPage` is the info
 screen. `FileActionsBottomSheet` holds the per-resource actions.
 
+`presentation/viewer/` opens a file without leaving the app. `previewKindFor(item)` decides
+whether it can — images, PDFs and text — and returns `null` for everything else, which is how
+every caller knows to fall back to the system chooser instead. `FileViewerViewModel` downloads
+through the same cache-first `downloadFile` the chooser path uses, so a pinned file opens offline,
+and it records the open for Home's *Recently opened* list. Images decode with an `inSampleSize`
+bound so a 50-megapixel photo cannot exhaust the heap; PDF pages render one at a time behind a
+mutex, because `PdfRenderer` allows a single open page per document; text is read up to 512 KB and
+says so when it stops.
+
+`presentation/upload/` is the other direction: what another app hands to Solid Share.
+`SaveToPodSheet` asks which account and which folder, browsing containers cache-first, and queues
+each file on the same outbox an in-app upload uses.
+
 ## 3. How it flows
 
 ### Listing a container
@@ -78,6 +91,23 @@ Deleting a resource also purges its share records: `SharingRepository.purgeGiven
 the given-share rows for the resource and its descendants. Without that, deleting a shared file
 left rows pointing at a URI that no longer resolves, and no way to remove them, because every
 repair path started by reading the resource.
+
+### Saving a file another app shared
+
+1. The manifest accepts `ACTION_SEND` and `ACTION_SEND_MULTIPLE` for `*/*`. The pass types stay
+   listed separately above the wildcard, because a chooser ranks an exact match higher.
+2. `MainActivity.handleIncomingContent` describes each URI — name, type, size — and drops any the
+   provider will not answer for, rather than inventing details for a file it cannot read.
+3. A single small file is read once and offered to the data modules through `ScanRouter`, so a
+   `.pkpass` still becomes a ticket. Only that probe reads bytes; a large video never passes
+   through memory, because the upload streams from the URI later.
+4. Anything unclaimed goes to `MainViewModel.offerUpload`, which stashes the files in
+   `IncomingFileHolder` and asks `AppNavHost` for `SaveToPodRoute` — the same "once Main is up,
+   go here" path a share deep link takes. They travel in memory because a `content://` grant lives
+   only as long as the task that received it.
+5. `SaveToPodViewModel.save` resolves a name that is free in the target folder and calls
+   `enqueueUpload` per file. Two photos sharing a name arrive as `trip.jpg` and `trip (1).jpg`
+   rather than one overwriting the other, since an upload is a `PUT`.
 
 ### Creating inside a container
 
@@ -123,6 +153,11 @@ supplies its own action set instead of the sheet growing conditionals.
   rather than racing WorkManager.
 - `data/local/cache/ResourceDaoTest.kt` and `BlobDaoTest.kt` cover the DAO queries directly, which
   is where the `syncState` filters live.
+- `presentation/viewer/PreviewKindTest.kt` pins what the in-app viewer claims. The cases that
+  matter are the refusals: an SVG is XML but must not open as text, and a declared type outranks a
+  misleading extension.
+- `presentation/upload/UniqueNameTest.kt` pins that a shared file never silently replaces one
+  already in the folder, down to a name that is all extension (`.gitignore`).
 
 ## 7. Specifications
 
