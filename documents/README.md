@@ -44,12 +44,12 @@ makes the feature pages read as arbitrary. After that, any feature page stands a
 
 ## Process
 
-| #  | Page                                               | Read it for                                                                                                                                                                            |
-|----|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 16 | [TESTING.md](TESTING.md)                           | What the suite pins and how to run it — the architecture rules with shrink-only baselines, the stateful fake pod, and the Robolectric/Room/jacoco gotchas that waste an afternoon each |
-| 17 | [MODULARIZATION_PLAN.md](MODULARIZATION_PLAN.md)   | The record of the plan that produced the current structure across both repos, phase by phase, with what actually landed. History, not instructions                                     |
-| 18 | [FEATURE_DOC_TEMPLATE.md](FEATURE_DOC_TEMPLATE.md) | The seven sections every feature page above follows. Start a new page by copying it                                                                                                    |
-| 18 | [APP_ACCESS_PLAN.md](APP_ACCESS_PLAN.md)           | The plan to make Solid Share the host app other apps reach through the `client` library, with scoped grants and an Apps tab. Proposed, not yet implemented; spans both repos          |
+| #  | Page                                               | Read it for                                                                                                                                                                                                     |
+|----|----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 16 | [TESTING.md](TESTING.md)                           | What the suite pins and how to run it — the architecture rules with shrink-only baselines, the stateful fake pod, and the Robolectric/Room/jacoco gotchas that waste an afternoon each                          |
+| 17 | [MODULARIZATION_PLAN.md](MODULARIZATION_PLAN.md)   | The record of the plan that produced the current structure across both repos, phase by phase, with what actually landed. History, not instructions                                                              |
+| 18 | [FEATURE_DOC_TEMPLATE.md](FEATURE_DOC_TEMPLATE.md) | The seven sections every feature page above follows. Start a new page by copying it                                                                                                                             |
+| 19 | [APP_ACCESS_PLAN.md](APP_ACCESS_PLAN.md)           | The record of the plan that made Solid Share the host app, phase by phase across both repos, with what actually landed in 0.5.0. History, not instructions — [APP_ACCESS.md](APP_ACCESS.md) is the feature page |
 
 ## Conventions
 
