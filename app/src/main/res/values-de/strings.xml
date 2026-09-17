@@ -841,7 +841,7 @@
 
 
     <!-- App access -->
-    <string name="apps_tab">Apps (%1$d)</string>
+    <string name="apps_tab">Apps · %1$d</string>
     <string name="app_access_title">App-Zugriff</string>
     <string name="app_access_manage">Zugriff verwalten</string>
     <string name="app_access_revoke">Zugriff entfernen</string>

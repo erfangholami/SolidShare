@@ -850,7 +850,7 @@
 
 
     <!-- App access -->
-    <string name="apps_tab">App (%1$d)</string>
+    <string name="apps_tab">App · %1$d</string>
     <string name="app_access_title">Accesso delle app</string>
     <string name="app_access_manage">Gestisci l’accesso</string>
     <string name="app_access_revoke">Rimuovi l’accesso</string>

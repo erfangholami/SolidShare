@@ -864,7 +864,7 @@
 
 
     <!-- App access -->
-    <string name="apps_tab">Apps (%1$d)</string>
+    <string name="apps_tab">Apps · %1$d</string>
     <string name="app_access_title">App access</string>
     <string name="app_access_manage">Manage access</string>
     <string name="app_access_revoke">Remove access</string>
@@ -897,7 +897,7 @@
     <string name="app_authorize_where_section">Where</string>
     <string name="app_authorize_no_targets">This account has no storage to grant. Sign in to a pod first.</string>
     <string name="app_authorize_allow">Allow</string>
-    <string name="list_separator" translatable="false">, </string>
+    <string name="list_separator" translatable="false">", "</string>
     <plurals name="app_access_folder_count">
         <item quantity="one">%1$d folder</item>
         <item quantity="other">%1$d folders</item>
