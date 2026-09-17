@@ -35,13 +35,15 @@ DataStore, DAOs, and the library's managers. `domain/model` holds plain serializ
 with no Android or library types in them, which is what lets the same model travel from a pod row
 to a Room `detailJson` column to a Compose screen without a second mapping layer.
 
-Top-level packages beyond those four: `di/` (Hilt modules), `worker/` (WorkManager jobs),
-`notification/` (system tray), `sync/` (Android account + contacts SyncAdapter), `util/`, and
-`data/device/` + `data/passimport/` for device contacts and pkpass/Google Wallet parsing.
+Top-level packages beyond those four: `di/` (Hilt modules), `ipc/` (the five bound services other
+apps reach through the library's `client` SDK, plus the package-removed receiver), `worker/`
+(WorkManager jobs), `notification/` (system tray), `sync/` (Android account + contacts SyncAdapter),
+`util/`, and `data/device/` + `data/passimport/` for device contacts and pkpass/Google Wallet
+parsing.
 
 ### Dependency injection
 
-Eight Hilt modules in `di/`, split the standard way: `@Binds` inside `interface` modules for
+Nine Hilt modules in `di/`, split the standard way: `@Binds` inside `interface` modules for
 interface-to-implementation bindings, `@Provides` inside `object` modules only for types built by
 a factory we do not own.
 
@@ -55,6 +57,7 @@ a factory we do not own.
 | `ApplicationModule` | object | `WorkManager` |
 | `LocalModule` | object | The two `DataStore` singletons |
 | `CacheModule` | object | The Room database, its migrations, and each DAO |
+| `AppAccessModule` | interface | `AppGrantRepository`, and its `DataModuleLifecycle` into the same set, so signing out revokes that account's app grants |
 
 The multibinding modules are where the openness lives: `di/` is allowed to know every module by
 name, because knowing them is its job. Nothing else generic is.

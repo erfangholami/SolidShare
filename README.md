@@ -167,15 +167,15 @@ A tour of all of it is in [documents/ARCHITECTURE.md](documents/ARCHITECTURE.md)
 | Component              | Version          |
 |------------------------|------------------|
 | Kotlin                 | 2.3.21           |
-| Android Gradle Plugin  | 9.3.1            |
-| KSP                    | 2.3.5            |
+| Android Gradle Plugin  | 9.4.0            |
+| KSP                    | 2.3.6            |
 | Jetpack Compose BOM    | 2026.06.01       |
 | Hilt                   | 2.60.1           |
 | Navigation Compose     | 2.9.8            |
 | WorkManager            | 2.11.2           |
 | Room                   | 2.8.4            |
 | SQLCipher              | 4.17.0           |
-| Android Solid Services | 0.7.2            |
+| Android Solid Services | 0.8.1            |
 | Min SDK                | 26 (Android 8.0) |
 | Target SDK             | 36 (Android 16)  |
 | Compile SDK            | 37               |
@@ -309,6 +309,7 @@ app/src/main/java/com/erfangholami/solidshare/
 │   │   └── settings/         # App preferences & one-shot flags (DataStore)
 │   ├── passimport/           # .pkpass, .pkpasses and boarding-pass barcode parsing
 │   └── repo/                 # Repository interfaces & implementations
+│       ├── apps/             # Grants for other apps on this device (never written to the pod)
 │       ├── auth/             # Login, multi-account, active WebID (wraps the library Authenticator)
 │       ├── contacts/         # Address books, contacts, duplicate detection
 │       ├── datamodule/       # The data-module lifecycle & registry
@@ -320,12 +321,15 @@ app/src/main/java/com/erfangholami/solidshare/
 │       ├── sharing/          # Create / manage / revoke shares, given & received indexes
 │       └── tickets/          # Wallet passes, the ticket QR codec
 ├── di/                       # Hilt modules (Repository, DataSource, DataModule, EntityShare,
-│                             #   SolidApi, Application, Local, Cache)
+│                             #   SolidApi, Application, Local, Cache, AppAccess)
+├── ipc/                      # The five bound services other apps reach through the client SDK,
+│                             #   and the receiver that revokes a grant when its app is removed
 ├── domain/
 │   ├── error/                # AppError × AppOperation → the one message layer
 │   └── model/                # Domain models (ContainerItem, Sharing, Ticket, Contact, …)
 ├── notification/             # NotificationHelper for system-tray notifications
 ├── presentation/
+│   ├── apps/                 # Consent screen, Apps tab, access page, pod folder picker
 │   ├── components/           # Reusable UI (AccountSwitcher, NotificationBell, RequiresConnection…)
 │   ├── contacts/             # Contacts list, detail, settings, books, merge review, sharing
 │   ├── container/            # Container (folder) browser & ViewModel
@@ -338,7 +342,9 @@ app/src/main/java/com/erfangholami/solidshare/
 │   ├── sharing/              # Share, scan, confirm-access, manage-access & profile-share screens
 │   ├── startup/              # Startup auth-check screen
 │   ├── theme/                # Material 3 theme, colors, typography
+│   ├── upload/               # Save-to-pod sheet for files another app shares in
 │   ├── util/                 # Avatar colors, clipboard & QR-code helpers
+│   ├── viewer/               # In-app image, PDF and text viewer
 │   ├── wallet/               # Wallet list, pass rendering, detail, edit, import, sharing
 │   ├── MainActivity.kt
 │   └── MainViewModel.kt      # Deep-link handling
@@ -354,9 +360,11 @@ app/src/main/java/com/erfangholami/solidshare/
 
 Core Solid communication is provided by the
 [Android Solid Services](https://github.com/erfangholami/Android-Solid-Services) library
-(`com.erfangholami.androidsolidservices:api`, plus its transitive `shared` artifact), resolved from
-**Maven Central** — it handles authentication, resource management, sharing (WAC/ACP grants and the
-on-pod given/received indexes), inbox notifications, and the contacts and tickets data modules. Its
+(`com.erfangholami.androidsolidservices:api` and `:host`, plus their transitive `shared` artifact),
+resolved from **Maven Central** — `api` handles authentication, resource management, sharing
+(WAC/ACP grants and the on-pod given/received indexes), inbox notifications, and the contacts and
+tickets data modules, while `host` carries the binders, the access checks and the consent protocol
+that let other apps reach the pod through this one. Its
 own documentation is at
 [androidsolidservices.erfangholami.com](https://androidsolidservices.erfangholami.com).
 

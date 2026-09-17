@@ -16,7 +16,7 @@ makes the feature pages read as arbitrary. After that, any feature page stands a
 
 | # | Page | Read it for |
 |---|---|---|
-| 1 | [ARCHITECTURE.md](ARCHITECTURE.md) | The shape of the app: the four layers and what may depend on what, the eight Hilt modules, why `AuthRepository` wraps the library instead of extending it, and which of these rules a failing build enforces rather than a reviewer |
+| 1 | [ARCHITECTURE.md](ARCHITECTURE.md) | The shape of the app: the four layers and what may depend on what, the nine Hilt modules, why `AuthRepository` wraps the library instead of extending it, and which of these rules a failing build enforces rather than a reviewer |
 | 2 | [AUTH.md](AUTH.md) | Signing in to a pod, holding several identities at once, and why *everything* — cache, queue, sync, settings — keys on the active WebID. Also expiry as a state rather than a crash, and what a 401 does and does not mean |
 | 3 | [OFFLINE.md](OFFLINE.md) | The encrypted database and the two queues every read and write goes through, what works with no connection and what refuses, the retry policy, and the one gap (conflicts) stated as a decision |
 | 4 | [ERRORS.md](ERRORS.md) | How a throwable becomes a sentence a person can act on: one classifier, a cause × operation split, and the two build rules that stop any screen inventing its own wording |
