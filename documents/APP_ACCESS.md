@@ -131,9 +131,20 @@ The Share page has a third tab, **Apps**, fed by `ShareViewModel.UiState.apps`. 
 repository for the active WebID, so it works with no connection and switches with the account.
 
 A row carries the app's icon and label, its level as a chip, one line for the scope ("Whole pod",
-a folder name, "2 folders", a module title), and when it was granted. An app that has been
-uninstalled still shows, marked **Not installed** — the grant outlives the package, and the user
-is the one who decides to drop it. The overflow opens **Manage access** and **Remove access**.
+a folder name, "2 folders", a module title), and when it was granted. The label and icon come from
+`PackageManager` on every draw, never from the grant, so an app that rebrands in an update shows
+its new name at once; `AppGrant.appLabel` is only the fallback for a package that has gone.
+Uninstalling an app revokes its grants (see the table below), so a row marked **Not installed** is
+that fallback: it appears when a grant outlived its package, and the user is the one who drops it.
+The overflow opens **Manage access** and **Remove access**.
+
+That lookup only works because the manifest declares `<queries>` for
+`…action.SOLID_CLIENT`. Android 11 hides packages from one another, and the AndroidSolidServices
+`client` SDK pointed one way only — a client could find the host, nothing let the host see a
+client. Every app built on `client` 0.8.1 or later exports an inert marker service carrying that
+action, and matching it here is what makes the lookup succeed. Visibility earned from an
+interaction, such as the consent activity, is not kept: updating or reinstalling either app drops
+it, which is why a live grant used to degrade to "not installed".
 
 ### The manage page
 
