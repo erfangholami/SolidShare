@@ -33,7 +33,7 @@ zxingCpp = "3.1.1"
 
 cameraX = "1.6.1"
 
-ass = "0.8.0"
+ass = "0.8.1"
 
 googleServices = "4.5.0"
 firebaseBom = "34.17.0"

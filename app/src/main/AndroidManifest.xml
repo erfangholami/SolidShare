@@ -2,24 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!--
-        Android 11+ package visibility. Every app built on the AndroidSolidServices `client` SDK
-        exports an inert service carrying this action. Matching it here is what lets the Apps tab
-        read a granted app's label and icon from PackageManager; without it the host sees only a
-        package name and reports a live grant as "not installed" once either app is updated.
-        Visibility earned from the consent activity is not kept, so it cannot be relied on.
-
-        Read the label and icon at draw time rather than storing them, so an app that rebrands in
-        an update shows its new name straight away. The library's `host` module carries the same
-        block from 0.8.1; this copy can go once the app consumes that version.
-    -->
-    <queries>
-        <intent>
-            <action android:name="com.erfangholami.androidsolidservices.action.SOLID_CLIENT" />
-        </intent>
-    </queries>
-
-
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
