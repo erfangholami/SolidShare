@@ -21,6 +21,9 @@ shared into it, and answers on Home with what changed while you were away.
 - **An Apps tab** on the Share page lists every app that has access, what it may do and where,
   and when you granted it. Tapping one opens a page to change the level, add or drop a folder,
   or remove access entirely
+- **Each app shows its own name and icon**, read from Android every time the row is drawn, so an
+  app that renames itself in an update says so at once. Nothing about the app is copied when you
+  approve it
 - **Uninstalling an app removes its access.** A grant that outlives its app shows as
   "Not installed", so you can also remove it by hand
 - **Signing an account out removes that account's app grants**, through the same path that
@@ -58,7 +61,8 @@ Documented in [documents/APP_ACCESS.md](documents/APP_ACCESS.md).
   viewer keeps an "open with" button for when you want one anyway
 - **Share any file into your pod** — Solid Share now appears in every app's share sheet, for one
   file or many. Pick the account and the folder, create a folder on the way, and the upload queues
-  like any other, so it works with no connection. A pass file still becomes a ticket instead
+  like any other, so it works with no connection. A `.pkpass` still becomes a ticket instead, and
+  only a `.pkpass`: a photo or a PDF goes to your pod, even when it happens to hold a barcode
 - Two files sharing a name arrive as two files, rather than one replacing the other
 - **The Files tab refreshes when you come back to it**, so a change made from another app, or
   on another device, shows without a pull
