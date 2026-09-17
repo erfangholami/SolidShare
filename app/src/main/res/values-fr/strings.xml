@@ -31,8 +31,8 @@
     <!-- Onboarding -->
     <string name="onboarding_slide1_title">À propos de Solid</string>
     <string name="onboarding_slide1_description">Solid vous donne votre propre espace de stockage en ligne, que vous contrôlez. Vous enregistrez vos informations une seule fois et décidez qui peut accéder à quoi.</string>
-    <string name="onboarding_slide2_title">Solid File Wallet</string>
-    <string name="onboarding_slide2_description">Accédez à vos espaces de données personnels en ligne (Pods) sur Solid. Vous pouvez consulter, téléverser, modifier et partager les fichiers de vos Pods.</string>
+    <string name="onboarding_slide2_title">Fichiers, contacts et billets</string>
+    <string name="onboarding_slide2_description">Solid Share les conserve sur votre propre Pod. Ouvrez-les ici, partagez-les avec les personnes de votre choix et décidez quelles autres applications peuvent accéder à votre Pod.</string>
     <string name="onboarding_slide3_title">Premiers pas</string>
     <string name="onboarding_slide3_description">Inscrivez-vous et connectez-vous auprès de n’importe quel fournisseur de Pods Solid. Nous vous proposons une liste, ou vous pouvez configurer le vôtre. C’est open source !</string>
 

@@ -31,8 +31,8 @@
     <!-- Onboarding -->
     <string name="onboarding_slide1_title">Informazioni su Solid</string>
     <string name="onboarding_slide1_description">Solid ti permette di avere il tuo spazio di archiviazione online, sotto il tuo controllo. Salvi le informazioni una sola volta e decidi chi può accedere a cosa.</string>
-    <string name="onboarding_slide2_title">Solid File Wallet</string>
-    <string name="onboarding_slide2_description">Ti permette di accedere ai tuoi archivi di dati personali online (Pod) su Solid. Puoi visualizzare, caricare, modificare e condividere i file dei tuoi Pod.</string>
+    <string name="onboarding_slide2_title">File, contatti e biglietti</string>
+    <string name="onboarding_slide2_description">Solid Share li conserva sul tuo Pod. Aprili qui, condividili con le persone che scegli e decidi quali altre app possono accedere al tuo Pod.</string>
     <string name="onboarding_slide3_title">Per iniziare</string>
     <string name="onboarding_slide3_description">Registrati e accedi con qualsiasi provider di Pod Solid. Ti mostreremo un elenco tra cui scegliere, oppure puoi configurare il tuo. È open source!</string>
 
