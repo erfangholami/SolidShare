@@ -5,17 +5,6 @@ links to the commits it contains. The short "what's new" text that the stores sh
 [`fastlane/metadata/android/en-US/changelogs/`](fastlane/metadata/android/en-US/changelogs/),
 one file per release, named after its `versionCode`.
 
-## [Unreleased]
-
-- **Pick a folder instead of typing one** — the consent screen and the app-access page browse
-  your pod for the folder to grant, and the consent screen can now widen a request to a folder
-  the app did not ask for
-- **Uninstalling an app removes its access**, instead of leaving a grant marked "Not installed"
-- **"Add account" works from Android's own account screen**, rather than reporting that
-  accounts are managed elsewhere
-- **The Files tab refreshes when you come back to it**, so a change made from another app, or
-  on another device, shows without a pull
-
 ## [0.5.0] — 2026-09-15
 
 Solid Share becomes the **host app** for Solid on Android: other apps no longer sign in to a pod
@@ -27,11 +16,13 @@ shared into it, and answers on Home with what changed while you were away.
 
 - **App access** — an app asks for a level (View, Add, Edit or Full access) on the whole pod,
   on named folders, or on a data module such as Contacts. The consent screen shows who is
-  asking, for which account, and what they want; you can narrow it before you allow it
+  asking, for which account, and what they want. Narrow it before you allow it, or browse your
+  pod and add a folder the app did not ask for
 - **An Apps tab** on the Share page lists every app that has access, what it may do and where,
-  and when you granted it. Tapping one opens a page to change the level, drop a folder, or
-  remove access entirely. An app you have uninstalled shows as "Not installed" until you
-  remove it
+  and when you granted it. Tapping one opens a page to change the level, add or drop a folder,
+  or remove access entirely
+- **Uninstalling an app removes its access.** A grant that outlives its app shows as
+  "Not installed", so you can also remove it by hand
 - **Signing an account out removes that account's app grants**, through the same path that
   clears its contacts and tickets
 - **Grants stay on your device.** Nothing about which apps you use is written to your pod
@@ -69,6 +60,8 @@ Documented in [documents/APP_ACCESS.md](documents/APP_ACCESS.md).
   file or many. Pick the account and the folder, create a folder on the way, and the upload queues
   like any other, so it works with no connection. A pass file still becomes a ticket instead
 - Two files sharing a name arrive as two files, rather than one replacing the other
+- **The Files tab refreshes when you come back to it**, so a change made from another app, or
+  on another device, shows without a pull
 
 **Fixes**
 
@@ -80,6 +73,8 @@ Documented in [documents/APP_ACCESS.md](documents/APP_ACCESS.md).
 - **Profile edits work on Inrupt accounts**, by writing to the profile document that accepts
   writes rather than the read-only one
 - **A name that lives only in your extended profile is no longer blank** in the app
+- **"Add account" works from Android's own account screen**, rather than reporting that
+  accounts are managed elsewhere
 
 ## [0.4.4] — 2026-09-12
 
@@ -287,6 +282,7 @@ sharing.
 - **Re-login with previous WebIDs** — previously logged-in accounts are remembered for quick re-authentication
 - **Profile & account management** — view active account, switch accounts, log out individually or all at once
 
+[0.5.0]: https://github.com/erfangholami/SolidShare/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/erfangholami/SolidShare/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/erfangholami/SolidShare/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/erfangholami/SolidShare/compare/v0.4.1...v0.4.2
