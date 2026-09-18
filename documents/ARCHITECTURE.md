@@ -103,6 +103,13 @@ MainNavItem (Scaffold + NavigationBar)
 `MainPage` takes the app-level `parentNavController` and creates its own `nestedNavController` for
 the bottom tabs. Tab composables that navigate outside Main are given the parent controller.
 
+**An enum used directly as a route argument carries `@androidx.annotation.Keep`.** Navigation
+builds such an enum's `NavType` with `Class.forName` on the fully qualified name. R8 cannot trace
+that, so without the annotation a minified build crashes as soon as it creates the graph, while
+every debug build works. An enum nested inside a custom `NavType`'s JSON payload is unaffected,
+because kotlinx.serialization writes entry names as compile-time constants. The release build ships
+no app-side keep rules at all; `app/proguard-rules.pro` only records why each one is unnecessary.
+
 Home is the overview tab ([HOME.md](HOME.md)): a greeting, a sync strip, quick actions, the inbox
 row, recent files, one card per data module and a sharing card. The module cards and the module
 quick actions come from `SharedEntityRegistry` rather than being listed in `Home.kt`, and a card may

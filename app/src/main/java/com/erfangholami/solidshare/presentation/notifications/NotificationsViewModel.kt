@@ -1,5 +1,6 @@
 package com.erfangholami.solidshare.presentation.notifications
 
+import androidx.annotation.Keep
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -46,6 +47,7 @@ import java.io.File
 import java.time.Instant
 import javax.inject.Inject
 
+@Keep
 enum class NotificationTab { ALL, UNREAD, REQUESTS }
 
 @HiltViewModel
